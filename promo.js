@@ -137,6 +137,18 @@
     return `Válida del ${fechaLarga(c.desde)} al ${fechaLarga(c.hasta)} de ${b.getFullYear()}.`;
   }
 
+  // "Termina en 28 días" / "Termina mañana" / "¡Último día!" (días de calendario)
+  function quedanCon(c, ahora = new Date()) {
+    const fin = fecha(c && c.hasta, false);
+    if (!fin) return '';
+    const hoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+    const dias = Math.round((fin - hoy) / 86400000);
+    if (dias < 0) return '';
+    if (dias === 0) return '¡Último día!';
+    if (dias === 1) return 'Termina mañana';
+    return `Termina en ${dias} días`;
+  }
+
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -238,8 +250,9 @@
     m2PorBolsa: () => (cfg && cfg.m2PorBolsa) || DEFAULTS.m2PorBolsa,
     lineaWhatsApp: () => vigenteCon(cfg) ? `Quiero aprovechar la ${cfg.nombre} 🎁` : '',
     lineaTexto: () => vigenteCon(cfg) ? `${cfg.nombre}: ${cfg.condiciones} ${vigenciaCon(cfg)}`.trim() : '',
+    quedanTexto: () => vigenteCon(cfg) ? quedanCon(cfg) : '',
     badgeHTML, franjaHTML, fmtM2,
     // Funciones puras para el panel (trabajan sobre un borrador, sin mirar la fecha)
-    normalizar, aplicaCon, vigenteCon, estadoCon, vigenciaCon, regalosCon
+    normalizar, aplicaCon, vigenteCon, estadoCon, vigenciaCon, regalosCon, quedanCon
   };
 })();

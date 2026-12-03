@@ -1740,114 +1740,242 @@
       margin-top: 8px;
     }
 
-    /* ── PROMO PEGADORA (ver promo.js) ── */
+    /* ── PROMO PEGADORA (ver promo.js): banner tipo cupón ──
+       El banner es un contenedor: el cupón se acomoda al ancho que tiene
+       (no al de la pantalla), así funciona igual con o sin sidebar. */
     .promo-banner {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-      border: 1px solid #fed7aa;
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
+      container: promo / inline-size;
+      margin-bottom: 18px;
     }
 
-    .promo-banner-ico {
-      flex-shrink: 0;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--accent);
+    .pb-cupon {
+      position: relative;
+      display: flex;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(120deg, #e4572a 0%, var(--accent) 45%, #ff8a5c 100%);
       color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      box-shadow: 0 4px 12px rgba(236, 100, 52, .3);
+      box-shadow: 0 12px 28px rgba(236, 100, 52, .3);
     }
 
-    .promo-banner-txt {
-      flex: 1;
-      min-width: 0;
+    /* Talón troquelado con "GRATIS" */
+    .pb-talon {
+      position: relative;
+      flex-shrink: 0;
+      width: 190px;
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 2px;
+      text-align: center;
+      background: rgba(255, 255, 255, .12);
+      border-right: 2px dashed rgba(255, 255, 255, .55);
     }
 
-    .promo-banner-txt strong {
-      color: var(--brand);
-      font-size: .95rem;
+    /* Muescas del cupón: círculos del color del fondo de la página */
+    .pb-talon::before,
+    .pb-talon::after {
+      content: '';
+      position: absolute;
+      right: -13px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg);
+    }
+
+    .pb-talon::before { top: -12px; }
+    .pb-talon::after { bottom: -12px; }
+
+    .pb-talon i {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      animation: pb-wiggle 3s ease-in-out infinite;
+      transform-origin: 50% 70%;
+    }
+
+    .pb-gratis {
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: .02em;
+      line-height: 1;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, .08);
+    }
+
+    .pb-talon span {
+      display: block;
+      font-size: .78rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    @keyframes pb-wiggle {
+      0%, 80%, 100% { transform: rotate(0); }
+      84% { transform: rotate(-14deg); }
+      88% { transform: rotate(12deg); }
+      92% { transform: rotate(-8deg); }
+      96% { transform: rotate(4deg); }
+    }
+
+    .pb-cuerpo {
+      flex: 1;
+      min-width: 0;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .pb-txt {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pb-eyebrow {
+      font-size: .7rem;
       font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: .9;
+      margin-bottom: 4px;
     }
 
-    .promo-banner-txt span {
-      color: #374151;
-      font-size: .84rem;
+    .pb-titulo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .pb-cond {
+      font-size: .82rem;
       line-height: 1.45;
+      color: rgba(255, 255, 255, .92);
     }
 
-    .promo-banner-txt small {
-      color: #9a3412;
-      font-size: .76rem;
-      font-weight: 600;
-    }
-
-    .promo-banner-btn {
-      flex-shrink: 0;
+    .pb-quedan {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--brand);
-      color: #fff;
-      border: 1px solid var(--brand);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-family: inherit;
-      font-size: .8rem;
+      margin-top: 8px;
+      font-size: .74rem;
       font-weight: 700;
-      cursor: pointer;
+      background: rgba(0, 0, 0, .14);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pb-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--accent);
+      border: 1.5px solid #fff;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: .86rem;
+      font-weight: 800;
       white-space: nowrap;
-      transition: background .15s, transform .1s;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, .12);
+      transition: transform .15s, box-shadow .15s, background .15s;
     }
 
-    .promo-banner-btn:hover {
-      background: var(--brand-l);
+    .pb-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, .16);
     }
 
-    .promo-banner-btn:active {
+    .pb-cta:active {
       transform: scale(.97);
     }
 
-    .promo-banner-btn.ghost {
-      background: #fff;
-      color: var(--brand);
-      border-color: rgba(39, 46, 104, .25);
+    /* Con el filtro de la promo activo: botón secundario para volver a todo */
+    .pb-cta.ghost {
+      background: rgba(255, 255, 255, .16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, .7);
+      box-shadow: none;
     }
 
-    .promo-banner-btn.ghost:hover {
-      background: #f3f4f6;
+    .pb-cta.ghost:hover {
+      background: rgba(255, 255, 255, .26);
     }
 
-    @media (max-width: 600px) {
-      .promo-banner {
-        flex-wrap: wrap;
-        gap: 10px 12px;
-        padding: 12px 14px;
+    /* Mediano (tablet, notebook chica): el botón baja debajo del texto */
+    @container promo (max-width: 820px) {
+      .pb-cuerpo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
       }
 
-      .promo-banner-ico {
-        width: 36px;
-        height: 36px;
-        font-size: .95rem;
+      .pb-titulo {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* Angosto (celular): el talón pasa arriba y el troquel queda horizontal */
+    @container promo (max-width: 540px) {
+      .pb-cupon {
+        flex-direction: column;
       }
 
-      .promo-banner-txt {
-        flex: 1 1 calc(100% - 50px);
+      .pb-talon {
+        width: auto;
+        flex-direction: row;
+        gap: 12px;
+        padding: 14px 16px;
+        text-align: left;
+        border-right: none;
+        border-bottom: 2px dashed rgba(255, 255, 255, .55);
       }
 
-      .promo-banner-btn {
-        width: 100%;
-        justify-content: center;
+      .pb-talon i {
+        margin: 0;
+      }
+
+      .pb-talon br {
+        display: none;
+      }
+
+      .pb-talon::before,
+      .pb-talon::after {
+        top: auto;
+        right: auto;
+        bottom: -12px;
+      }
+
+      .pb-talon::before { left: -12px; }
+      .pb-talon::after { right: -12px; }
+
+      .pb-gratis {
+        font-size: 1.6rem;
+      }
+
+      .pb-cuerpo {
+        align-items: stretch;
+        padding: 16px 18px 18px;
+      }
+
+      .pb-titulo {
+        font-size: 1.22rem;
+      }
+
+      .pb-quedan {
+        align-self: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pb-talon i {
+        animation: none;
       }
     }
 
@@ -4117,17 +4245,38 @@
       const mostrar = promoVigente() && (filtroPromo || productosFiltrados.some(promoAplica));
       if (!mostrar) { el.style.display = 'none'; el.innerHTML = ''; return; }
       const c = RossoPromo.cfg;
-      const vig = RossoPromo.vigenciaCon(c);
+      const n = RossoPromo.fmtM2(c.m2PorBolsa);
+      const quedan = RossoPromo.quedanTexto();
+
+      // La regla ya la dicen el talón ("GRATIS · 1 bolsa de pegamento de 25 kg") y
+      // el titular. Si las condiciones arrancan con esa misma frase (la de fábrica),
+      // no la repetimos; si la editaron en el panel, van completas.
+      const regla = `Por cada ${n} m² de cerámica o porcelanato te regalamos una bolsa de pegamento de 25 kg.`;
+      let letraChica = c.condiciones.trim();
+      if (letraChica.startsWith(regla)) letraChica = letraChica.slice(regla.length).trim();
+      letraChica = [letraChica, RossoPromo.vigenciaCon(c)].filter(Boolean).join(' ');
+
       el.innerHTML = `
-        <div class="promo-banner-ico"><i class="fa-solid fa-gift"></i></div>
-        <div class="promo-banner-txt">
-          <strong>${esc(c.nombre)}</strong>
-          <span>${esc(c.condiciones)}</span>
-          ${vig ? `<small>${esc(vig)}</small>` : ''}
-        </div>
-        ${promoFiltrando()
-          ? `<button class="promo-banner-btn ghost" onclick="togglePromo(false)"><i class="fa-solid fa-xmark"></i> Ver todos los productos</button>`
-          : `<button class="promo-banner-btn" onclick="togglePromo(true)">Ver productos en promo <i class="fa-solid fa-arrow-right"></i></button>`}`;
+        <div class="pb-cupon">
+          <div class="pb-talon">
+            <i class="fa-solid fa-gift"></i>
+            <div>
+              <div class="pb-gratis">GRATIS</div>
+              <span>1 bolsa de pegamento <br>de 25 kg</span>
+            </div>
+          </div>
+          <div class="pb-cuerpo">
+            <div class="pb-txt">
+              <div class="pb-eyebrow">${esc(c.nombre)}</div>
+              <div class="pb-titulo">Cada ${esc(n)} m² de cerámica o porcelanato, tu pegamento va de regalo</div>
+              ${letraChica ? `<p class="pb-cond">${esc(letraChica)}</p>` : ''}
+              ${quedan ? `<span class="pb-quedan"><i class="fa-regular fa-clock"></i> ${esc(quedan)}</span>` : ''}
+            </div>
+            ${promoFiltrando()
+              ? `<button class="pb-cta ghost" onclick="togglePromo(false)"><i class="fa-solid fa-xmark"></i> Ver todos los productos</button>`
+              : `<button class="pb-cta" onclick="togglePromo(true)">Ver productos en promo <i class="fa-solid fa-arrow-right"></i></button>`}
+          </div>
+        </div>`;
       el.style.display = '';
     }
 
