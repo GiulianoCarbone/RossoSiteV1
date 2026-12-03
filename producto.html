@@ -26,8 +26,8 @@
 
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
-  <!-- Promo Pegadora (config/promoPegadora): badge, condiciones y calculadora -->
-  <script src="promo.js"></script>
+  <!-- Promociones (config/promos): badges, condiciones y regalo en la calculadora -->
+  <script src="promos.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
@@ -696,25 +696,27 @@
   let producto = null;
   let lista    = cargarLista();
   let currentImgIndex = 0;
-  let ultimosRelacionados = null;   // args del último renderRelacionados (para repintar con la promo)
+  let ultimosRelacionados = null;   // args del último renderRelacionados (para repintar con las promos)
 
-  /* ── Promo Pegadora (reglas en promo.js) ── */
-  const promoAplica = p => !!(window.RossoPromo && RossoPromo.aplica(p));
+  /* ── Promociones (reglas, textos y estilos en promos.js) ── */
+  const badgesPromo = (p, mods) => window.RossoPromos ? RossoPromos.badgesHTML(p, mods) : '';
 
-  // Pinta todo lo que depende de la promo en la ficha. Se llama al renderizar
+  // Pinta todo lo que depende de las promos en la ficha. Se llama al renderizar
   // el producto y de nuevo cuando llega la configuración fresca de Firestore.
   function pintarPromo() {
     if (!producto) return;
-    const aplica = promoAplica(producto);
 
     const prev = document.getElementById('pdp-badge-promo');
     if (prev) prev.remove();
-    if (aplica) {
+    const badges = badgesPromo(producto, 'inline');
+    if (badges) {
       document.getElementById('pdp-badges').insertAdjacentHTML('afterbegin',
-        `<span id="pdp-badge-promo" style="display:inline-flex">${RossoPromo.badgeHTML('inline')}</span>`);
+        `<span id="pdp-badge-promo" style="display:inline-flex">${badges}</span>`);
     }
 
-    document.getElementById('pdp-promo').innerHTML = aplica ? RossoPromo.franjaHTML() : '';
+    // Una franja por promo (también las de todo el catálogo y las que hoy no aplican pero avisan cuándo)
+    document.getElementById('pdp-promo').innerHTML = window.RossoPromos
+      ? RossoPromos.visiblesPara(producto).map(c => RossoPromos.franjaHTML(c)).join('') : '';
     actualizarWhatsAppFicha();
     if (ultimosRelacionados) renderRelacionados(...ultimosRelacionados);
     if (document.getElementById('modal-calc').classList.contains('open')) runMc();
@@ -723,7 +725,8 @@
   function actualizarWhatsAppFicha() {
     if (!producto) return;
     let texto = `Hola 👋, me interesa ${producto.nombre} que vi en el catálogo (SKU: ${producto.sku}).`;
-    if (promoAplica(producto)) texto += ` ${RossoPromo.lineaWhatsApp()}`;
+    const vigentes = window.RossoPromos ? RossoPromos.vigentesPara(producto) : [];
+    if (vigentes.length) texto += ` ${RossoPromos.lineaWhatsApp(vigentes)}`;
     document.getElementById('btn-wp').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
   }
 
@@ -836,8 +839,10 @@
     countEl.textContent = `${lista.length} producto${lista.length !== 1 ? 's' : ''}`;
 
     const lineas = lista.map(i => `• ${i.nombre} (SKU: ${i.sku})`).join('\n');
-    // Los ítems guardan "Categoría › Subcategoría" en .cat: alcanza para saber si entran en la promo
-    const promoLinea = lista.some(promoAplica) ? `\n\n${RossoPromo.lineaWhatsApp()}` : '';
+    // Los ítems guardan "Categoría › Subcategoría" en .cat: alcanza para saber si entran en una promo
+    const enPromo = window.RossoPromos
+      ? RossoPromos.vigentes().filter(c => lista.some(i => RossoPromos.aplicaCon(c, i))) : [];
+    const promoLinea = enPromo.length ? `\n\n${RossoPromos.lineaWhatsApp(enPromo)}` : '';
     const msg = encodeURIComponent(`Hola 👋, me interesan estos productos que vi en el catálogo:\n\n${lineas}${promoLinea}`);
     sendBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
     sendBtn.style.opacity = '1'; sendBtn.style.pointerEvents = 'auto';
@@ -976,7 +981,7 @@
       if (rendInfo)  rendInfo.textContent = rend != null ? 'detectado del producto' : 'Opcional — verificá el valor';
     }
 
-    // Promo Pegadora: badge, franja de condiciones (si la config ya está en caché)
+    // Promociones: badges y franjas de condiciones (si la config ya está en caché)
     pintarPromo();
 
     // Mostrar
@@ -1061,13 +1066,15 @@
       box.style.display = 'none'; box.innerHTML = '';
       enPeg.style.display = 'none'; enPeg.textContent = '';
     };
-    if (!(m2Comprados > 0) || !promoAplica(producto)) { ocultar(); return; }
+    // La promo de pegamento de regalo que vale hoy para este producto (si hay)
+    const peg = window.RossoPromos ? RossoPromos.pegadoraPara(producto) : null;
+    if (!(m2Comprados > 0) || !peg) { ocultar(); return; }
 
-    const n       = RossoPromo.m2PorBolsa();
-    const regalos = RossoPromo.regalos(m2Comprados);
+    const n       = peg.m2PorBolsa;
+    const regalos = RossoPromos.regalosCon(peg, m2Comprados);
     const faltan  = n * (regalos + 1) - m2Comprados;   // m² para la próxima bolsa
-    const nombre  = esc(RossoPromo.cfg.nombre);
-    const fmt     = RossoPromo.fmtM2;
+    const nombre  = esc(peg.nombre);
+    const fmt     = RossoPromos.fmtM2;
 
     let html;
     if (regalos > 0) {
@@ -1114,7 +1121,7 @@
       return `
         <a class="rel-card" href="producto.html?sku=${encodeURIComponent(p.sku)}">
           <div class="rel-img-wrap">
-            ${promoAplica(p) ? RossoPromo.badgeHTML() : ''}
+            ${badgesPromo(p)}
             ${imgEl}
             <div class="rel-img-placeholder" style="${img ? 'display:none' : ''}"><i class="fa-solid fa-image"></i></div>
           </div>
@@ -1156,8 +1163,8 @@
     // Tracking global
     trackEvent('visits');
 
-    // Promo Pegadora: 1 lectura en paralelo; al llegar, repinta la ficha
-    if (window.RossoPromo) RossoPromo.cargar(db).then(pintarPromo);
+    // Promociones: 1 lectura en paralelo; al llegar, repinta la ficha
+    if (window.RossoPromos) RossoPromos.cargar(db).then(pintarPromo);
 
     const params = new URLSearchParams(window.location.search);
     const sku    = params.get('sku');

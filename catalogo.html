@@ -149,8 +149,8 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
 
-  <!-- Promo Pegadora (config/promoPegadora): badge, condiciones y filtro -->
-  <script src="promo.js"></script>
+  <!-- Promociones (config/promos): banner, badges, condiciones y filtro -->
+  <script src="promos.js"></script>
 
   <!-- jsPDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1740,244 +1740,8 @@
       margin-top: 8px;
     }
 
-    /* ── PROMO PEGADORA (ver promo.js): banner tipo cupón ──
-       El banner es un contenedor: el cupón se acomoda al ancho que tiene
-       (no al de la pantalla), así funciona igual con o sin sidebar. */
-    .promo-banner {
-      container: promo / inline-size;
-      margin-bottom: 18px;
-    }
-
-    .pb-cupon {
-      position: relative;
-      display: flex;
-      border-radius: 16px;
-      overflow: hidden;
-      background: linear-gradient(120deg, #e4572a 0%, var(--accent) 45%, #ff8a5c 100%);
-      color: #fff;
-      box-shadow: 0 12px 28px rgba(236, 100, 52, .3);
-    }
-
-    /* Talón troquelado con "GRATIS" */
-    .pb-talon {
-      position: relative;
-      flex-shrink: 0;
-      width: 190px;
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      text-align: center;
-      background: rgba(255, 255, 255, .12);
-      border-right: 2px dashed rgba(255, 255, 255, .55);
-    }
-
-    /* Muescas del cupón: círculos del color del fondo de la página */
-    .pb-talon::before,
-    .pb-talon::after {
-      content: '';
-      position: absolute;
-      right: -13px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--bg);
-    }
-
-    .pb-talon::before { top: -12px; }
-    .pb-talon::after { bottom: -12px; }
-
-    .pb-talon i {
-      font-size: 1.5rem;
-      margin-bottom: 6px;
-      animation: pb-wiggle 3s ease-in-out infinite;
-      transform-origin: 50% 70%;
-    }
-
-    .pb-gratis {
-      font-size: 2.1rem;
-      font-weight: 900;
-      letter-spacing: .02em;
-      line-height: 1;
-      text-shadow: 0 2px 0 rgba(0, 0, 0, .08);
-    }
-
-    .pb-talon span {
-      display: block;
-      font-size: .78rem;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    @keyframes pb-wiggle {
-      0%, 80%, 100% { transform: rotate(0); }
-      84% { transform: rotate(-14deg); }
-      88% { transform: rotate(12deg); }
-      92% { transform: rotate(-8deg); }
-      96% { transform: rotate(4deg); }
-    }
-
-    .pb-cuerpo {
-      flex: 1;
-      min-width: 0;
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .pb-txt {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .pb-eyebrow {
-      font-size: .7rem;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      opacity: .9;
-      margin-bottom: 4px;
-    }
-
-    .pb-titulo {
-      font-size: 1.5rem;
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 6px;
-    }
-
-    .pb-cond {
-      font-size: .82rem;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, .92);
-    }
-
-    .pb-quedan {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-      font-size: .74rem;
-      font-weight: 700;
-      background: rgba(0, 0, 0, .14);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .pb-cta {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #fff;
-      color: var(--accent);
-      border: 1.5px solid #fff;
-      border-radius: 999px;
-      padding: 11px 20px;
-      font-family: inherit;
-      font-size: .86rem;
-      font-weight: 800;
-      white-space: nowrap;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, .12);
-      transition: transform .15s, box-shadow .15s, background .15s;
-    }
-
-    .pb-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, .16);
-    }
-
-    .pb-cta:active {
-      transform: scale(.97);
-    }
-
-    /* Con el filtro de la promo activo: botón secundario para volver a todo */
-    .pb-cta.ghost {
-      background: rgba(255, 255, 255, .16);
-      color: #fff;
-      border-color: rgba(255, 255, 255, .7);
-      box-shadow: none;
-    }
-
-    .pb-cta.ghost:hover {
-      background: rgba(255, 255, 255, .26);
-    }
-
-    /* Mediano (tablet, notebook chica): el botón baja debajo del texto */
-    @container promo (max-width: 820px) {
-      .pb-cuerpo {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
-
-      .pb-titulo {
-        font-size: 1.3rem;
-      }
-    }
-
-    /* Angosto (celular): el talón pasa arriba y el troquel queda horizontal */
-    @container promo (max-width: 540px) {
-      .pb-cupon {
-        flex-direction: column;
-      }
-
-      .pb-talon {
-        width: auto;
-        flex-direction: row;
-        gap: 12px;
-        padding: 14px 16px;
-        text-align: left;
-        border-right: none;
-        border-bottom: 2px dashed rgba(255, 255, 255, .55);
-      }
-
-      .pb-talon i {
-        margin: 0;
-      }
-
-      .pb-talon br {
-        display: none;
-      }
-
-      .pb-talon::before,
-      .pb-talon::after {
-        top: auto;
-        right: auto;
-        bottom: -12px;
-      }
-
-      .pb-talon::before { left: -12px; }
-      .pb-talon::after { right: -12px; }
-
-      .pb-gratis {
-        font-size: 1.6rem;
-      }
-
-      .pb-cuerpo {
-        align-items: stretch;
-        padding: 16px 18px 18px;
-      }
-
-      .pb-titulo {
-        font-size: 1.22rem;
-      }
-
-      .pb-quedan {
-        align-self: flex-start;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .pb-talon i {
-        animation: none;
-      }
-    }
+    /* ── PROMOCIONES: el banner tipo cupón, los badges y la franja tienen sus
+       estilos en promos.js (compartidos con la ficha y el panel). ── */
 
     /* Acceso a la promo en el sidebar (desktop) */
     .cat-promo {
@@ -1998,6 +1762,10 @@
 
     .cat-promo i {
       color: var(--accent);
+    }
+
+    .cat-promo+.cat-promo {
+      margin-top: -4px;
     }
 
     .cat-promo .cat-name {
@@ -2041,10 +1809,13 @@
       color: #ffa37f;
     }
 
-    /* En vista lista la imagen es chica: el badge queda solo con el ícono */
-    #product-grid.list-view .promo-badge {
+    /* En vista lista la imagen es chica: los badges quedan solo con el ícono */
+    #product-grid.list-view .promo-badges {
       top: 6px;
       left: 6px;
+    }
+
+    #product-grid.list-view .promo-badge {
       padding: 5px;
     }
 
@@ -3479,7 +3250,7 @@
           </div>
         </div>
 
-        <!-- Promo Pegadora: se pinta solo si está vigente y hay productos alcanzados a la vista -->
+        <!-- Promociones: se pinta si hay alguna con productos a la vista; si hay varias, van rotando -->
         <div class="promo-banner" id="promo-banner" style="display:none"></div>
 
         <div id="loading-state"></div>
@@ -3726,7 +3497,7 @@
     let categorias = [];  // [{ nombre, subcategorias }]
     let filtroCat = '';
     let filtroSub = '';
-    let filtroPromo = false; // solo productos de la Promo Pegadora (?promo=1)
+    let filtroPromo = ''; // id de la promo por la que se filtra (?promo=id)
     let productoModal = null;// producto abierto en modal
     let lista = cargarLista(); // array de { sku, nombre, cat, imagenUrl } (sin cantidades)
 
@@ -3877,7 +3648,7 @@
           ${imgContent}
           <div class="fc-img-placeholder" style="${hasImg ? 'display:none' : ''}"><i class="fa-solid fa-image"></i></div>
           <div class="fc-badge"><i class="fa-solid fa-fire" style="font-size:.55rem"></i> Oferta</div>
-          ${promoAplica(p) ? RossoPromo.badgeHTML('bajo') : ''}
+          ${badgesPromo(p, 'bajo')}
         </div>
         <div class="fc-body">
           <div class="fc-name" itemprop="name">${esc(p.nombre)}</div>
@@ -4046,9 +3817,9 @@
       // Deep-linking: restaurar búsqueda / filtros desde la URL (?q=&cat=&sub=&promo=)
       aplicarFiltrosDeURL();
 
-      // Promo Pegadora: 1 lectura, en paralelo con el catálogo. Si ya estaba
+      // Promociones: 1 lectura, en paralelo con el catálogo. Si ya estaban
       // en la caché local, la primera pintada ya sale con los badges.
-      if (window.RossoPromo) RossoPromo.cargar(db).then(alCargarPromo);
+      if (window.RossoPromos) RossoPromos.cargar(db).then(alCargarPromo);
 
       // ── 1. Pintado instantáneo desde el caché local (0 lecturas) ──
       let pintado = false;
@@ -4198,26 +3969,42 @@
     }
 
     /* ══════════════════════════════════════════════════════════
-       PROMO PEGADORA
-       Reglas, fechas y estilos del badge/franja viven en promo.js
-       (compartido con producto.html y el panel). Acá solo se decide
-       dónde se muestra en el catálogo.
+       PROMOCIONES
+       Reglas, textos y estilos (badges, franja, cupón) viven en
+       promos.js, compartido con producto.html y el panel. Acá solo
+       se decide dónde se muestran en el catálogo.
     ══════════════════════════════════════════════════════════ */
-    const promoVigente = () => !!(window.RossoPromo && RossoPromo.vigente());
-    const promoAplica = p => !!(window.RossoPromo && RossoPromo.aplica(p));
-    // El filtro solo cuenta si la promo está vigente (con ?promo=1 y la config
-    // todavía en camino, mostramos todo en vez de una grilla vacía)
-    const promoFiltrando = () => filtroPromo && promoVigente();
+    // Visibles hoy (vigentes, o de días puntuales que avisan cuándo valen)
+    const promosVisibles = () => window.RossoPromos ? RossoPromos.visibles() : [];
+    // Las de productos puntuales: tienen filtro, acceso en el sidebar y badges.
+    // Las de todo el catálogo solo van en el banner y en la ficha.
+    const promosConFiltro = () => promosVisibles().filter(c => !c.todo);
+    const badgesPromo = (p, mods) => window.RossoPromos ? RossoPromos.badgesHTML(p, mods) : '';
+    // Promo por la que se está filtrando (null si no hay, o si ya no está a la
+    // vista: con ?promo=id y la config todavía en camino, mostramos todo)
+    const promoFiltrando = () => filtroPromo ? promosConFiltro().find(c => c.id === filtroPromo) || null : null;
 
-    // ¿Algún producto de la lista entra en la promo? (para avisar en el mensaje)
-    function promoEnLista() {
-      return lista.some(i => promoAplica(todosLosProductos.find(p => p.sku === i.sku) || i));
+    // Promos que valen hoy para algún producto de la lista (para avisar en el mensaje)
+    function promosEnLista() {
+      if (!window.RossoPromos) return [];
+      return RossoPromos.vigentes().filter(c =>
+        lista.some(i => RossoPromos.aplicaCon(c, todosLosProductos.find(p => p.sku === i.sku) || i)));
+    }
+
+    // ?promo=1 era el link del formato anterior (había una sola promo): la Pegadora
+    function resolverPromoLegada() {
+      if (filtroPromo !== '1') return;
+      const cs = promosConFiltro();
+      const c = cs.find(x => x.tipo === 'pegadora') || cs[0];
+      if (c) filtroPromo = c.id;
     }
 
     // Llegó la configuración fresca de Firestore: repintamos lo que depende de ella
     function alCargarPromo() {
-      // Un link viejo (?promo=1) de una promo que ya terminó: mostramos todo
-      if (filtroPromo && !promoVigente()) filtroPromo = false;
+      resolverPromoLegada();
+      // Un link a una promo que ya terminó: mostramos todo
+      if (filtroPromo && !promoFiltrando()) filtroPromo = '';
+      bannerClave = '';   // los textos pueden haber cambiado aunque sean las mismas promos
       if (todosLosProductos.length === 0) return;   // pintarCatalogo() ya la va a usar
       renderSidebar();
       renderCarousel();
@@ -4225,9 +4012,11 @@
       if (productoModal) actualizarPromoModal(productoModal);
     }
 
-    function togglePromo(valor) {
-      filtroPromo = typeof valor === 'boolean' ? valor : !filtroPromo;
-      if (filtroPromo && !promoVigente()) filtroPromo = false;
+    // id de la promo; la misma otra vez (o '') la saca
+    function togglePromo(id) {
+      id = id || '';
+      filtroPromo = filtroPromo === id ? '' : id;
+      if (filtroPromo && !promoFiltrando()) filtroPromo = '';
       // La promo funciona como una categoría más: al entrar, arranca sin categoría
       // (después se puede afinar por Cerámicos / Porcelanatos).
       if (filtroPromo) { filtroCat = ''; filtroSub = ''; }
@@ -4238,56 +4027,87 @@
       filtrarProductos();
     }
 
-    // Banner arriba de la grilla: solo si hay productos de la promo a la vista
+    /* Banner arriba de la grilla: un cupón por promo con productos a la vista
+       (o de todo el catálogo). Si hay varias, rotan cada 7 s, con puntos. */
+    const BANNER_MS = 7000;
+    let bannerIdx = 0;
+    let bannerTimer = null;
+    let bannerClave = '';   // qué hay pintado, para no reiniciar la rotación en cada tecla
+
+    function ctaPromo(c, filtrando) {
+      if (filtrando) return `<button class="pb-cta ghost" onclick="togglePromo('')"><i class="fa-solid fa-xmark"></i> Ver todos los productos</button>`;
+      if (c.todo) return '';
+      return `<button class="pb-cta" onclick="togglePromo('${esc(c.id)}')">Ver productos en promo <i class="fa-solid fa-arrow-right"></i></button>`;
+    }
+
     function pintarBannerPromo() {
       const el = document.getElementById('promo-banner');
       if (!el) return;
-      const mostrar = promoVigente() && (filtroPromo || productosFiltrados.some(promoAplica));
-      if (!mostrar) { el.style.display = 'none'; el.innerHTML = ''; return; }
-      const c = RossoPromo.cfg;
-      const n = RossoPromo.fmtM2(c.m2PorBolsa);
-      const quedan = RossoPromo.quedanTexto();
+      const filtrando = promoFiltrando();
+      const promos = filtrando ? [filtrando]
+        : promosVisibles().filter(c => c.todo || productosFiltrados.some(p => RossoPromos.aplicaCon(c, p)));
+      const clave = promos.map(c => c.id).join('|') + (filtrando ? '#filtro' : '');
+      if (clave === bannerClave) return;
+      bannerClave = clave;
+      clearTimeout(bannerTimer);
+      bannerTimer = null;
 
-      // La regla ya la dicen el talón ("GRATIS · 1 bolsa de pegamento de 25 kg") y
-      // el titular. Si las condiciones arrancan con esa misma frase (la de fábrica),
-      // no la repetimos; si la editaron en el panel, van completas.
-      const regla = `Por cada ${n} m² de cerámica o porcelanato te regalamos una bolsa de pegamento de 25 kg.`;
-      let letraChica = c.condiciones.trim();
-      if (letraChica.startsWith(regla)) letraChica = letraChica.slice(regla.length).trim();
-      letraChica = [letraChica, RossoPromo.vigenciaCon(c)].filter(Boolean).join(' ');
+      if (!promos.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
 
+      // Si la que se estaba viendo sigue, seguimos en esa
+      const previa = el.querySelector('.pb-slide.on');
+      bannerIdx = Math.max(0, promos.findIndex(c => previa && c.id === previa.dataset.id));
       el.innerHTML = `
-        <div class="pb-cupon">
-          <div class="pb-talon">
-            <i class="fa-solid fa-gift"></i>
-            <div>
-              <div class="pb-gratis">GRATIS</div>
-              <span>1 bolsa de pegamento <br>de 25 kg</span>
-            </div>
-          </div>
-          <div class="pb-cuerpo">
-            <div class="pb-txt">
-              <div class="pb-eyebrow">${esc(c.nombre)}</div>
-              <div class="pb-titulo">Cada ${esc(n)} m² de cerámica o porcelanato, tu pegamento va de regalo</div>
-              ${letraChica ? `<p class="pb-cond">${esc(letraChica)}</p>` : ''}
-              ${quedan ? `<span class="pb-quedan"><i class="fa-regular fa-clock"></i> ${esc(quedan)}</span>` : ''}
-            </div>
-            ${promoFiltrando()
-              ? `<button class="pb-cta ghost" onclick="togglePromo(false)"><i class="fa-solid fa-xmark"></i> Ver todos los productos</button>`
-              : `<button class="pb-cta" onclick="togglePromo(true)">Ver productos en promo <i class="fa-solid fa-arrow-right"></i></button>`}
-          </div>
-        </div>`;
+        <div class="pb-rot">
+          ${promos.map((c, i) => `
+            <div class="pb-slide${i === bannerIdx ? ' on' : ''}" data-id="${esc(c.id)}"${i === bannerIdx ? '' : ' aria-hidden="true"'}>
+              ${RossoPromos.cuponHTML(c, ctaPromo(c, !!filtrando))}
+            </div>`).join('')}
+        </div>
+        ${promos.length > 1 ? `
+        <div class="pb-dots">
+          ${promos.map((c, i) => `<button class="pb-dot${i === bannerIdx ? ' on' : ''}" aria-label="Ver ${esc(c.nombre)}" onclick="verPromoBanner(${i}, true)"></button>`).join('')}
+        </div>` : ''}`;
       el.style.display = '';
+      if (promos.length > 1) programarBanner();
     }
 
-    // Franja de condiciones + mensaje de WhatsApp del modal de producto
+    function verPromoBanner(i, manual) {
+      const el = document.getElementById('promo-banner');
+      const slides = el ? el.querySelectorAll('.pb-slide') : [];
+      if (!slides.length) return;
+      bannerIdx = (i + slides.length) % slides.length;
+      slides.forEach((s, j) => {
+        s.classList.toggle('on', j === bannerIdx);
+        if (j === bannerIdx) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      });
+      el.querySelectorAll('.pb-dot').forEach((d, j) => d.classList.toggle('on', j === bannerIdx));
+      if (manual) programarBanner();   // al tocar un punto, la cuenta arranca de nuevo
+    }
+
+    // Se pausa con el mouse encima, con foco de teclado adentro o con la pestaña oculta.
+    // Con "reducir movimiento" no rota sola: quedan los puntos.
+    function programarBanner() {
+      clearTimeout(bannerTimer);
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      bannerTimer = setTimeout(function tic() {
+        const el = document.getElementById('promo-banner');
+        if (!el || !el.querySelector('.pb-dots')) return;
+        const pausado = document.hidden || el.matches(':hover') || !!el.querySelector(':focus-visible');
+        if (!pausado) verPromoBanner(bannerIdx + 1);
+        bannerTimer = setTimeout(tic, BANNER_MS);
+      }, BANNER_MS);
+    }
+
+    // Franjas de condiciones + mensaje de WhatsApp del modal de producto
     function actualizarPromoModal(p) {
-      const aplica = promoAplica(p);
       const wrap = document.getElementById('m-promo');
-      if (wrap) wrap.innerHTML = aplica ? RossoPromo.franjaHTML() : '';
+      if (wrap) wrap.innerHTML = window.RossoPromos
+        ? RossoPromos.visiblesPara(p).map(c => RossoPromos.franjaHTML(c)).join('') : '';
 
       let texto = `Hola 👋, me interesa ${p.nombre} que vi en el catálogo (SKU: ${p.sku}).`;
-      if (aplica) texto += ` ${RossoPromo.lineaWhatsApp()}`;
+      const vigentes = window.RossoPromos ? RossoPromos.vigentesPara(p) : [];
+      if (vigentes.length) texto += ` ${RossoPromos.lineaWhatsApp(vigentes)}`;
       document.getElementById('modal-btn-wp').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
     }
 
@@ -4298,13 +4118,13 @@
       const tree = document.getElementById('cat-tree');
       if (categorias.length === 0) { tree.innerHTML = ''; return; }
 
-      // Acceso directo a la promo, arriba de las categorías
-      const promoHtml = promoVigente() ? `
-        <div class="cat-promo${promoFiltrando() ? ' active' : ''}" id="cat-promo" onclick="togglePromo()">
-          <i class="fa-solid fa-gift"></i>
-          <span class="cat-name">${esc(RossoPromo.cfg.nombre)}</span>
-          <span class="cat-count">${todosLosProductos.filter(promoAplica).length || ''}</span>
-        </div>` : '';
+      // Acceso directo a cada promo con productos puntuales, arriba de las categorías
+      const promoHtml = promosConFiltro().map(c => `
+        <div class="cat-promo${filtroPromo === c.id ? ' active' : ''}" data-promo="${esc(c.id)}" onclick="togglePromo('${esc(c.id)}')">
+          <i class="fa-solid ${RossoPromos.TIPOS[c.tipo].icono}"></i>
+          <span class="cat-name">${esc(c.nombre)}</span>
+          <span class="cat-count">${todosLosProductos.filter(p => RossoPromos.aplicaCon(c, p)).length || ''}</span>
+        </div>`).join('');
 
       tree.innerHTML = promoHtml + categorias.map(cat => {
         const hasSubs = cat.subcategorias.length > 0;
@@ -4373,9 +4193,9 @@
       const prevScroll = bar.scrollLeft;
 
       let html = `<button class="cat-chip${!filtroCat && !promoFiltrando() ? ' active' : ''}" onclick="sliderTodos()">Todos</button>`;
-      if (promoVigente()) {
-        html += `<button class="cat-chip cat-chip-promo${promoFiltrando() ? ' active' : ''}" onclick="togglePromo()"><i class="fa-solid fa-gift"></i> ${esc(RossoPromo.cfg.nombre)}</button>`;
-      }
+      html += promosConFiltro().map(c =>
+        `<button class="cat-chip cat-chip-promo${filtroPromo === c.id ? ' active' : ''}" onclick="togglePromo('${esc(c.id)}')"><i class="fa-solid ${RossoPromos.TIPOS[c.tipo].icono}"></i> ${esc(c.nombre)}</button>`
+      ).join('');
       html += categorias.map(c => {
         const active = filtroCat === c.nombre;
         const open = dropdownCat === c.nombre;
@@ -4389,7 +4209,7 @@
     }
 
     function sliderTodos() {
-      filtroCat = ''; filtroSub = ''; filtroPromo = false;
+      filtroCat = ''; filtroSub = ''; filtroPromo = '';
       cerrarDropdown();
       actualizarSidebarActivo();
       filtrarProductos();
@@ -4534,7 +4354,7 @@
       if (q) params.set('q', q);
       if (filtroCat) params.set('cat', filtroCat);
       if (filtroSub) params.set('sub', filtroSub);
-      if (filtroPromo) params.set('promo', '1');
+      if (filtroPromo) params.set('promo', filtroPromo);
       const qs = params.toString();
       const url = qs ? `${location.pathname}?${qs}` : location.pathname;
       try { history.replaceState(null, '', url); } catch (e) { /* contexto sin History API */ }
@@ -4551,9 +4371,10 @@
       if (input) input.value = q;
       filtroCat = cat;
       filtroSub = cat ? sub : '';   // una subcategoría sin categoría no aplica
-      // ?promo=1: link para historias / estados / newsletter. Si la promo no está
+      // ?promo=id: link para historias / estados / newsletter. Si la promo no está
       // vigente, se ignora al llegar la configuración (alCargarPromo).
-      filtroPromo = params.get('promo') === '1';
+      filtroPromo = params.get('promo') || '';
+      resolverPromoLegada();
       actualizarClearBtn();
     }
 
@@ -4572,7 +4393,7 @@
           .some(v => v?.toLowerCase().includes(q));
         const matchCat = !filtroCat || p.categoria === filtroCat;
         const matchSub = !subVal || p.subcategoria === subVal;
-        const matchPromo = !usarPromo || promoAplica(p);
+        const matchPromo = !usarPromo || RossoPromos.aplicaCon(usarPromo, p);
         // Los destacados ya viven en el carrusel: se excluyen de la grilla.
         // Excepciones: al buscar el carrusel se oculta, así que deben poder encontrarse;
         // y en el filtro de la promo tienen que estar todos los que entran.
@@ -4616,7 +4437,8 @@
     function renderChips() {
       const wrap = document.getElementById('active-filters');
       const chips = [];
-      if (promoFiltrando()) chips.push({ label: RossoPromo.cfg.nombre, action: () => togglePromo(false) });
+      const pf = promoFiltrando();
+      if (pf) chips.push({ label: pf.nombre, action: () => togglePromo('') });
       if (filtroCat) chips.push({ label: filtroCat, action: () => { filtroCat = ''; filtroSub = ''; sincronizarSelects(); filtrarProductos(); } });
       if (filtroSub) chips.push({ label: filtroSub, action: () => { filtroSub = ''; filtrarProductos(); } });
       wrap.innerHTML = chips.map((c, i) =>
@@ -4635,12 +4457,13 @@
         const el = document.getElementById(`cat-main-${esc(filtroCat)}`);
         if (el) el.classList.add('active');
       }
-      const promoEl = document.getElementById('cat-promo');
-      if (promoEl) promoEl.classList.toggle('active', promoFiltrando());
+      const pf = promoFiltrando();
+      document.querySelectorAll('.cat-promo').forEach(el =>
+        el.classList.toggle('active', !!pf && el.dataset.promo === pf.id));
     }
 
     function limpiarFiltros() {
-      filtroCat = ''; filtroSub = ''; filtroPromo = false;
+      filtroCat = ''; filtroSub = ''; filtroPromo = '';
       document.getElementById('search-input').value = '';
       sincronizarSelects();
       document.querySelectorAll('.cat-main').forEach(el => el.classList.remove('active', 'open'));
@@ -4692,7 +4515,7 @@
           <meta itemprop="sku" content="${esc(p.sku)}" />
           ${p.destacado ? '<span class="badge-dest"><i class="fa-solid fa-star" style="font-size:.55rem"></i> Destacado</span>' : ''}
           <div class="prod-img-wrap">
-            ${promoAplica(p) ? RossoPromo.badgeHTML(p.destacado ? 'bajo' : '') : ''}
+            ${badgesPromo(p, p.destacado ? 'bajo' : '')}
             ${imgContent}
             <div class="prod-img-placeholder" style="${hasImg ? 'display:none' : ''}"><i class="fa-solid fa-image"></i></div>
           </div>
@@ -4815,7 +4638,7 @@
         : '<i class="fa-solid fa-list-check"></i> Agregar a mi lista';
       btnAdd.classList.toggle('added', enLista);
 
-      // Promo Pegadora (franja de condiciones) + WhatsApp individual
+      // Promociones (franjas de condiciones) + WhatsApp individual
       actualizarPromoModal(p);
       document.getElementById('modal-btn-full').href = `producto.html?sku=${encodeURIComponent(p.sku)}`;
 
@@ -5076,9 +4899,10 @@
 
       countEl.textContent = `${lista.length} producto${lista.length !== 1 ? 's' : ''}`;
 
-      // Armar mensaje WhatsApp (si algo de la lista entra en la promo, lo avisamos)
+      // Armar mensaje WhatsApp (si algo de la lista entra en una promo, lo avisamos)
       const lineas = lista.map(i => `• ${i.nombre} (SKU: ${i.sku})`).join('\n');
-      const promoLinea = promoEnLista() ? `\n\n${RossoPromo.lineaWhatsApp()}` : '';
+      const enPromo = promosEnLista();
+      const promoLinea = enPromo.length ? `\n\n${RossoPromos.lineaWhatsApp(enPromo)}` : '';
       const msg = encodeURIComponent(
         `Hola 👋, me interesan estos productos que vi en el catálogo:\n\n${lineas}${promoLinea}`
       );
@@ -5167,6 +4991,7 @@
       }
 
       const lineas = lista.map(i => `- ${i.nombre} | SKU: ${i.sku}`).join('\n');
+      const enPromo = promosEnLista();
 
       const cuerpo = [
         `Solicitud de presupuesto`,
@@ -5178,7 +5003,7 @@
         ``,
         `Productos solicitados:`,
         lineas,
-        promoEnLista() ? `\n${RossoPromo.lineaWhatsApp()}` : null,
+        enPromo.length ? `\n${RossoPromos.lineaWhatsApp(enPromo)}` : null,
         msg ? `\nMensaje adicional:\n${msg}` : '',
       ].filter(l => l !== null).join('\n');
 
@@ -5258,10 +5083,12 @@
 
       const pageH = doc.internal.pageSize.height;
 
-      // Promo Pegadora: el cliente puede llevar el PDF a la sucursal, así que
+      // Promociones: el cliente puede llevar el PDF a la sucursal, así que
       // las condiciones y la vigencia van impresas (sin emoji: helvetica no los tiene)
-      if (promoEnLista()) {
-        const nota = doc.splitTextToSize(RossoPromo.lineaTexto(), 172);
+      const enPromo = promosEnLista();
+      if (enPromo.length) {
+        const nota = enPromo.flatMap((c, i) =>
+          [...(i ? [''] : []), ...doc.splitTextToSize(RossoPromos.lineaTexto(c), 172)]);
         const alto = nota.length * 4.2 + 8;
         let y = (doc.lastAutoTable ? doc.lastAutoTable.finalY : 42) + 8;
         if (y + alto > pageH - 20) { doc.addPage(); y = 20; }

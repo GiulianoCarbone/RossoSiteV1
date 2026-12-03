@@ -12,8 +12,8 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
-  <!-- Promo Pegadora: mismas reglas y estilos que el catálogo (vista previa fiel) -->
-  <script src="promo.js"></script>
+  <!-- Promociones: mismas reglas y estilos que el catálogo (vista previa fiel) -->
+  <script src="promos.js"></script>
   <script src="https://upload-widget.cloudinary.com/global/all.js"></script>
   <!-- jsPDF + AutoTable (exportar top de productos a PDF) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1228,7 +1228,7 @@
       background: var(--warning);
     }
 
-    /* ── PROMO PEGADORA (Configuración) ───────────────────────── */
+    /* ── PROMOCIONES (Configuración) ──────────────────────────── */
     .promo-cfg {
       background: white;
       border: 1px solid var(--border);
@@ -1261,7 +1261,8 @@
     }
 
     .promo-estado.en-curso { background: #f0fdf4; border-color: #bbf7d0; color: var(--success); }
-    .promo-estado.programada { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .promo-estado.programada,
+    .promo-estado.hoy-no { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
     .promo-estado.vencida,
     .promo-estado.sin-fechas { background: #fffbeb; border-color: #fde68a; color: var(--warning); }
 
@@ -1381,10 +1382,366 @@
       font-size: 2rem;
     }
 
+    .promo-preview-nota {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .promo-hint.full {
+      grid-column: 1 / -1;
+      margin-top: -6px;
+    }
+
+    .promo-aviso {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .promo-aviso i {
+      margin-top: 2px;
+    }
+
+    .promo-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .promo-vacia {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 16px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    /* Dos renglones: ícono, texto y estado arriba; acciones abajo (la columna es angosta) */
+    .promo-item {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      grid-template-areas: "ico txt chip" "ico acc acc";
+      align-items: center;
+      gap: 8px 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .promo-item.editando {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(39, 46, 104, 0.08);
+    }
+
+    .promo-item-ico {
+      grid-area: ico;
+      align-self: start;
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: white;
+      font-size: 0.85rem;
+    }
+
+    .promo-ico--cuotas {
+      background: var(--brand);
+    }
+
+    .promo-item-txt {
+      grid-area: txt;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .promo-item-txt strong {
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .promo-item-txt span {
+      font-size: 0.74rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .promo-chip {
+      grid-area: chip;
+      align-self: start;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: help;
+    }
+
+    .promo-chip.en-curso { background: #f0fdf4; border-color: #bbf7d0; color: var(--success); }
+    .promo-chip.programada,
+    .promo-chip.hoy-no { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .promo-chip.vencida,
+    .promo-chip.sin-fechas { background: #fffbeb; border-color: #fde68a; color: var(--warning); }
+
+    .promo-item-acc {
+      grid-area: acc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .promo-item-acc button {
+      height: 30px;
+      min-width: 30px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: white;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .promo-item-acc button:hover:not(:disabled) {
+      color: var(--brand);
+      border-color: var(--brand);
+    }
+
+    .promo-item-acc button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .promo-item-acc button.peligro:hover {
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    .promo-item-acc .promo-btn-editar {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .promo-nuevas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .promo-nuevas button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 8px;
+      background: white;
+      color: var(--brand);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .promo-nuevas button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .promo-editor {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 80px;
+    }
+
+    .promo-editor-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .promo-editor-head strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .promo-editor-head #promo-ed-tipo {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .promo-dias {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .field .promo-dias label {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .field .promo-dias input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .promo-dias span {
+      display: inline-block;
+      min-width: 48px;
+      padding: 6px 10px;
+      text-align: center;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: white;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .promo-dias input:checked+span {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: white;
+    }
+
+    .promo-dias input:focus-visible+span {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .field .promo-check {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .field .promo-check input {
+      padding: 0;
+      margin-top: 2px;
+      accent-color: var(--brand);
+    }
+
+    .promo-alc-modo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin-bottom: 4px;
+    }
+
+    .field .promo-alc-modo label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .field .promo-alc-modo input {
+      padding: 0;
+      accent-color: var(--brand);
+    }
+
+    .promo-alc-todas {
+      font-weight: 700;
+    }
+
+    .promo-editor-acc {
+      display: flex;
+      gap: 8px;
+    }
+
+    .promo-btn-sec {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .promo-btn-pri {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--brand);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .promo-btn-pri:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
     @media (max-width: 600px) {
       .promo-cfg-grid {
         grid-template-columns: 1fr;
       }
+
     }
 
     /* ── IMAGE UPLOAD ─────────────────────────────────────────── */
@@ -2963,76 +3320,160 @@
             </button>
           </div>
 
-          <!-- ── PROMO PEGADORA ── -->
-          <div class="promo-cfg">
+          <!-- ── PROMOCIONES (config/promos; reglas, textos y estilos en promos.js) ── -->
+          <div class="promo-cfg" id="promo-cfg">
             <h3 style="font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:8px">
-              <i class="fa-solid fa-gift" style="color:var(--accent)"></i> Promo Pegadora
+              <i class="fa-solid fa-tags" style="color:var(--accent)"></i> Promociones
             </h3>
             <p style="font-size:0.8rem;color:var(--muted);margin-bottom:14px">
-              Muestra el badge, las condiciones y las bolsas de regalo en la calculadora del catálogo y de la ficha
-              de producto. Solo se ve con la promo prendida y entre las fechas elegidas: al terminar, se apaga sola.
+              Banner del catálogo, badge en las tarjetas, condiciones en cada producto y filtro para compartir. Pueden
+              convivir varias: cada una se ve solo prendida y entre sus fechas, y al terminar se apaga sola. Si hay
+              varias a la vez, el banner las va rotando en este orden.
             </p>
 
-            <div id="promo-estado" class="promo-estado"></div>
+            <div id="promo-aviso" class="promo-aviso" style="display:none"></div>
+            <div id="promo-lista" class="promo-lista">
+              <div class="promo-vacia">Cargando promociones...</div>
+            </div>
 
-            <label class="toggle-item" style="margin:14px 0 16px">
-              <div class="toggle-switch">
-                <input type="checkbox" id="promo-activo" onchange="previewPromo()" />
-                <span class="toggle-track"></span>
-              </div>
-              <span class="toggle-label">Promo prendida</span>
-            </label>
+            <div class="promo-nuevas">
+              <span>Nueva promo:</span>
+              <button type="button" onclick="nuevaPromo('cuotas')"><i class="fa-solid fa-credit-card"></i> Cuotas sin interés</button>
+              <button type="button" onclick="nuevaPromo('pegadora')"><i class="fa-solid fa-gift"></i> Pegamento de regalo</button>
+              <button type="button" onclick="nuevaPromo('otra')"><i class="fa-solid fa-tag"></i> Otra</button>
+            </div>
 
-            <div class="promo-cfg-grid">
-              <div class="field">
-                <label for="promo-desde">Desde (00:00 h)</label>
-                <input type="date" id="promo-desde" oninput="previewPromo()" />
+            <div id="promo-editor" class="promo-editor" style="display:none"
+              oninput="promoCambiada = true" onchange="promoCambiada = true">
+              <div class="promo-editor-head">
+                <span class="promo-item-ico" id="promo-ed-ico"></span>
+                <div>
+                  <strong id="promo-ed-titulo">Nueva promo</strong>
+                  <span id="promo-ed-tipo"></span>
+                </div>
               </div>
-              <div class="field">
-                <label for="promo-hasta">Hasta (23:59 h)</label>
-                <input type="date" id="promo-hasta" oninput="previewPromo()" />
+
+              <div id="promo-estado" class="promo-estado"></div>
+
+              <label class="toggle-item" style="margin:14px 0 16px">
+                <div class="toggle-switch">
+                  <input type="checkbox" id="promo-activo" onchange="previewPromo()" />
+                  <span class="toggle-track"></span>
+                </div>
+                <span class="toggle-label">Promo prendida</span>
+              </label>
+
+              <div class="promo-cfg-grid">
+                <div class="field">
+                  <label for="promo-desde">Desde (00:00 h)</label>
+                  <input type="date" id="promo-desde" oninput="previewPromo()" />
+                </div>
+                <div class="field">
+                  <label for="promo-hasta">Hasta (23:59 h)</label>
+                  <input type="date" id="promo-hasta" oninput="previewPromo()" />
+                </div>
+                <div class="field full">
+                  <label for="promo-nombre">Nombre de la promo</label>
+                  <input type="text" id="promo-nombre" maxlength="40" placeholder="Ej: Jueves Macro" oninput="previewPromo()" />
+                  <span class="promo-hint">Va arriba del banner, en el filtro del catálogo y en el mensaje de WhatsApp.</span>
+                </div>
+
+                <!-- Pegamento de regalo -->
+                <div class="field" data-promo-tipo="pegadora">
+                  <label for="promo-m2">m² por bolsa de regalo</label>
+                  <input type="number" id="promo-m2" min="1" step="0.5" oninput="previewPromo()" />
+                </div>
+
+                <!-- Cuotas sin interés -->
+                <div class="field" data-promo-tipo="cuotas">
+                  <label for="promo-cuotas">Cantidad de cuotas</label>
+                  <input type="number" id="promo-cuotas" min="2" max="48" step="1" oninput="previewPromo()" />
+                </div>
+                <div class="field full" data-promo-tipo="cuotas">
+                  <label for="promo-medios">¿Con qué bancos o tarjetas?</label>
+                  <input type="text" id="promo-medios" maxlength="120"
+                    placeholder="Ej: tarjetas de crédito Visa y Mastercard del Banco Macro" oninput="previewPromo()" />
+                </div>
+
+                <!-- Otra -->
+                <div class="field" data-promo-tipo="otra">
+                  <label for="promo-destacado">Texto grande del cupón (máx. 12)</label>
+                  <input type="text" id="promo-destacado" maxlength="12" placeholder="Ej: 15% OFF" oninput="previewPromo()" />
+                </div>
+                <div class="field" data-promo-tipo="otra">
+                  <label for="promo-detalle">Debajo, en chico (opcional)</label>
+                  <input type="text" id="promo-detalle" maxlength="30" placeholder="Ej: pagando en efectivo" oninput="previewPromo()" />
+                </div>
+
+                <div class="field full">
+                  <label>Días de la semana</label>
+                  <div class="promo-dias" id="promo-dias">
+                    <label><input type="checkbox" value="1" onchange="previewPromo()" /><span>Lun</span></label>
+                    <label><input type="checkbox" value="2" onchange="previewPromo()" /><span>Mar</span></label>
+                    <label><input type="checkbox" value="3" onchange="previewPromo()" /><span>Mié</span></label>
+                    <label><input type="checkbox" value="4" onchange="previewPromo()" /><span>Jue</span></label>
+                    <label><input type="checkbox" value="5" onchange="previewPromo()" /><span>Vie</span></label>
+                    <label><input type="checkbox" value="6" onchange="previewPromo()" /><span>Sáb</span></label>
+                    <label><input type="checkbox" value="0" onchange="previewPromo()" /><span>Dom</span></label>
+                  </div>
+                  <span class="promo-hint">Sin ninguno tildado vale todos los días entre las fechas.</span>
+                  <label class="promo-check" id="promo-avisar-wrap" style="display:none">
+                    <input type="checkbox" id="promo-avisar" onchange="previewPromo()" />
+                    <span>Los otros días, mostrarla igual avisando cuándo vale (en el banner y en cada producto,
+                      sin badge en las tarjetas). Si no, esos días no se ve.</span>
+                  </label>
+                </div>
+
+                <div class="field">
+                  <label for="promo-badge">Texto del badge (opcional, máx. 24)</label>
+                  <input type="text" id="promo-badge" maxlength="24" oninput="previewPromo()" />
+                </div>
+                <div class="field">
+                  <label for="promo-titulo">Titular del banner (opcional)</label>
+                  <input type="text" id="promo-titulo" maxlength="80" oninput="previewPromo()" />
+                </div>
+                <span class="promo-hint full">Vacíos, se arman solos: el texto gris de cada campo es lo que se va a ver.</span>
+
+                <div class="field full">
+                  <label for="promo-condiciones">Condiciones</label>
+                  <textarea id="promo-condiciones" rows="3" maxlength="300" oninput="previewPromo()"></textarea>
+                  <span class="promo-hint" id="promo-cond-hint"></span>
+                </div>
+
+                <div class="field full">
+                  <label>Productos que entran</label>
+                  <div class="promo-alc-modo">
+                    <label><input type="radio" name="promo-alc-modo" value="todo" onchange="cambiarModoAlcance()" /> Todo el catálogo</label>
+                    <label><input type="radio" name="promo-alc-modo" value="algunos" onchange="cambiarModoAlcance()" /> Algunas categorías</label>
+                  </div>
+                  <div id="promo-alcance" class="promo-alcance"></div>
+                  <span class="promo-hint" id="promo-alc-hint"></span>
+                </div>
+                <div class="field full">
+                  <label for="promo-excluidos">SKUs que no entran (opcional)</label>
+                  <textarea id="promo-excluidos" rows="2" placeholder="Ej: 36705, 37241" oninput="previewPromo()"></textarea>
+                </div>
               </div>
-              <div class="field">
-                <label for="promo-nombre">Nombre de la promo</label>
-                <input type="text" id="promo-nombre" maxlength="40" oninput="previewPromo()" />
+
+              <div id="promo-cuenta" class="promo-cuenta"></div>
+
+              <div class="promo-preview">
+                <div class="promo-preview-label">Vista previa</div>
+                <div class="promo-preview-card">
+                  <div class="promo-preview-img" id="promo-preview-badge"></div>
+                </div>
+                <div class="promo-banner" id="promo-preview-banner" style="--pb-muesca:#f9fafb"></div>
+                <div id="promo-preview-franja"></div>
               </div>
-              <div class="field">
-                <label for="promo-m2">m² por bolsa de regalo</label>
-                <input type="number" id="promo-m2" min="1" step="0.5" oninput="previewPromo()" />
-              </div>
-              <div class="field full">
-                <label for="promo-badge">Texto del badge (máx. 24 caracteres)</label>
-                <input type="text" id="promo-badge" maxlength="24" oninput="previewPromo()" />
-              </div>
-              <div class="field full">
-                <label for="promo-condiciones">Condiciones</label>
-                <textarea id="promo-condiciones" rows="3" maxlength="300" oninput="previewPromo()"></textarea>
-                <span class="promo-hint">La vigencia («Válida del … al …») se agrega sola con las fechas.</span>
-              </div>
-              <div class="field full">
-                <label>Productos que entran</label>
-                <div id="promo-alcance" class="promo-alcance"></div>
-              </div>
-              <div class="field full">
-                <label for="promo-excluidos">SKUs que no entran (opcional)</label>
-                <textarea id="promo-excluidos" rows="2" placeholder="Ej: 36705, 37241" oninput="previewPromo()"></textarea>
+
+              <div class="promo-editor-acc">
+                <button type="button" class="promo-btn-sec" onclick="cerrarEditorPromo()">Cancelar</button>
+                <button type="button" class="promo-btn-pri" id="btn-promo-save" onclick="guardarPromo()">
+                  <i class="fa-solid fa-floppy-disk"></i> Guardar promo
+                </button>
               </div>
             </div>
 
-            <div id="promo-cuenta" class="promo-cuenta"></div>
-
-            <div class="promo-preview">
-              <div class="promo-preview-label">Vista previa</div>
-              <div class="promo-preview-card">
-                <div class="promo-preview-img" id="promo-preview-badge"><i class="fa-solid fa-image"></i></div>
-              </div>
-              <div id="promo-preview-franja"></div>
-            </div>
-
-            <button onclick="guardarConfigPromo()" id="btn-promo-save"
-              style="background:var(--brand);color:white;border:none;border-radius:8px;padding:10px 18px;font-size:0.85rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%;justify-content:center;transition:background 0.2s">
-              <i class="fa-solid fa-floppy-disk"></i> Guardar promo
-            </button>
             <div id="config-promo-msg"
               style="margin-top:12px;font-size:0.8rem;font-weight:600;display:none;padding:8px 12px;border-radius:6px;text-align:center">
             </div>
@@ -5092,7 +5533,7 @@
         document.querySelector('.search-wrap').style.visibility = 'hidden';
         document.querySelector('.topbar-right').style.visibility = 'hidden';
         if (filterBar) filterBar.style.display = 'none';
-        cargarConfigPromo();
+        cargarPromos();
         cargarConfigOfertas();
         cargarConfigSlider();
         cargarConfigDestacados();
@@ -5106,74 +5547,229 @@
     }
 
     /* ══════════════════════════════════════════════════════════════
-       PROMO PEGADORA  (config/promoPegadora — reglas y estilos en promo.js)
-       Se repite unas 3 veces al año: la próxima vez alcanza con cambiar las
-       fechas. Sin fechas no se muestra: la Ley 24.240 (art. 7) pide que una
-       oferta al público diga cuándo empieza y cuándo termina.
+       PROMOCIONES  (config/promos — reglas, textos y estilos en promos.js)
+       Pueden convivir varias. Se guarda la lista entera en un solo doc
+       (1 lectura por visita en el catálogo). La Pegadora se repite unas 3
+       veces al año: la próxima vez alcanza con cambiar las fechas.
+       Sin fechas no se prende: la Ley 24.240 (art. 7) pide que una oferta
+       al público diga cuándo empieza y cuándo termina.
     ═══════════════════════════════════════════════════════════════ */
     const _isoLocal = d =>
       `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const CATALOGO_URL = 'https://www.rossomateriales.site/catalogo.html';
 
-    async function cargarConfigPromo() {
-      if (!window.RossoPromo) return;
-      let cfg;
+    let promosPanel = [];          // lo guardado, en el orden del banner
+    let promosFormato = 'nuevo';   // 'nuevo' | 'legado' (solo la Pegadora vieja) | 'vacio'
+    let promosCargadas = false;    // sin leer lo guardado no se escribe (se pisaría)
+    let promoEdit = null;          // { idx: posición, o -1 si es nueva; tipo; id }
+    let promoCambiada = false;     // hay cambios sin guardar en el editor
+
+    async function cargarPromos() {
+      if (!window.RossoPromos) return;
       try {
-        const doc = await db.collection('config').doc(RossoPromo.DOC).get();
-        if (doc.exists) {
-          cfg = RossoPromo.normalizar(doc.data());
-        } else {
-          // Primera vez: textos por defecto, apagada, y el mes en curso como sugerencia de fechas
-          const hoy = new Date();
-          cfg = RossoPromo.normalizar({
-            desde: _isoLocal(new Date(hoy.getFullYear(), hoy.getMonth(), 1)),
-            hasta: _isoLocal(new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0))
-          });
-        }
+        const r = await RossoPromos.leer(db);
+        promosPanel = r.lista;
+        promosFormato = r.formato;
+        promosCargadas = true;
       } catch (e) {
-        console.error('Error cargando la promo:', e);
-        cfg = RossoPromo.normalizar({});
-        mostrarMsgPromo('No se pudo leer la promo guardada.', 'error');
+        console.error('Error cargando las promociones:', e);
+        mostrarMsgPromo('No se pudieron leer las promociones guardadas. Recargá la página antes de editar.', 'error');
+      }
+      renderListaPromos();
+    }
+
+    const _fechaCorta = s => {
+      const [y, m, d] = (s || '').split('-').map(Number);
+      return d ? `${d}/${m}` : '';
+    };
+    const _visiblesPanel = () => todosLosProductos.filter(p => p.disponible !== false);
+
+    function renderListaPromos() {
+      const wrap = document.getElementById('promo-lista');
+      const aviso = document.getElementById('promo-aviso');
+      if (promosFormato === 'legado') {
+        aviso.innerHTML = '<i class="fa-solid fa-circle-info"></i><span>Esta es la Promo Pegadora del formato anterior: ' +
+          'sigue andando igual. Pasa al formato nuevo la primera vez que guardes algo acá.</span>';
+        aviso.style.display = '';
+      } else {
+        aviso.style.display = 'none';
       }
 
-      document.getElementById('promo-activo').checked = cfg.activo;
-      document.getElementById('promo-desde').value = cfg.desde;
-      document.getElementById('promo-hasta').value = cfg.hasta;
-      document.getElementById('promo-nombre').value = cfg.nombre;
-      document.getElementById('promo-m2').value = cfg.m2PorBolsa;
-      document.getElementById('promo-badge').value = cfg.badge;
-      document.getElementById('promo-condiciones').value = cfg.condiciones;
-      document.getElementById('promo-excluidos').value = cfg.excluidos.join(', ');
-      renderPromoAlcance(cfg.alcance);
+      if (!promosCargadas && !promosPanel.length) {
+        wrap.innerHTML = '<div class="promo-vacia">No se pudieron leer las promociones.</div>';
+        return;
+      }
+      if (!promosPanel.length) {
+        wrap.innerHTML = '<div class="promo-vacia">Todavía no hay promociones. Creá la primera con los botones de abajo.</div>';
+        return;
+      }
+
+      const n = promosPanel.length;
+      wrap.innerHTML = promosPanel.map((c, i) => {
+        const est = RossoPromos.estadoCon(c);
+        const cuantos = todosLosProductos.length
+          ? `${_visiblesPanel().filter(p => RossoPromos.aplicaCon(c, p)).length} productos` : '';
+        const detalle = [
+          c.tipo === 'cuotas' ? `${c.cuotas} cuotas${c.medios ? ` con ${c.medios}` : ''}`
+            : c.tipo === 'pegadora' ? `1 bolsa cada ${RossoPromos.fmtM2(c.m2PorBolsa)} m²`
+              : [c.destacado, c.detalle].filter(Boolean).join(' '),
+          RossoPromos.diasTexto(c),
+          c.desde && c.hasta ? `del ${_fechaCorta(c.desde)} al ${_fechaCorta(c.hasta)}` : 'sin fechas',
+          c.todo ? 'todo el catálogo' : cuantos
+        ].filter(Boolean).join(' · ');
+        return `
+          <div class="promo-item${promoEdit && promoEdit.idx === i ? ' editando' : ''}">
+            <span class="promo-item-ico promo-ico--${c.tipo}"><i class="fa-solid ${RossoPromos.TIPOS[c.tipo].icono}"></i></span>
+            <div class="promo-item-txt">
+              <strong>${escHtml(c.nombre)}</strong>
+              <span title="${escAttr(detalle)}">${escHtml(detalle)}</span>
+            </div>
+            <span class="promo-chip ${est.codigo}" title="${escAttr(est.texto)}">${escHtml(est.corto)}</span>
+            <div class="promo-item-acc">
+              ${n > 1 ? `
+              <button type="button" title="Subir (orden del banner)" onclick="moverPromo(${i}, -1)"${i === 0 ? ' disabled' : ''}><i class="fa-solid fa-arrow-up"></i></button>
+              <button type="button" title="Bajar (orden del banner)" onclick="moverPromo(${i}, 1)"${i === n - 1 ? ' disabled' : ''}><i class="fa-solid fa-arrow-down"></i></button>` : ''}
+              ${c.todo ? '' : `<button type="button" title="Copiar el link del catálogo filtrado por esta promo" onclick="copiarLinkPromo(${i})"><i class="fa-solid fa-link"></i></button>`}
+              <button type="button" title="Duplicar" onclick="duplicarPromo(${i})"><i class="fa-regular fa-copy"></i></button>
+              <button type="button" title="Eliminar" class="peligro" onclick="eliminarPromo(${i})"><i class="fa-regular fa-trash-can"></i></button>
+              <button type="button" class="promo-btn-editar" onclick="editarPromo(${i})"><i class="fa-solid fa-pen"></i> Editar</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function _descartarCambiosPromo() {
+      return !(promoEdit && promoCambiada) || confirm('Hay cambios sin guardar en la promo que estás editando. ¿Descartarlos?');
+    }
+
+    function editarPromo(i) {
+      if (!_descartarCambiosPromo()) return;
+      const c = promosPanel[i];
+      promoEdit = { idx: i, tipo: c.tipo, id: c.id };
+      abrirEditorPromo(c);
+    }
+
+    function nuevaPromo(tipo) {
+      if (!_descartarCambiosPromo()) return;
+      const hoy = new Date();
+      const c = {
+        ...RossoPromos.nueva(tipo),
+        // El mes en curso como sugerencia de fechas
+        desde: _isoLocal(new Date(hoy.getFullYear(), hoy.getMonth(), 1)),
+        hasta: _isoLocal(new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0))
+      };
+      promoEdit = { idx: -1, tipo: c.tipo, id: '' };
+      abrirEditorPromo(c);
+    }
+
+    function duplicarPromo(i) {
+      if (!_descartarCambiosPromo()) return;
+      const c = { ...promosPanel[i], id: '', activo: false, nombre: `${promosPanel[i].nombre} (copia)`.slice(0, 40) };
+      promoEdit = { idx: -1, tipo: c.tipo, id: '' };
+      abrirEditorPromo(c);
+      mostrarMsgPromo('Copia lista para editar: se crea recién al guardar.', '');
+    }
+
+    function abrirEditorPromo(c) {
+      const tipo = RossoPromos.TIPOS[c.tipo];
+      document.getElementById('promo-ed-titulo').textContent = promoEdit.idx === -1 ? 'Nueva promo' : `Editar: ${c.nombre}`;
+      document.getElementById('promo-ed-tipo').textContent = tipo.nombre;
+      const ico = document.getElementById('promo-ed-ico');
+      ico.className = `promo-item-ico promo-ico--${c.tipo}`;
+      ico.innerHTML = `<i class="fa-solid ${tipo.icono}"></i>`;
+      document.querySelectorAll('#promo-editor [data-promo-tipo]').forEach(el => {
+        el.style.display = el.dataset.promoTipo === c.tipo ? '' : 'none';
+      });
+
+      const val = (id, v) => { document.getElementById(id).value = v == null ? '' : v; };
+      document.getElementById('promo-activo').checked = c.activo;
+      val('promo-desde', c.desde);
+      val('promo-hasta', c.hasta);
+      val('promo-nombre', c.nombre);
+      val('promo-m2', c.m2PorBolsa);
+      val('promo-cuotas', c.cuotas);
+      val('promo-medios', c.medios);
+      val('promo-destacado', c.destacado);
+      val('promo-detalle', c.detalle);
+      val('promo-badge', c.badge);
+      val('promo-titulo', c.titulo);
+      val('promo-condiciones', c.condiciones);
+      val('promo-excluidos', c.excluidos.join(', '));
+      document.querySelectorAll('#promo-dias input').forEach(i => { i.checked = c.dias.includes(Number(i.value)); });
+      document.getElementById('promo-avisar').checked = c.avisarDias;
+      document.querySelector(`input[name="promo-alc-modo"][value="${c.todo ? 'todo' : 'algunos'}"]`).checked = true;
+      renderPromoAlcance(c.alcance);
+      document.getElementById('promo-cond-hint').textContent = c.tipo === 'cuotas'
+        ? 'Las cuotas, los bancos o tarjetas, los días y la vigencia se agregan solos. En cuotas sin interés conviene informar el CFT (0%).'
+        : 'La vigencia («Válida del … al …») y los días se agregan solos.';
+
+      const ed = document.getElementById('promo-editor');
+      ed.style.display = '';
+      promoCambiada = false;
+      cambiarModoAlcance();
+      renderListaPromos();
+      ed.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function cerrarEditorPromo(sinPreguntar) {
+      if (!sinPreguntar && !_descartarCambiosPromo()) return;
+      document.getElementById('promo-editor').style.display = 'none';
+      promoEdit = null;
+      promoCambiada = false;
+      renderListaPromos();
+    }
+
+    function cambiarModoAlcance() {
+      const todo = document.querySelector('input[name="promo-alc-modo"][value="todo"]').checked;
+      document.getElementById('promo-alcance').style.display = todo ? 'none' : '';
+      document.getElementById('promo-alc-hint').textContent = todo
+        ? 'Con todo el catálogo no se marcan las tarjetas (estarían todas): se anuncia en el banner y en cada producto.'
+        : 'Tildá «Todas» para incluir también las subcategorías que se creen más adelante.';
       previewPromo();
     }
 
     // Una casilla por subcategoría (o por categoría, si no tiene), con cuántos
-    // productos visibles tiene cada una
+    // productos visibles tiene cada una. «Todas» guarda la categoría entera.
     function renderPromoAlcance(seleccion) {
       const wrap = document.getElementById('promo-alcance');
       const sel = new Set(seleccion);
-      const visibles = todosLosProductos.filter(p => p.disponible !== false);
+      const visibles = _visiblesPanel();
       const contar = (cat, sub) =>
         visibles.filter(p => p.categoria === cat && (sub == null || p.subcategoria === sub)).length;
       const conocidas = new Set();
 
       if (categorias.length === 0) {
         wrap.innerHTML = '<div style="padding:10px 12px;font-size:0.8rem;color:var(--muted)">Cargando categorías...</div>';
+        return;
       }
 
       let html = categorias.map(c => {
         const subs = c.subcategorias || [];
-        const items = subs.length
-          ? subs.map(s => ({ clave: `${c.nombre} › ${s}`, label: s, n: contar(c.nombre, s) }))
-          : [{ clave: c.nombre, label: 'Toda la categoría', n: contar(c.nombre) }];
+        conocidas.add(c.nombre);
+        const entera = sel.has(c.nombre);
+        if (!subs.length) {
+          return `
+            <details${entera ? ' open' : ''}>
+              <summary>${escHtml(c.nombre)}<span class="promo-alc-n"></span></summary>
+              <label class="promo-alc-item">
+                <input type="checkbox" value="${escAttr(c.nombre)}"${entera ? ' checked' : ''} onchange="previewPromo()" />
+                Toda la categoría <small>${contar(c.nombre)}</small>
+              </label>
+            </details>`;
+        }
+        const items = subs.map(s => ({ clave: `${c.nombre} › ${s}`, label: s, n: contar(c.nombre, s) }));
         items.forEach(i => conocidas.add(i.clave));
-        const abierta = items.some(i => sel.has(i.clave));
+        const abierta = entera || items.some(i => sel.has(i.clave));
         return `
           <details${abierta ? ' open' : ''}>
             <summary>${escHtml(c.nombre)}<span class="promo-alc-n"></span></summary>
+            <label class="promo-alc-item promo-alc-todas">
+              <input type="checkbox" data-cat="${escAttr(c.nombre)}"${entera ? ' checked' : ''} onchange="tildarCategoriaPromo(this)" />
+              Todas <small>${contar(c.nombre)}</small>
+            </label>
             ${items.map(i => `
               <label class="promo-alc-item">
-                <input type="checkbox" value="${escAttr(i.clave)}"${sel.has(i.clave) ? ' checked' : ''} onchange="previewPromo()" />
+                <input type="checkbox" value="${escAttr(i.clave)}"${entera || sel.has(i.clave) ? ' checked' : ''} onchange="tildarSubPromo(this)" />
                 ${escHtml(i.label)} <small>${i.n}</small>
               </label>`).join('')}
           </details>`;
@@ -5182,7 +5778,7 @@
       // Lo guardado que ya no coincide con ninguna categoría (p. ej. se renombró):
       // queda a la vista para poder destildarlo
       const huerfanas = (seleccion || []).filter(k => !conocidas.has(k));
-      if (huerfanas.length && categorias.length) {
+      if (huerfanas.length) {
         html += `
           <details open>
             <summary>Guardadas que ya no existen<span class="promo-alc-n"></span></summary>
@@ -5192,60 +5788,117 @@
               </label>`).join('')}
           </details>`;
       }
-      if (categorias.length) wrap.innerHTML = html;
+      wrap.innerHTML = html;
+    }
+
+    function tildarCategoriaPromo(el) {
+      el.closest('details').querySelectorAll('input[value]').forEach(i => { i.checked = el.checked; });
+      previewPromo();
+    }
+
+    function tildarSubPromo(el) {
+      const d = el.closest('details');
+      const todas = d.querySelector('input[data-cat]');
+      if (todas) todas.checked = [...d.querySelectorAll('input[value]')].every(i => i.checked);
+      previewPromo();
+    }
+
+    function leerAlcancePromo() {
+      const out = [];
+      document.querySelectorAll('#promo-alcance details').forEach(d => {
+        const todas = d.querySelector('input[data-cat]');
+        if (todas && todas.checked) { out.push(todas.dataset.cat); return; }
+        d.querySelectorAll('input[value]:checked').forEach(i => out.push(i.value));
+      });
+      return [...new Set(out)];
     }
 
     function leerPromoForm() {
-      const excluidos = document.getElementById('promo-excluidos').value
-        .split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+      const v = id => document.getElementById(id).value.trim();
+      const excluidos = v('promo-excluidos').split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
       return {
+        id: promoEdit ? promoEdit.id : '',
+        tipo: promoEdit ? promoEdit.tipo : 'pegadora',
         activo: document.getElementById('promo-activo').checked,
-        desde: document.getElementById('promo-desde').value,
-        hasta: document.getElementById('promo-hasta').value,
-        nombre: document.getElementById('promo-nombre').value.trim(),
-        m2PorBolsa: parseFloat(document.getElementById('promo-m2').value),
-        badge: document.getElementById('promo-badge').value.trim(),
-        condiciones: document.getElementById('promo-condiciones').value.trim(),
-        alcance: [...document.querySelectorAll('#promo-alcance input[type=checkbox]:checked')].map(i => i.value),
+        desde: v('promo-desde'),
+        hasta: v('promo-hasta'),
+        nombre: v('promo-nombre'),
+        m2PorBolsa: parseFloat(v('promo-m2')),
+        cuotas: parseInt(v('promo-cuotas'), 10),
+        medios: v('promo-medios'),
+        destacado: v('promo-destacado'),
+        detalle: v('promo-detalle'),
+        badge: v('promo-badge'),
+        titulo: v('promo-titulo'),
+        condiciones: v('promo-condiciones'),
+        dias: [...document.querySelectorAll('#promo-dias input:checked')].map(i => Number(i.value)),
+        avisarDias: document.getElementById('promo-avisar').checked,
+        todo: document.querySelector('input[name="promo-alc-modo"][value="todo"]').checked,
+        alcance: leerAlcancePromo(),
         excluidos: [...new Set(excluidos)]
       };
     }
 
     // ¿Las condiciones dicen el mismo número de m² que usa la calculadora?
     function condicionesMencionanM2(c) {
-      if (!(c.m2PorBolsa > 0)) return true;
+      if (c.tipo !== 'pegadora' || !(c.m2PorBolsa > 0)) return true;
       const num = String(c.m2PorBolsa).replace('.', '[.,]');
       return new RegExp(`(^|[^\\d.,])${num}\\s*m`, 'i').test(c.condiciones || '');
     }
 
-    function previewPromo() {
-      if (!window.RossoPromo) return;
-      const crudo = leerPromoForm();
-      const cfg = RossoPromo.normalizar(crudo);
+    // ¿Entre las fechas cae alguno de los días elegidos?
+    function hayDiaEnFechas(c) {
+      if (!c.dias.length) return true;
+      if (!c.desde || !c.hasta) return true;
+      const [y, m, d] = c.desde.split('-').map(Number);
+      for (let i = 0; i < 7; i++) {
+        const dia = new Date(y, m - 1, d + i);
+        if (_isoLocal(dia) > c.hasta) return false;
+        if (c.dias.includes(dia.getDay())) return true;
+      }
+      return false;
+    }
 
-      const est = RossoPromo.estadoCon(cfg);
+    function previewPromo() {
+      if (!window.RossoPromos || !promoEdit) return;
+      const crudo = leerPromoForm();
+      const c = RossoPromos.normalizar(crudo);
+
+      const est = RossoPromos.estadoCon(c);
       const estEl = document.getElementById('promo-estado');
       estEl.className = `promo-estado ${est.codigo}`;
       estEl.textContent = est.texto;
 
-      const visibles = todosLosProductos.filter(p => p.disponible !== false);
-      const entran = visibles.filter(p => RossoPromo.aplicaCon(cfg, p)).length;
-      const skus = new Set(todosLosProductos.map(p => String(p.sku)));
-      const noExisten = cfg.excluidos.filter(s => !skus.has(s));
+      document.getElementById('promo-avisar-wrap').style.display = c.dias.length ? '' : 'none';
+      // Lo que se ve si se dejan vacíos
+      document.getElementById('promo-badge').placeholder = RossoPromos.badgeTexto({ ...c, badge: '' });
+      document.getElementById('promo-titulo').placeholder = RossoPromos.tituloTexto({ ...c, titulo: '' });
 
-      let html = todosLosProductos.length
-        ? `Entra en <strong>${entran}</strong> producto${entran === 1 ? '' : 's'} visible${entran === 1 ? '' : 's'} del catálogo.`
-        : 'Cargando productos...';
-      if (!cfg.alcance.length) html += '<span class="aviso">No hay nada tildado: el badge no va a aparecer en ningún producto.</span>';
+      const visibles = _visiblesPanel();
+      const entran = visibles.filter(p => RossoPromos.aplicaCon(c, p)).length;
+      const skus = new Set(todosLosProductos.map(p => String(p.sku)));
+      const noExisten = c.excluidos.filter(s => !skus.has(s));
+      let html = !todosLosProductos.length ? 'Cargando productos...'
+        : c.todo ? `Entra <strong>todo el catálogo</strong>: ${entran} producto${entran === 1 ? '' : 's'} visible${entran === 1 ? '' : 's'}.`
+          : `Entra en <strong>${entran}</strong> producto${entran === 1 ? '' : 's'} visible${entran === 1 ? '' : 's'} del catálogo.`;
+      if (!c.todo && !c.alcance.length) html += '<span class="aviso">No hay nada tildado: no va a aparecer en ningún producto.</span>';
       if (todosLosProductos.length && noExisten.length) html += `<span class="aviso">No encontré estos SKUs: ${escHtml(noExisten.join(', '))}</span>`;
       if (!condicionesMencionanM2(crudo)) html += `<span class="aviso">Las condiciones no dicen «${escHtml(String(crudo.m2PorBolsa))} m²», pero la calculadora regala 1 bolsa cada ${escHtml(String(crudo.m2PorBolsa))} m².</span>`;
+      if (!hayDiaEnFechas(c)) html += '<span class="aviso">Entre esas fechas no cae ninguno de los días elegidos.</span>';
       document.getElementById('promo-cuenta').innerHTML = html;
 
-      document.getElementById('promo-preview-badge').innerHTML = RossoPromo.badgeHTML('', cfg) + '<i class="fa-solid fa-image"></i>';
-      document.getElementById('promo-preview-franja').innerHTML = RossoPromo.franjaHTML(cfg);
+      // Vista previa como si estuviera prendida
+      const vista = { ...c, activo: true };
+      document.getElementById('promo-preview-badge').innerHTML = c.todo
+        ? '<i class="fa-solid fa-image"></i><span class="promo-preview-nota">Sin badge: es para todo el catálogo</span>'
+        : `<div class="promo-badges">${RossoPromos.badgeHTML(vista)}</div><i class="fa-solid fa-image"></i>`;
+      document.getElementById('promo-preview-banner').innerHTML = RossoPromos.cuponHTML(vista, c.todo ? ''
+        : '<button type="button" class="pb-cta" tabindex="-1">Ver productos en promo <i class="fa-solid fa-arrow-right"></i></button>');
+      document.getElementById('promo-preview-franja').innerHTML = RossoPromos.franjaHTML(vista);
 
       document.querySelectorAll('#promo-alcance details').forEach(d => {
-        const n = d.querySelectorAll('input:checked').length;
+        const todas = d.querySelector('input[data-cat]');
+        const n = todas && todas.checked ? 'todas' : d.querySelectorAll('input[value]:checked').length;
         const s = d.querySelector('.promo-alc-n');
         if (s) s.textContent = n ? ` · ${n}` : '';
       });
@@ -5262,51 +5915,134 @@
       msg.style.display = 'block';
       [msg.style.background, msg.style.color, msg.style.border] = estilos;
       clearTimeout(mostrarMsgPromo._t);
-      if (tipo === 'ok') mostrarMsgPromo._t = setTimeout(() => { msg.style.display = 'none'; }, 3500);
+      if (tipo === 'ok') mostrarMsgPromo._t = setTimeout(() => { msg.style.display = 'none'; }, 4000);
     }
 
-    async function guardarConfigPromo() {
+    // Id para el link (?promo=id): sale del nombre la primera vez y no cambia
+    // más, así los links que ya se compartieron siguen andando.
+    function idUnicoPromo(nombre) {
+      let base = String(nombre || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30).replace(/-+$/, '') || 'promo';
+      if (/^\d+$/.test(base)) base = `promo-${base}`;   // "?promo=1" es el link del formato anterior
+      const usados = new Set(promosPanel.map(c => c.id));
+      let id = base, i = 2;
+      while (usados.has(id)) id = `${base}-${i++}`;
+      return id;
+    }
+
+    async function escribirPromos(lista) {
+      if (!promosCargadas) throw new Error('Las promociones guardadas no se pudieron leer');
+      const limpia = lista.map(c => RossoPromos.normalizar(c));
+      await db.collection('config').doc(RossoPromos.DOC).set({
+        lista: limpia,
+        actualizadoEn: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      promosPanel = limpia;
+      promosFormato = 'nuevo';
+    }
+
+    async function guardarPromo() {
+      if (!promoEdit) return;
+      if (!promosCargadas) {
+        mostrarMsgPromo('No se pudieron leer las promociones guardadas: recargá la página antes de guardar, así no se pisan.', 'error');
+        return;
+      }
       const crudo = leerPromoForm();
 
       const faltan = [];
       if (!crudo.nombre) faltan.push('el nombre');
-      if (!crudo.badge) faltan.push('el texto del badge');
-      if (!crudo.condiciones) faltan.push('las condiciones');
-      if (!(crudo.m2PorBolsa > 0)) faltan.push('los m² por bolsa');
+      if (crudo.tipo === 'pegadora') {
+        if (!(crudo.m2PorBolsa > 0)) faltan.push('los m² por bolsa');
+        if (!crudo.condiciones) faltan.push('las condiciones');
+      } else if (crudo.tipo === 'cuotas') {
+        if (!(crudo.cuotas >= 2)) faltan.push('la cantidad de cuotas (2 o más)');
+        if (!crudo.medios) faltan.push('con qué bancos o tarjetas');
+      } else if (!crudo.destacado) {
+        faltan.push('el texto grande del cupón');
+      }
       if (faltan.length) { mostrarMsgPromo(`Completá ${faltan.join(', ')}.`, 'error'); return; }
 
-      if (crudo.activo) {
-        if (!crudo.desde || !crudo.hasta) {
+      const c = RossoPromos.normalizar(crudo);
+      if (c.activo) {
+        if (!c.desde || !c.hasta) {
           mostrarMsgPromo('Para prenderla hacen falta las dos fechas: la oferta tiene que informar cuándo empieza y cuándo termina.', 'error');
           return;
         }
-        if (crudo.hasta < crudo.desde) { mostrarMsgPromo('La fecha de fin es anterior a la de inicio.', 'error'); return; }
-        if (!crudo.alcance.length) { mostrarMsgPromo('Tildá al menos una subcategoría en «Productos que entran».', 'error'); return; }
-        if (crudo.hasta < _isoLocal(new Date()) &&
+        if (c.hasta < c.desde) { mostrarMsgPromo('La fecha de fin es anterior a la de inicio.', 'error'); return; }
+        if (!c.todo && !c.alcance.length) { mostrarMsgPromo('Elegí «Todo el catálogo» o tildá al menos una categoría en «Productos que entran».', 'error'); return; }
+        if (!hayDiaEnFechas(c)) { mostrarMsgPromo('Entre esas fechas no cae ninguno de los días elegidos.', 'error'); return; }
+        if (c.hasta < _isoLocal(new Date()) &&
           !confirm('La fecha de fin ya pasó: la promo no se va a mostrar. ¿Guardar igual?')) return;
       }
       if (!condicionesMencionanM2(crudo) &&
         !confirm(`Las condiciones no dicen «${crudo.m2PorBolsa} m²», pero la calculadora va a regalar 1 bolsa cada ${crudo.m2PorBolsa} m². ¿Guardar igual?`)) return;
 
-      const cfg = RossoPromo.normalizar(crudo);
+      const nueva = promoEdit.idx === -1;
+      if (nueva) c.id = idUnicoPromo(c.nombre);
+      const lista = promosPanel.slice();
+      if (nueva) lista.push(c); else lista[promoEdit.idx] = c;
+
       const btn = document.getElementById('btn-promo-save');
       btn.disabled = true;
       mostrarMsgPromo('Guardando...', '');
       try {
-        await db.collection('config').doc(RossoPromo.DOC).set({
-          ...cfg,
-          actualizadoEn: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        const est = RossoPromo.estadoCon(cfg);
-        mostrarMsgPromo(est.codigo === 'en-curso'
+        await escribirPromos(lista);
+        cerrarEditorPromo(true);
+        const est = RossoPromos.estadoCon(c);
+        mostrarMsgPromo(est.codigo === 'en-curso' || (est.codigo === 'hoy-no' && c.avisarDias)
           ? '¡Promo guardada! Ya se ve en el catálogo (recargá la página para verla).'
-          : '¡Promo guardada!', 'ok');
-        previewPromo();
+          : `¡Promo guardada! ${est.texto}`, 'ok');
       } catch (e) {
         console.error('Error guardando la promo:', e);
         mostrarMsgPromo('Error al guardar la promo.', 'error');
       } finally {
         btn.disabled = false;
+      }
+    }
+
+    async function eliminarPromo(i) {
+      const c = promosPanel[i];
+      if (!c || !confirm(`¿Eliminar «${c.nombre}»? Deja de verse en el catálogo y no se puede deshacer.`)) return;
+      if (promoEdit && promoEdit.idx === i) cerrarEditorPromo(true);
+      const lista = promosPanel.filter((_, j) => j !== i);
+      try {
+        await escribirPromos(lista);
+        if (promoEdit && promoEdit.idx > i) promoEdit.idx--;
+        renderListaPromos();
+        mostrarMsgPromo('Promo eliminada.', 'ok');
+      } catch (e) {
+        console.error('Error eliminando la promo:', e);
+        mostrarMsgPromo('Error al eliminar la promo.', 'error');
+      }
+    }
+
+    // Cambia el orden del banner (se guarda al toque)
+    async function moverPromo(i, delta) {
+      const j = i + delta;
+      if (j < 0 || j >= promosPanel.length) return;
+      const lista = promosPanel.slice();
+      [lista[i], lista[j]] = [lista[j], lista[i]];
+      try {
+        await escribirPromos(lista);
+        if (promoEdit && promoEdit.idx === i) promoEdit.idx = j;
+        else if (promoEdit && promoEdit.idx === j) promoEdit.idx = i;
+        renderListaPromos();
+      } catch (e) {
+        console.error('Error ordenando las promos:', e);
+        mostrarMsgPromo('Error al cambiar el orden.', 'error');
+      }
+    }
+
+    async function copiarLinkPromo(i) {
+      const c = promosPanel[i];
+      const url = `${CATALOGO_URL}?promo=${encodeURIComponent(c.id)}`;
+      const est = RossoPromos.estadoCon(c).codigo;
+      const nota = est === 'en-curso' || est === 'hoy-no' ? '' : ' (mientras no esté en curso, muestra todo el catálogo)';
+      try {
+        await navigator.clipboard.writeText(url);
+        mostrarMsgPromo(`Link copiado${nota}: ${url}`, 'ok');
+      } catch (e) {
+        prompt('Copiá el link:', url);
       }
     }
 
