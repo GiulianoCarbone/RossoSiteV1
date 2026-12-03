@@ -26,6 +26,8 @@
 
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <!-- Promo Pegadora (config/promoPegadora): badge, condiciones y calculadora -->
+  <script src="promo.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
@@ -277,6 +279,20 @@
       background: linear-gradient(135deg, #f27244 0%, #ff8b63 100%);
     }
     .btn-mc-apply:active { transform: scale(.98); }
+
+    /* Promo Pegadora dentro de la calculadora */
+    .mc-peg-regalo {
+      display: block; margin-top: 4px;
+      font-style: normal; font-size: 0.72rem; font-weight: 800; color: var(--accent);
+    }
+    .mc-promo {
+      grid-column: 1 / -1;
+      display: flex; gap: 10px; align-items: flex-start;
+      background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px;
+      padding: 12px 14px; font-size: 0.84rem; line-height: 1.45; color: #374151;
+    }
+    .mc-promo i { color: var(--accent); font-size: 1.05rem; margin-top: 2px; }
+    .mc-promo strong { color: var(--brand); }
 
     /* ── RELATED ── */
     .related-section { padding: 40px 0 60px; }
@@ -547,6 +563,7 @@
 
         <div class="pdp-desc"  id="pdp-desc"></div>
         <div class="pdp-unidad" id="pdp-unidad"></div>
+        <div id="pdp-promo"></div>
 
         <div class="pdp-actions">
           <button class="btn-pdp-add" id="btn-add" onclick="agregarALista()">
@@ -633,6 +650,7 @@
           <i class="fa-solid fa-fill-drip"></i>
           <span>Pegamento (25kg)</span>
           <strong id="res-peg">-</strong>
+          <em class="mc-peg-regalo" id="res-peg-regalo" style="display:none"></em>
         </div>
         <div class="mc-card">
           <i class="fa-solid fa-brush"></i>
@@ -646,6 +664,8 @@
           </div>
           <i class="fa-solid fa-circle-info" style="margin:0; opacity:0.5"></i>
         </div>
+        <!-- Promo Pegadora: cuántas bolsas salen de regalo con estos m² -->
+        <div class="mc-promo" id="res-promo" style="display:none"></div>
       </div>
     </div>
     <div class="mc-footer">
@@ -676,6 +696,36 @@
   let producto = null;
   let lista    = cargarLista();
   let currentImgIndex = 0;
+  let ultimosRelacionados = null;   // args del último renderRelacionados (para repintar con la promo)
+
+  /* ── Promo Pegadora (reglas en promo.js) ── */
+  const promoAplica = p => !!(window.RossoPromo && RossoPromo.aplica(p));
+
+  // Pinta todo lo que depende de la promo en la ficha. Se llama al renderizar
+  // el producto y de nuevo cuando llega la configuración fresca de Firestore.
+  function pintarPromo() {
+    if (!producto) return;
+    const aplica = promoAplica(producto);
+
+    const prev = document.getElementById('pdp-badge-promo');
+    if (prev) prev.remove();
+    if (aplica) {
+      document.getElementById('pdp-badges').insertAdjacentHTML('afterbegin',
+        `<span id="pdp-badge-promo" style="display:inline-flex">${RossoPromo.badgeHTML('inline')}</span>`);
+    }
+
+    document.getElementById('pdp-promo').innerHTML = aplica ? RossoPromo.franjaHTML() : '';
+    actualizarWhatsAppFicha();
+    if (ultimosRelacionados) renderRelacionados(...ultimosRelacionados);
+    if (document.getElementById('modal-calc').classList.contains('open')) runMc();
+  }
+
+  function actualizarWhatsAppFicha() {
+    if (!producto) return;
+    let texto = `Hola 👋, me interesa ${producto.nombre} que vi en el catálogo (SKU: ${producto.sku}).`;
+    if (promoAplica(producto)) texto += ` ${RossoPromo.lineaWhatsApp()}`;
+    document.getElementById('btn-wp').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
+  }
 
   /* ── Galería Navigation ── */
   window.moveGallery = function(dir) {
@@ -786,7 +836,9 @@
     countEl.textContent = `${lista.length} producto${lista.length !== 1 ? 's' : ''}`;
 
     const lineas = lista.map(i => `• ${i.nombre} (SKU: ${i.sku})`).join('\n');
-    const msg = encodeURIComponent(`Hola 👋, me interesan estos productos que vi en el catálogo:\n\n${lineas}`);
+    // Los ítems guardan "Categoría › Subcategoría" en .cat: alcanza para saber si entran en la promo
+    const promoLinea = lista.some(promoAplica) ? `\n\n${RossoPromo.lineaWhatsApp()}` : '';
+    const msg = encodeURIComponent(`Hola 👋, me interesan estos productos que vi en el catálogo:\n\n${lineas}${promoLinea}`);
     sendBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
     sendBtn.style.opacity = '1'; sendBtn.style.pointerEvents = 'auto';
   }
@@ -901,11 +953,8 @@
       btnAdd.classList.add('added');
     }
 
-    // WhatsApp
-    const msg = encodeURIComponent(
-      `Hola 👋, me interesa ${p.nombre} que vi en el catálogo (SKU: ${p.sku}).`
-    );
-    document.getElementById('btn-wp').href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+    // WhatsApp (con la línea de la promo si corresponde)
+    actualizarWhatsAppFicha();
 
     // Mostrar botón calculadora si es Pisos/Revestimientos
     const catLower = (p.categoria || "").toLowerCase();
@@ -926,6 +975,9 @@
       if (rendInput) rendInput.value = rend != null ? rend : 2;
       if (rendInfo)  rendInfo.textContent = rend != null ? 'detectado del producto' : 'Opcional — verificá el valor';
     }
+
+    // Promo Pegadora: badge, franja de condiciones (si la config ya está en caché)
+    pintarPromo();
 
     // Mostrar
     document.getElementById('pdp-loading').style.display = 'none';
@@ -997,6 +1049,38 @@
     document.getElementById('res-peg').textContent   = `${peg} ${peg === 1 ? 'bolsa' : 'bolsas'}`;
     document.getElementById('res-pas').textContent   = `${pas} ${pas === 1 ? 'bolsa' : 'bolsas'}`;
     document.getElementById('res-m2-total').textContent = (cajas * rend).toFixed(2) + ' m²';
+    pintarPromoCalc(cajas * rend);
+  }
+
+  /* Promo Pegadora en la calculadora: las bolsas de regalo salen de los m² que
+     se compran (cajas enteras × rendimiento), no de la superficie a cubrir. */
+  function pintarPromoCalc(m2Comprados) {
+    const box    = document.getElementById('res-promo');
+    const enPeg  = document.getElementById('res-peg-regalo');
+    const ocultar = () => {
+      box.style.display = 'none'; box.innerHTML = '';
+      enPeg.style.display = 'none'; enPeg.textContent = '';
+    };
+    if (!(m2Comprados > 0) || !promoAplica(producto)) { ocultar(); return; }
+
+    const n       = RossoPromo.m2PorBolsa();
+    const regalos = RossoPromo.regalos(m2Comprados);
+    const faltan  = n * (regalos + 1) - m2Comprados;   // m² para la próxima bolsa
+    const nombre  = esc(RossoPromo.cfg.nombre);
+    const fmt     = RossoPromo.fmtM2;
+
+    let html;
+    if (regalos > 0) {
+      enPeg.textContent = `🎁 ${regalos} de regalo`;
+      enPeg.style.display = '';
+      html = `Con la <strong>${nombre}</strong> te llevás <strong>${regalos} ${regalos === 1 ? 'bolsa' : 'bolsas'} de pegamento de regalo</strong>.`;
+      if (faltan >= 0.1 && faltan <= 2) html += ` Con ${fmt(faltan)} m² más, sumás otra.`;
+    } else {
+      enPeg.style.display = 'none'; enPeg.textContent = '';
+      html = `<strong>${nombre}:</strong> sumá ${fmt(faltan)} m² más y te llevás 1 bolsa de pegamento de regalo.`;
+    }
+    box.innerHTML = `<i class="fa-solid fa-gift"></i><div>${html}</div>`;
+    box.style.display = '';
   }
 
   function aplicarCalculo() {
@@ -1008,6 +1092,7 @@
 
   /* ── Render relacionados ── */
   function renderRelacionados(productos, catActual, skuActual) {
+    ultimosRelacionados = [productos, catActual, skuActual];
     const relacionados = productos
       .filter(p => p.sku !== skuActual && p.categoria === catActual && p.disponible !== false)
       .slice(0, MAX_RELATED);
@@ -1029,6 +1114,7 @@
       return `
         <a class="rel-card" href="producto.html?sku=${encodeURIComponent(p.sku)}">
           <div class="rel-img-wrap">
+            ${promoAplica(p) ? RossoPromo.badgeHTML() : ''}
             ${imgEl}
             <div class="rel-img-placeholder" style="${img ? 'display:none' : ''}"><i class="fa-solid fa-image"></i></div>
           </div>
@@ -1069,6 +1155,9 @@
   async function init() {
     // Tracking global
     trackEvent('visits');
+
+    // Promo Pegadora: 1 lectura en paralelo; al llegar, repinta la ficha
+    if (window.RossoPromo) RossoPromo.cargar(db).then(pintarPromo);
 
     const params = new URLSearchParams(window.location.search);
     const sku    = params.get('sku');

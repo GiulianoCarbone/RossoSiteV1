@@ -149,6 +149,9 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
 
+  <!-- Promo Pegadora (config/promoPegadora): badge, condiciones y filtro -->
+  <script src="promo.js"></script>
+
   <!-- jsPDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -1737,6 +1740,190 @@
       margin-top: 8px;
     }
 
+    /* ── PROMO PEGADORA (ver promo.js) ── */
+    .promo-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .promo-banner-ico {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(236, 100, 52, .3);
+    }
+
+    .promo-banner-txt {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .promo-banner-txt strong {
+      color: var(--brand);
+      font-size: .95rem;
+      font-weight: 800;
+    }
+
+    .promo-banner-txt span {
+      color: #374151;
+      font-size: .84rem;
+      line-height: 1.45;
+    }
+
+    .promo-banner-txt small {
+      color: #9a3412;
+      font-size: .76rem;
+      font-weight: 600;
+    }
+
+    .promo-banner-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand);
+      color: #fff;
+      border: 1px solid var(--brand);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, transform .1s;
+    }
+
+    .promo-banner-btn:hover {
+      background: var(--brand-l);
+    }
+
+    .promo-banner-btn:active {
+      transform: scale(.97);
+    }
+
+    .promo-banner-btn.ghost {
+      background: #fff;
+      color: var(--brand);
+      border-color: rgba(39, 46, 104, .25);
+    }
+
+    .promo-banner-btn.ghost:hover {
+      background: #f3f4f6;
+    }
+
+    @media (max-width: 600px) {
+      .promo-banner {
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        padding: 12px 14px;
+      }
+
+      .promo-banner-ico {
+        width: 36px;
+        height: 36px;
+        font-size: .95rem;
+      }
+
+      .promo-banner-txt {
+        flex: 1 1 calc(100% - 50px);
+      }
+
+      .promo-banner-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* Acceso a la promo en el sidebar (desktop) */
+    .cat-promo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--brand);
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+
+    .cat-promo i {
+      color: var(--accent);
+    }
+
+    .cat-promo .cat-name {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .cat-promo:hover {
+      background: #ffedd5;
+    }
+
+    .cat-promo.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .cat-promo.active i,
+    .cat-promo.active .cat-count {
+      color: #ffa37f;
+    }
+
+    /* Chip de la promo en el slider de categorías (mobile) */
+    .cat-chip.cat-chip-promo {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: var(--brand);
+    }
+
+    .cat-chip.cat-chip-promo i {
+      color: var(--accent);
+    }
+
+    .cat-chip.cat-chip-promo.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .cat-chip.cat-chip-promo.active i {
+      color: #ffa37f;
+    }
+
+    /* En vista lista la imagen es chica: el badge queda solo con el ícono */
+    #product-grid.list-view .promo-badge {
+      top: 6px;
+      left: 6px;
+      padding: 5px;
+    }
+
+    #product-grid.list-view .promo-badge>span {
+      display: none;
+    }
+
     /* ── SKELETON ── */
     .skel-card {
       background: white;
@@ -3164,6 +3351,9 @@
           </div>
         </div>
 
+        <!-- Promo Pegadora: se pinta solo si está vigente y hay productos alcanzados a la vista -->
+        <div class="promo-banner" id="promo-banner" style="display:none"></div>
+
         <div id="loading-state"></div>
         <div id="empty-state">
           <div class="empty-icon">
@@ -3214,6 +3404,7 @@
           <div class="modal-marca" id="m-marca"></div>
           <div class="modal-desc" id="m-desc"></div>
           <div class="modal-unidad" id="m-unidad"></div>
+          <div id="m-promo"></div>
 
           <a class="modal-btn-full" id="modal-btn-full" href="#">
             <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver producto completo
@@ -3407,6 +3598,7 @@
     let categorias = [];  // [{ nombre, subcategorias }]
     let filtroCat = '';
     let filtroSub = '';
+    let filtroPromo = false; // solo productos de la Promo Pegadora (?promo=1)
     let productoModal = null;// producto abierto en modal
     let lista = cargarLista(); // array de { sku, nombre, cat, imagenUrl } (sin cantidades)
 
@@ -3557,6 +3749,7 @@
           ${imgContent}
           <div class="fc-img-placeholder" style="${hasImg ? 'display:none' : ''}"><i class="fa-solid fa-image"></i></div>
           <div class="fc-badge"><i class="fa-solid fa-fire" style="font-size:.55rem"></i> Oferta</div>
+          ${promoAplica(p) ? RossoPromo.badgeHTML('bajo') : ''}
         </div>
         <div class="fc-body">
           <div class="fc-name" itemprop="name">${esc(p.nombre)}</div>
@@ -3722,8 +3915,12 @@
       // Analytics: Visita al catálogo
       trackEvent('visits');
 
-      // Deep-linking: restaurar búsqueda / filtros desde la URL (?q=&cat=&sub=)
+      // Deep-linking: restaurar búsqueda / filtros desde la URL (?q=&cat=&sub=&promo=)
       aplicarFiltrosDeURL();
+
+      // Promo Pegadora: 1 lectura, en paralelo con el catálogo. Si ya estaba
+      // en la caché local, la primera pintada ya sale con los badges.
+      if (window.RossoPromo) RossoPromo.cargar(db).then(alCargarPromo);
 
       // ── 1. Pintado instantáneo desde el caché local (0 lecturas) ──
       let pintado = false;
@@ -3873,19 +4070,102 @@
     }
 
     /* ══════════════════════════════════════════════════════════
+       PROMO PEGADORA
+       Reglas, fechas y estilos del badge/franja viven en promo.js
+       (compartido con producto.html y el panel). Acá solo se decide
+       dónde se muestra en el catálogo.
+    ══════════════════════════════════════════════════════════ */
+    const promoVigente = () => !!(window.RossoPromo && RossoPromo.vigente());
+    const promoAplica = p => !!(window.RossoPromo && RossoPromo.aplica(p));
+    // El filtro solo cuenta si la promo está vigente (con ?promo=1 y la config
+    // todavía en camino, mostramos todo en vez de una grilla vacía)
+    const promoFiltrando = () => filtroPromo && promoVigente();
+
+    // ¿Algún producto de la lista entra en la promo? (para avisar en el mensaje)
+    function promoEnLista() {
+      return lista.some(i => promoAplica(todosLosProductos.find(p => p.sku === i.sku) || i));
+    }
+
+    // Llegó la configuración fresca de Firestore: repintamos lo que depende de ella
+    function alCargarPromo() {
+      // Un link viejo (?promo=1) de una promo que ya terminó: mostramos todo
+      if (filtroPromo && !promoVigente()) filtroPromo = false;
+      if (todosLosProductos.length === 0) return;   // pintarCatalogo() ya la va a usar
+      renderSidebar();
+      renderCarousel();
+      filtrarProductos();
+      if (productoModal) actualizarPromoModal(productoModal);
+    }
+
+    function togglePromo(valor) {
+      filtroPromo = typeof valor === 'boolean' ? valor : !filtroPromo;
+      if (filtroPromo && !promoVigente()) filtroPromo = false;
+      // La promo funciona como una categoría más: al entrar, arranca sin categoría
+      // (después se puede afinar por Cerámicos / Porcelanatos).
+      if (filtroPromo) { filtroCat = ''; filtroSub = ''; }
+      cerrarDropdown();
+      document.querySelectorAll('.cat-main').forEach(el => el.classList.remove('active', 'open'));
+      document.querySelectorAll('.cat-subs').forEach(el => el.classList.remove('open'));
+      document.querySelectorAll('.cat-sub-item').forEach(el => el.classList.remove('active'));
+      filtrarProductos();
+    }
+
+    // Banner arriba de la grilla: solo si hay productos de la promo a la vista
+    function pintarBannerPromo() {
+      const el = document.getElementById('promo-banner');
+      if (!el) return;
+      const mostrar = promoVigente() && (filtroPromo || productosFiltrados.some(promoAplica));
+      if (!mostrar) { el.style.display = 'none'; el.innerHTML = ''; return; }
+      const c = RossoPromo.cfg;
+      const vig = RossoPromo.vigenciaCon(c);
+      el.innerHTML = `
+        <div class="promo-banner-ico"><i class="fa-solid fa-gift"></i></div>
+        <div class="promo-banner-txt">
+          <strong>${esc(c.nombre)}</strong>
+          <span>${esc(c.condiciones)}</span>
+          ${vig ? `<small>${esc(vig)}</small>` : ''}
+        </div>
+        ${promoFiltrando()
+          ? `<button class="promo-banner-btn ghost" onclick="togglePromo(false)"><i class="fa-solid fa-xmark"></i> Ver todos los productos</button>`
+          : `<button class="promo-banner-btn" onclick="togglePromo(true)">Ver productos en promo <i class="fa-solid fa-arrow-right"></i></button>`}`;
+      el.style.display = '';
+    }
+
+    // Franja de condiciones + mensaje de WhatsApp del modal de producto
+    function actualizarPromoModal(p) {
+      const aplica = promoAplica(p);
+      const wrap = document.getElementById('m-promo');
+      if (wrap) wrap.innerHTML = aplica ? RossoPromo.franjaHTML() : '';
+
+      let texto = `Hola 👋, me interesa ${p.nombre} que vi en el catálogo (SKU: ${p.sku}).`;
+      if (aplica) texto += ` ${RossoPromo.lineaWhatsApp()}`;
+      document.getElementById('modal-btn-wp').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
+    }
+
+    /* ══════════════════════════════════════════════════════════
        SIDEBAR CATEGORÍAS (desktop)
     ══════════════════════════════════════════════════════════ */
     function renderSidebar() {
       const tree = document.getElementById('cat-tree');
       if (categorias.length === 0) { tree.innerHTML = ''; return; }
 
-      tree.innerHTML = categorias.map(cat => {
+      // Acceso directo a la promo, arriba de las categorías
+      const promoHtml = promoVigente() ? `
+        <div class="cat-promo${promoFiltrando() ? ' active' : ''}" id="cat-promo" onclick="togglePromo()">
+          <i class="fa-solid fa-gift"></i>
+          <span class="cat-name">${esc(RossoPromo.cfg.nombre)}</span>
+          <span class="cat-count">${todosLosProductos.filter(promoAplica).length || ''}</span>
+        </div>` : '';
+
+      tree.innerHTML = promoHtml + categorias.map(cat => {
         const hasSubs = cat.subcategorias.length > 0;
         const catCount = todosLosProductos.filter(p => p.categoria === cat.nombre).length;
+        // Si se vuelve a pintar con una categoría elegida (p. ej. al llegar la promo), la dejamos abierta
+        const esActiva = filtroCat === cat.nombre;
         const subsHtml = hasSubs ? `
-        <div class="cat-subs" id="subs-${esc(cat.nombre)}">
+        <div class="cat-subs${esActiva ? ' open' : ''}" id="subs-${esc(cat.nombre)}">
           ${cat.subcategorias.map(s => {
-          return `<div class="cat-sub-item" onclick="filtrarPorSub('${esc(cat.nombre)}','${esc(s)}')">
+          return `<div class="cat-sub-item${esActiva && filtroSub === s ? ' active' : ''}" onclick="filtrarPorSub('${esc(cat.nombre)}','${esc(s)}')">
               <span>${s}</span>
             </div>`;
         }).join('')}
@@ -3893,7 +4173,7 @@
 
         return `
         <div class="cat-tree-item">
-          <div class="cat-main" id="cat-main-${esc(cat.nombre)}"
+          <div class="cat-main${esActiva ? ' active open' : ''}" id="cat-main-${esc(cat.nombre)}"
             onclick="filtrarPorCat('${esc(cat.nombre)}')">
             <span class="cat-name">${cat.nombre}</span>
             <span class="cat-count">${catCount > 0 ? catCount : ''}</span>
@@ -3943,7 +4223,10 @@
       if (!bar) return;
       const prevScroll = bar.scrollLeft;
 
-      let html = `<button class="cat-chip${!filtroCat ? ' active' : ''}" onclick="sliderTodos()">Todos</button>`;
+      let html = `<button class="cat-chip${!filtroCat && !promoFiltrando() ? ' active' : ''}" onclick="sliderTodos()">Todos</button>`;
+      if (promoVigente()) {
+        html += `<button class="cat-chip cat-chip-promo${promoFiltrando() ? ' active' : ''}" onclick="togglePromo()"><i class="fa-solid fa-gift"></i> ${esc(RossoPromo.cfg.nombre)}</button>`;
+      }
       html += categorias.map(c => {
         const active = filtroCat === c.nombre;
         const open = dropdownCat === c.nombre;
@@ -3957,7 +4240,7 @@
     }
 
     function sliderTodos() {
-      filtroCat = ''; filtroSub = '';
+      filtroCat = ''; filtroSub = ''; filtroPromo = false;
       cerrarDropdown();
       actualizarSidebarActivo();
       filtrarProductos();
@@ -4102,6 +4385,7 @@
       if (q) params.set('q', q);
       if (filtroCat) params.set('cat', filtroCat);
       if (filtroSub) params.set('sub', filtroSub);
+      if (filtroPromo) params.set('promo', '1');
       const qs = params.toString();
       const url = qs ? `${location.pathname}?${qs}` : location.pathname;
       try { history.replaceState(null, '', url); } catch (e) { /* contexto sin History API */ }
@@ -4118,6 +4402,9 @@
       if (input) input.value = q;
       filtroCat = cat;
       filtroSub = cat ? sub : '';   // una subcategoría sin categoría no aplica
+      // ?promo=1: link para historias / estados / newsletter. Si la promo no está
+      // vigente, se ignora al llegar la configuración (alCargarPromo).
+      filtroPromo = params.get('promo') === '1';
       actualizarClearBtn();
     }
 
@@ -4129,16 +4416,19 @@
       const sortEl = document.getElementById('sort-select');
       // Orden por defecto del catálogo: más vistos primero
       const sort = sortEl ? sortEl.value : 'vistas';
+      const usarPromo = promoFiltrando();
 
       productosFiltrados = todosLosProductos.filter(p => {
         const matchQ = !q || [p.nombre, p.sku, p.marca, p.descripcion, p.subcategoria]
           .some(v => v?.toLowerCase().includes(q));
         const matchCat = !filtroCat || p.categoria === filtroCat;
         const matchSub = !subVal || p.subcategoria === subVal;
+        const matchPromo = !usarPromo || promoAplica(p);
         // Los destacados ya viven en el carrusel: se excluyen de la grilla.
-        // Excepción: al buscar el carrusel se oculta, así que deben poder encontrarse.
-        const matchDest = !!q || !p.destacado;
-        return matchQ && matchCat && matchSub && matchDest;
+        // Excepciones: al buscar el carrusel se oculta, así que deben poder encontrarse;
+        // y en el filtro de la promo tienen que estar todos los que entran.
+        const matchDest = !!q || usarPromo || !p.destacado;
+        return matchQ && matchCat && matchSub && matchDest && matchPromo;
       });
 
       // Ordenar
@@ -4165,8 +4455,9 @@
       actualizarSidebarActivo();
       // Clear button sidebar
       document.getElementById('clear-sidebar').style.display =
-        (filtroCat || subVal || q) ? 'block' : 'none';
+        (filtroCat || subVal || q || usarPromo) ? 'block' : 'none';
 
+      pintarBannerPromo();
       renderGrid();
 
       // La URL refleja el estado para poder compartirla / recargarla
@@ -4176,6 +4467,7 @@
     function renderChips() {
       const wrap = document.getElementById('active-filters');
       const chips = [];
+      if (promoFiltrando()) chips.push({ label: RossoPromo.cfg.nombre, action: () => togglePromo(false) });
       if (filtroCat) chips.push({ label: filtroCat, action: () => { filtroCat = ''; filtroSub = ''; sincronizarSelects(); filtrarProductos(); } });
       if (filtroSub) chips.push({ label: filtroSub, action: () => { filtroSub = ''; filtrarProductos(); } });
       wrap.innerHTML = chips.map((c, i) =>
@@ -4194,10 +4486,12 @@
         const el = document.getElementById(`cat-main-${esc(filtroCat)}`);
         if (el) el.classList.add('active');
       }
+      const promoEl = document.getElementById('cat-promo');
+      if (promoEl) promoEl.classList.toggle('active', promoFiltrando());
     }
 
     function limpiarFiltros() {
-      filtroCat = ''; filtroSub = '';
+      filtroCat = ''; filtroSub = ''; filtroPromo = false;
       document.getElementById('search-input').value = '';
       sincronizarSelects();
       document.querySelectorAll('.cat-main').forEach(el => el.classList.remove('active', 'open'));
@@ -4219,7 +4513,7 @@
       const mostrando = Math.min(PAGE_SIZE * paginaActual, total);
 
       const q = (document.getElementById('search-input').value || '').trim();
-      const sinFiltros = !q && !filtroCat && !filtroSub;
+      const sinFiltros = !q && !filtroCat && !filtroSub && !promoFiltrando();
       count.textContent = total === 0 ? 'Sin resultados'
         : sinFiltros ? `${total} productos`
           : `${total} resultados`;
@@ -4249,6 +4543,7 @@
           <meta itemprop="sku" content="${esc(p.sku)}" />
           ${p.destacado ? '<span class="badge-dest"><i class="fa-solid fa-star" style="font-size:.55rem"></i> Destacado</span>' : ''}
           <div class="prod-img-wrap">
+            ${promoAplica(p) ? RossoPromo.badgeHTML(p.destacado ? 'bajo' : '') : ''}
             ${imgContent}
             <div class="prod-img-placeholder" style="${hasImg ? 'display:none' : ''}"><i class="fa-solid fa-image"></i></div>
           </div>
@@ -4371,11 +4666,8 @@
         : '<i class="fa-solid fa-list-check"></i> Agregar a mi lista';
       btnAdd.classList.toggle('added', enLista);
 
-      // WhatsApp individual
-      const wpMsg = encodeURIComponent(
-        `Hola 👋, me interesa ${p.nombre} que vi en el catálogo (SKU: ${p.sku}).`
-      );
-      document.getElementById('modal-btn-wp').href = `https://wa.me/${WA_NUMBER}?text=${wpMsg}`;
+      // Promo Pegadora (franja de condiciones) + WhatsApp individual
+      actualizarPromoModal(p);
       document.getElementById('modal-btn-full').href = `producto.html?sku=${encodeURIComponent(p.sku)}`;
 
       // Cargar sugerencias de productos
@@ -4635,10 +4927,11 @@
 
       countEl.textContent = `${lista.length} producto${lista.length !== 1 ? 's' : ''}`;
 
-      // Armar mensaje WhatsApp
+      // Armar mensaje WhatsApp (si algo de la lista entra en la promo, lo avisamos)
       const lineas = lista.map(i => `• ${i.nombre} (SKU: ${i.sku})`).join('\n');
+      const promoLinea = promoEnLista() ? `\n\n${RossoPromo.lineaWhatsApp()}` : '';
       const msg = encodeURIComponent(
-        `Hola 👋, me interesan estos productos que vi en el catálogo:\n\n${lineas}`
+        `Hola 👋, me interesan estos productos que vi en el catálogo:\n\n${lineas}${promoLinea}`
       );
       sendBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
       sendBtn.onclick = (e) => consultarWhatsApp(e, sendBtn.href);
@@ -4736,6 +5029,7 @@
         ``,
         `Productos solicitados:`,
         lineas,
+        promoEnLista() ? `\n${RossoPromo.lineaWhatsApp()}` : null,
         msg ? `\nMensaje adicional:\n${msg}` : '',
       ].filter(l => l !== null).join('\n');
 
@@ -4813,8 +5107,25 @@
         margin: { left: 14, right: 14 },
       });
 
-      // Footer
       const pageH = doc.internal.pageSize.height;
+
+      // Promo Pegadora: el cliente puede llevar el PDF a la sucursal, así que
+      // las condiciones y la vigencia van impresas (sin emoji: helvetica no los tiene)
+      if (promoEnLista()) {
+        const nota = doc.splitTextToSize(RossoPromo.lineaTexto(), 172);
+        const alto = nota.length * 4.2 + 8;
+        let y = (doc.lastAutoTable ? doc.lastAutoTable.finalY : 42) + 8;
+        if (y + alto > pageH - 20) { doc.addPage(); y = 20; }
+        doc.setFillColor(255, 247, 237);
+        doc.setDrawColor(254, 215, 170);
+        doc.roundedRect(14, y, 182, alto, 2, 2, 'FD');
+        doc.setTextColor(...brand);
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'normal');
+        doc.text(nota, 19, y + 6);
+      }
+
+      // Footer
       doc.setFillColor(...accent);
       doc.rect(0, pageH - 14, 210, 14, 'F');
       doc.setTextColor(255, 255, 255);
