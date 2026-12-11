@@ -2636,6 +2636,132 @@
             flex-wrap: wrap;
             gap: 12px;
         }
+
+        /* ===== Padrón de alícuotas (IIBB) ===== */
+        .padron-sub { color: var(--muted); font-size: .85rem; margin: 4px 0 0; max-width: 640px; }
+        .padron-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        @media (max-width: 1100px) { .padron-layout { grid-template-columns: 1fr; } }
+        .padron-pasos { margin: 8px 0 14px; padding-left: 20px; color: var(--muted); font-size: .86rem; }
+        .padron-pasos li + li { margin-top: 3px; }
+        .padron-drop {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 26px 16px;
+            border: 2px dashed #cfd5e6;
+            border-radius: 14px;
+            background: #f7f8fc;
+            color: var(--muted);
+            text-align: center;
+            cursor: pointer;
+            transition: border-color .18s var(--ease), background-color .18s var(--ease);
+        }
+        .padron-drop:hover, .padron-drop.is-over { border-color: var(--brand); background: var(--brand-soft); }
+        .padron-drop.is-busy { pointer-events: none; opacity: .65; }
+        .padron-drop i { font-size: 1.8rem; color: var(--ok); }
+        .padron-drop strong { color: var(--brand); }
+        .padron-resumen {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .padron-dato { background: #f7f8fc; border-radius: 12px; padding: 10px 12px; }
+        .padron-dato small {
+            display: block;
+            color: var(--muted);
+            font-size: .72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+        .padron-dato strong { display: block; margin-top: 2px; color: var(--ink); font-size: 1rem; }
+        .padron-tipos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+        .padron-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--brand-soft);
+            color: var(--brand);
+            font-size: .78rem;
+            font-weight: 600;
+        }
+        .padron-avisos {
+            margin: 12px 0 0;
+            padding: 10px 12px 10px 30px;
+            border-radius: 12px;
+            background: #fff7e6;
+            color: #8a4b00;
+            font-size: .84rem;
+        }
+        .padron-avisos li + li { margin-top: 4px; }
+        .padron-error {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #fdf0f0;
+            color: #b91c1c;
+            font-size: .88rem;
+            font-weight: 600;
+        }
+        .padron-muestra-wrap { overflow-x: auto; margin-top: 14px; }
+        .padron-muestra { width: 100%; border-collapse: collapse; font-size: .82rem; }
+        .padron-muestra th {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            color: var(--muted);
+            font-size: .72rem;
+            font-weight: 600;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+        .padron-muestra td { padding: 7px 8px; border-bottom: 1px solid var(--line-soft); }
+        .padron-muestra .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .padron-reemplazo { margin: 12px 0 0; color: #8a4b00; font-size: .84rem; }
+        .padron-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .padron-acciones button { width: auto; display: inline-flex; align-items: center; gap: 8px; }
+        .padron-barra { height: 8px; margin-top: 16px; border-radius: 999px; background: #e9ecf3; overflow: hidden; }
+        .padron-barra span { display: block; width: 0; height: 100%; background: var(--brand); transition: width .25s var(--ease); }
+        #padron-progreso small { display: block; margin-top: 6px; color: var(--muted); font-size: .8rem; }
+        .padron-lista { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+        .padron-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #f7f8fc;
+        }
+        .padron-item strong { display: block; color: var(--ink); }
+        .padron-item small { color: var(--muted); font-size: .8rem; }
+        .padron-item button { width: auto; flex: none; padding: 7px 10px; background: transparent; color: var(--danger); }
+        .padron-item button:hover { background: #fdf0f0; }
+        .padron-estado {
+            display: inline-flex;
+            margin-left: 8px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: .72rem;
+            font-weight: 700;
+            vertical-align: middle;
+        }
+        .padron-estado.is-vigente { background: #e8f6ee; color: #15803d; }
+        .padron-estado.is-proximo { background: #e8effd; color: #1d4ed8; }
+        .padron-estado.is-vencido { background: #fff4e0; color: #9a5300; }
+        .padron-estado.is-viejo { background: #e9ecf3; color: var(--muted); }
+        .padron-estado.is-incompleto { background: #fdf0f0; color: #b91c1c; }
+        .padron-vacio { margin: 0; padding: 8px 0; color: var(--muted); font-size: .88rem; }
     </style>
 </head>
 
@@ -2730,6 +2856,9 @@
                 </a>
                 <a class="nav-item" data-section="contest-config">
                     <i class="fa-solid fa-trophy"></i> Concurso del mes
+                </a>
+                <a class="nav-item" data-section="padron-config">
+                    <i class="fa-solid fa-percent"></i> Padrón de alícuotas
                 </a>
 
                 <span class="nav-group">Otras herramientas</span>
@@ -4406,9 +4535,44 @@
 
             </section>
 
+            <!-- PADRÓN DE ALÍCUOTAS (IIBB) SECTION -->
+            <section id="padron-config" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h1>Padrón de alícuotas</h1>
+                        <p class="padron-sub">
+                            El Excel mensual de alícuotas de Ingresos Brutos. Los vendedores lo consultan
+                            por CUIT desde Herramientas, en el panel corporativo.
+                        </p>
+                    </div>
+                </div>
 
+                <div class="padron-layout">
+                    <div class="panel-card">
+                        <h3><i class="fa-solid fa-file-arrow-up"></i> Cargar el padrón del mes</h3>
+                        <ol class="padron-pasos">
+                            <li>Elegí el Excel tal como llega, sin tocarlo.</li>
+                            <li>Revisá el resumen: hasta que no apretes Publicar no se guarda nada.</li>
+                            <li>Publicá. Si lo subís antes de fin de mes, entra en uso solo el día que empieza su vigencia.</li>
+                        </ol>
+                        <label class="padron-drop" id="padron-drop">
+                            <input type="file" id="padron-file" accept=".xlsx,.xls,.csv" hidden>
+                            <i class="fa-solid fa-file-excel"></i>
+                            <span id="padron-drop-text"><strong>Elegí el archivo</strong> o arrastralo acá</span>
+                        </label>
+                        <div id="padron-preview" hidden></div>
+                        <div id="padron-progreso" hidden>
+                            <div class="padron-barra"><span id="padron-barra-fill"></span></div>
+                            <small id="padron-progreso-text"></small>
+                        </div>
+                    </div>
 
-
+                    <div class="panel-card">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Padrones cargados</h3>
+                        <div id="padron-lista" class="padron-lista"></div>
+                    </div>
+                </div>
+            </section>
 
         </main>
     </div>
@@ -4759,6 +4923,7 @@
             initContestConfig();
             initInvitations();
             initSeguimiento();
+            initPadron();
         }
 
 
@@ -4801,6 +4966,7 @@
             if (sectionId === 'contest-config') loadContestConfig();
             if (sectionId === 'invitations') loadInvitations();
             if (sectionId === 'seguimiento') loadSegActiveView();
+            if (sectionId === 'padron-config') loadPadron();
 
 
 
@@ -9106,6 +9272,439 @@
             if (event.target.classList.contains('modal-overlay')) {
                 event.target.style.display = "none";
             }
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // PADRÓN DE ALÍCUOTAS (IIBB)
+        // El Excel mensual de la DGR se lee acá, en el navegador, y se guarda
+        // en `padron/{AAAA-MM}` (meta del mes) + `baldes/000..999`: cada CUIT
+        // va al balde de sus últimos 3 dígitos. Formato de las líneas y quién
+        // lo lee: functions/padron.js. Los vendedores consultan de a un CUIT
+        // por la Cloud Function `consultarPadron`; las reglas solo dejan leer
+        // y escribir `padron/` al admin.
+        // ═══════════════════════════════════════════════════════════════
+        const PADRON_BALDES = 1000;
+        const PADRON_POR_LOTE = 400;   // un batch de Firestore admite hasta 500 operaciones
+        const PADRON_SHEETJS = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+        const PADRON_MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio',
+            'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+        let padronPendiente = null;    // archivo leído, esperando "Publicar"
+        let padronCargados = [];       // metas de los padrones en la base
+        let padronOcupado = false;
+
+        function initPadron() {
+            const input = document.getElementById('padron-file');
+            const drop = document.getElementById('padron-drop');
+            input.addEventListener('change', () => {
+                const f = input.files[0];
+                input.value = '';      // permite volver a elegir el mismo archivo
+                if (f) prepararPadron(f);
+            });
+            ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => {
+                e.preventDefault();
+                drop.classList.add('is-over');
+            }));
+            ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => {
+                e.preventDefault();
+                drop.classList.remove('is-over');
+            }));
+            drop.addEventListener('drop', e => {
+                const f = e.dataTransfer && e.dataTransfer.files[0];
+                if (f) prepararPadron(f);
+            });
+        }
+
+        // ── Utilidades ──────────────────────────────────────────────────
+        // Hoy en Argentina como AAAAMMDD (misma cuenta que la Cloud Function).
+        function padronHoy() {
+            const s = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit',
+            }).format(new Date());
+            return Number(s.replace(/-/g, ''));
+        }
+        const padronFecha = (n) => { const s = String(n); return `${s.slice(6, 8)}/${s.slice(4, 6)}/${s.slice(0, 4)}`; };
+        const padronMes = (periodo) => { const [y, m] = String(periodo).split('-'); return `${PADRON_MESES[Number(m) - 1] || m} ${y}`; };
+        const padronNum = (n) => Number(n).toLocaleString('es-AR');
+        const padronAlic = (n) => Number(n).toLocaleString('es-AR', { maximumFractionDigits: 4 }) + ' %';
+        const padronCuitFmt = (c) => `${c.slice(0, 2)}-${c.slice(2, 10)}-${c.slice(10)}`;
+
+        function padronFalla(msg) { const e = new Error(msg); e.amigable = true; return e; }
+
+        function padronCuitValido(cuit) {
+            const pesos = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+            let suma = 0;
+            for (let i = 0; i < 10; i++) suma += Number(cuit[i]) * pesos[i];
+            let dv = 11 - (suma % 11);
+            if (dv === 11) dv = 0; else if (dv === 10) dv = 9;
+            return dv === Number(cuit[10]);
+        }
+
+        // El Excel de la DGR trae las Ñ convertidas en caracteres japoneses de
+        // ancho medio ("ESCAﾑUELA"): es el byte Latin-1 original leído como
+        // Shift-JIS. Se lo devuelve a su letra; vale también para las vocales
+        // acentuadas, si alguna vez aparecen.
+        function padronTexto(v) {
+            return String(v == null ? '' : v)
+                .replace(/[｡-ﾟ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFF61 + 0xA1))
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function padronNumero(v) {
+            if (typeof v === 'number') return Number.isFinite(v) ? Math.round(v * 10000) / 10000 : null;
+            const s = String(v == null ? '' : v).replace('%', '').replace(',', '.').trim();
+            if (s === '' || isNaN(Number(s))) return null;
+            return Math.round(Number(s) * 10000) / 10000;
+        }
+
+        // Celda de fecha → AAAAMMDD. La DGR la manda como número 20261201,
+        // pero si alguien abre y guarda el Excel puede quedar como fecha real.
+        function padronFechaCelda(v) {
+            let n = null;
+            if (typeof v === 'number') {
+                if (v >= 19000101 && v <= 21001231) n = Math.trunc(v);
+                else if (v > 20000 && v < 80000) {            // número de serie de Excel
+                    const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400000);
+                    n = d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+                }
+            } else if (v != null) {
+                const s = String(v).trim();
+                let m = s.match(/^(\d{4})-?(\d{2})-?(\d{2})$/);                  // 20261201 / 2026-12-01
+                if (m) n = Number(m[1] + m[2] + m[3]);
+                m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);          // 01/12/2026
+                if (m) n = Number(m[3] + m[2].padStart(2, '0') + m[1].padStart(2, '0'));
+            }
+            if (!n) return null;
+            const mes = Math.floor(n / 100) % 100, dia = n % 100;
+            return mes >= 1 && mes <= 12 && dia >= 1 && dia <= 31 ? n : null;
+        }
+
+        function padronEncabezado(c) {
+            return String(c == null ? '' : c).normalize('NFD').replace(/[̀-ͯ]/g, '')
+                .toUpperCase().replace(/\s+/g, ' ').trim();
+        }
+
+        // Columnas por nombre, no por posición: si la DGR cambia el orden, sigue andando.
+        function padronColumnas(fila) {
+            const h = fila.map(padronEncabezado);
+            const col = (prueba) => h.findIndex(prueba);
+            return {
+                cuit: col(x => x === 'CUIT' || x.startsWith('CUIT')),
+                tipo: col(x => x === 'TIPO' || x.startsWith('TIPO')),
+                inicio: col(x => x.includes('INICIO') || x.includes('DESDE')),
+                fin: col(x => x.startsWith('FIN') || x.includes('HASTA')),
+                nombre: col(x => x.includes('CONTRIBUYENTE') || x.includes('RAZON') || x.includes('DENOMINACION')),
+                alicuota: col(x => x.includes('ALICUOTA')),
+            };
+        }
+
+        function cargarSheetJS() {
+            if (window.XLSX) return Promise.resolve(window.XLSX);
+            if (!cargarSheetJS.promesa) {
+                cargarSheetJS.promesa = new Promise((resolve, reject) => {
+                    const s = document.createElement('script');
+                    s.src = PADRON_SHEETJS;
+                    s.onload = () => resolve(window.XLSX);
+                    s.onerror = () => {
+                        cargarSheetJS.promesa = null;
+                        reject(padronFalla('No se pudo cargar el lector de Excel. Revisá la conexión y probá de nuevo.'));
+                    };
+                    document.head.appendChild(s);
+                });
+            }
+            return cargarSheetJS.promesa;
+        }
+
+        // ── Lectura del Excel ───────────────────────────────────────────
+        async function leerPadron(file) {
+            const XLSX = await cargarSheetJS();
+            const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', dense: true });
+
+            // La fila de títulos no siempre es la primera (el de la DGR trae una vacía arriba).
+            let filas = null, cols = null, filaTitulos = -1, primeraFila = 1;
+            for (const hoja of wb.SheetNames) {
+                const ws = wb.Sheets[hoja];
+                const datos = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: null, blankrows: true });
+                for (let i = 0; i < Math.min(datos.length, 30); i++) {
+                    const c = padronColumnas(datos[i] || []);
+                    if (c.cuit >= 0 && c.alicuota >= 0) {
+                        filas = datos; cols = c; filaTitulos = i;
+                        // Para citar "fila N" igual que el Excel, aunque la hoja no arranque en la 1.
+                        primeraFila = XLSX.utils.decode_range(ws['!ref'] || 'A1').s.r + 1;
+                        break;
+                    }
+                }
+                if (filas) break;
+            }
+            if (!filas) throw padronFalla('No encontré las columnas CUIT y ALICUOTA. ¿Es el Excel del padrón?');
+            const faltan = [['tipo', 'TIPO'], ['nombre', 'CONTRIBUYENTE'], ['inicio', 'INICIO VIGENCIA'], ['fin', 'FIN VIGENCIA']]
+                .filter(([k]) => cols[k] < 0).map(([, n]) => n);
+            if (faltan.length) throw padronFalla('Al archivo le faltan columnas: ' + faltan.join(', ') + '.');
+
+            const contribuyentes = new Map();   // cuit → fila; la primera aparición manda
+            const ejemplosMalos = [];
+            let descartadas = 0, duplicados = 0, dvMal = 0;
+            const vigencias = new Map();        // "inicio-fin" → cantidad
+            for (let i = filaTitulos + 1; i < filas.length; i++) {
+                const f = filas[i];
+                if (!f || f[cols.cuit] == null || String(f[cols.cuit]).trim() === '') continue;   // fila vacía
+                const cuit = String(f[cols.cuit]).replace(/\D/g, '');
+                const alicuota = padronNumero(f[cols.alicuota]);
+                const inicio = padronFechaCelda(f[cols.inicio]);
+                const fin = padronFechaCelda(f[cols.fin]);
+                let motivo = '';
+                if (cuit.length !== 11) motivo = 'el CUIT no tiene 11 números';
+                else if (alicuota == null || alicuota < 0 || alicuota > 100) motivo = 'la alícuota está vacía o no es un número';
+                else if (!inicio || !fin || fin < inicio) motivo = 'la vigencia está vacía o es inválida';
+                if (motivo) {
+                    descartadas++;
+                    if (ejemplosMalos.length < 3) ejemplosMalos.push(`fila ${primeraFila + i}: ${motivo}`);
+                    continue;
+                }
+                if (contribuyentes.has(cuit)) { duplicados++; continue; }
+                if (!padronCuitValido(cuit)) dvMal++;
+                contribuyentes.set(cuit, {
+                    cuit, alicuota, inicio, fin,
+                    tipo: padronTexto(f[cols.tipo]).toUpperCase(),
+                    nombre: padronTexto(f[cols.nombre]),
+                });
+                const k = inicio + '-' + fin;
+                vigencias.set(k, (vigencias.get(k) || 0) + 1);
+            }
+            if (!contribuyentes.size) throw padronFalla('El archivo no tiene ningún contribuyente válido.');
+
+            // La vigencia del mes es la que trae la gran mayoría de las filas.
+            const [vigMes, cantVigMes] = [...vigencias.entries()].sort((a, b) => b[1] - a[1])[0];
+            const [inicio, fin] = vigMes.split('-').map(Number);
+            const periodo = `${String(inicio).slice(0, 4)}-${String(inicio).slice(4, 6)}`;
+
+            const tipos = {};
+            const baldes = Array.from({ length: PADRON_BALDES }, () => []);
+            for (const r of contribuyentes.values()) {
+                const t = r.tipo || '(sin tipo)';
+                tipos[t] = (tipos[t] || 0) + 1;
+                let linea = `${r.cuit}\t${r.tipo}\t${r.alicuota}\t${r.nombre}`;
+                if (r.inicio !== inicio || r.fin !== fin) linea += `\t${r.inicio}\t${r.fin}`;
+                baldes[Number(r.cuit.slice(-3))].push(linea);
+            }
+
+            return {
+                archivo: file.name, periodo, inicio, fin, tipos,
+                filas: contribuyentes.size,
+                otraVigencia: contribuyentes.size - cantVigMes,
+                descartadas, ejemplosMalos, duplicados, dvMal,
+                baldes: baldes.map(b => b.join('\n')),
+                muestra: [...contribuyentes.values()].slice(0, 4),
+            };
+        }
+
+        async function prepararPadron(file) {
+            if (padronOcupado) return;
+            const drop = document.getElementById('padron-drop');
+            const texto = document.getElementById('padron-drop-text');
+            const prev = document.getElementById('padron-preview');
+            padronPendiente = null;
+            prev.hidden = true;
+            prev.innerHTML = '';
+            drop.classList.add('is-busy');
+            texto.innerHTML = `<strong>Leyendo ${escapeHtml(file.name)}…</strong>`;
+            try {
+                await new Promise(r => setTimeout(r, 30));   // deja pintar el "Leyendo…" antes del trabajo pesado
+                padronPendiente = await leerPadron(file);
+                renderPadronPreview(padronPendiente);
+            } catch (e) {
+                console.error('Padrón: no se pudo leer el archivo', e);
+                const msg = e.amigable ? e.message : 'No se pudo leer el archivo. ¿Es el Excel del padrón (.xlsx)?';
+                prev.innerHTML = `<div class="padron-error"><i class="fa-solid fa-circle-xmark"></i> ${escapeHtml(msg)}</div>`;
+                prev.hidden = false;
+            } finally {
+                drop.classList.remove('is-busy');
+                texto.innerHTML = '<strong>Elegí otro archivo</strong> o arrastralo acá';
+            }
+        }
+
+        function renderPadronPreview(p) {
+            const prev = document.getElementById('padron-preview');
+            const mes = padronMes(p.periodo);
+            const avisos = [];
+            if (p.descartadas) avisos.push(`${padronNum(p.descartadas)} filas se descartan por datos incompletos (${p.ejemplosMalos.join('; ')}).`);
+            if (p.duplicados) avisos.push(`${padronNum(p.duplicados)} CUIT aparecen repetidos: queda la primera fila de cada uno.`);
+            if (p.dvMal) avisos.push(`${padronNum(p.dvMal)} CUIT tienen mal el dígito verificador: se cargan igual, tal como vienen.`);
+            if (p.otraVigencia) avisos.push(`${padronNum(p.otraVigencia)} contribuyentes tienen una vigencia distinta a la del mes: se guarda la de cada uno.`);
+            if (p.fin < padronHoy()) avisos.push(`Este padrón ya venció el ${padronFecha(p.fin)}. ¿Es el archivo correcto?`);
+            const yaCargado = padronCargados.some(m => m.id === p.periodo);
+
+            const tipos = Object.entries(p.tipos).sort((a, b) => b[1] - a[1])
+                .map(([t, n]) => `<span class="padron-chip">${escapeHtml(t)} · ${padronNum(n)}</span>`).join('');
+            const muestra = p.muestra.map(r => `
+                <tr>
+                    <td class="num">${padronCuitFmt(r.cuit)}</td>
+                    <td>${escapeHtml(r.nombre)}</td>
+                    <td>${escapeHtml(r.tipo)}</td>
+                    <td class="num">${padronAlic(r.alicuota)}</td>
+                </tr>`).join('');
+
+            prev.innerHTML = `
+                <div class="padron-resumen">
+                    <div class="padron-dato"><small>Período</small><strong>${mes}</strong></div>
+                    <div class="padron-dato"><small>Vigencia</small><strong>${padronFecha(p.inicio)} al ${padronFecha(p.fin)}</strong></div>
+                    <div class="padron-dato"><small>Contribuyentes</small><strong>${padronNum(p.filas)}</strong></div>
+                </div>
+                <div class="padron-tipos">${tipos}</div>
+                ${avisos.length ? `<ul class="padron-avisos">${avisos.map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>` : ''}
+                <div class="padron-muestra-wrap">
+                    <table class="padron-muestra">
+                        <thead><tr><th class="num">CUIT</th><th>Contribuyente</th><th>Tipo</th><th class="num">Alícuota</th></tr></thead>
+                        <tbody>${muestra}</tbody>
+                    </table>
+                </div>
+                ${yaCargado ? `<p class="padron-reemplazo"><i class="fa-solid fa-triangle-exclamation"></i> Ya hay un padrón de ${mes} cargado: al publicar se reemplaza por este.</p>` : ''}
+                <div class="padron-acciones">
+                    <button type="button" class="btn-success" id="padron-publicar"><i class="fa-solid fa-cloud-arrow-up"></i> Publicar padrón</button>
+                    <button type="button" class="btn-neutral" id="padron-cancelar">Cancelar</button>
+                </div>`;
+            prev.hidden = false;
+            document.getElementById('padron-publicar').addEventListener('click', publicarPadron);
+            document.getElementById('padron-cancelar').addEventListener('click', () => {
+                padronPendiente = null;
+                prev.hidden = true;
+                prev.innerHTML = '';
+            });
+        }
+
+        // ── Publicar ────────────────────────────────────────────────────
+        // Orden: meta en "cargando" → los 1000 baldes → meta en "listo". La
+        // Cloud Function solo usa padrones "listo", así que nunca consulta uno
+        // a medio subir (mientras tanto sigue con el anterior). Se escriben
+        // los 1000 baldes aunque alguno quede vacío: al reemplazar un mes no
+        // pueden quedar restos del archivo anterior.
+        async function publicarPadron() {
+            const p = padronPendiente;
+            if (!p || padronOcupado) return;
+            padronOcupado = true;
+            const mes = padronMes(p.periodo);
+            const prog = document.getElementById('padron-progreso');
+            const fill = document.getElementById('padron-barra-fill');
+            const txt = document.getElementById('padron-progreso-text');
+            const botones = document.querySelectorAll('#padron-preview button');
+            const paso = (pct, msg) => { fill.style.width = pct + '%'; txt.textContent = msg; };
+            botones.forEach(b => b.disabled = true);
+            prog.hidden = false;
+            paso(2, 'Preparando…');
+            const ref = db.collection('padron').doc(p.periodo);
+            try {
+                await ref.set({
+                    periodo: p.periodo,
+                    inicio: p.inicio,
+                    fin: p.fin,
+                    filas: p.filas,
+                    tipos: p.tipos,
+                    archivo: p.archivo,
+                    baldes: PADRON_BALDES,
+                    estado: 'cargando',
+                    version: Date.now(),
+                    subidoPor: (auth.currentUser && auth.currentUser.email) || '',
+                    subidoEn: firebase.firestore.FieldValue.serverTimestamp(),
+                });
+                for (let i = 0; i < PADRON_BALDES; i += PADRON_POR_LOTE) {
+                    const hasta = Math.min(i + PADRON_POR_LOTE, PADRON_BALDES);
+                    const lote = db.batch();
+                    for (let j = i; j < hasta; j++) {
+                        lote.set(ref.collection('baldes').doc(String(j).padStart(3, '0')), { d: p.baldes[j] });
+                    }
+                    await lote.commit();
+                    paso(5 + Math.round(90 * hasta / PADRON_BALDES), `Guardando… ${Math.round(100 * hasta / PADRON_BALDES)} %`);
+                }
+                await ref.update({ estado: 'listo', publicadoEn: firebase.firestore.FieldValue.serverTimestamp() });
+                paso(100, 'Listo');
+                toast(`Padrón de ${mes} publicado: ${padronNum(p.filas)} contribuyentes.`, 'success');
+                padronPendiente = null;
+                const prev = document.getElementById('padron-preview');
+                prev.hidden = true;
+                prev.innerHTML = '';
+                loadPadron();
+            } catch (e) {
+                console.error('Padrón: no se pudo publicar', e);
+                toast('No se pudo publicar el padrón. Probá de nuevo: lo que haya quedado a medias se reemplaza.', 'error');
+                botones.forEach(b => b.disabled = false);
+                loadPadron();
+            } finally {
+                padronOcupado = false;
+                setTimeout(() => { prog.hidden = true; paso(0, ''); }, 1500);
+            }
+        }
+
+        // ── Padrones cargados ───────────────────────────────────────────
+        async function loadPadron() {
+            const lista = document.getElementById('padron-lista');
+            if (!padronCargados.length) lista.innerHTML = '<p class="padron-vacio">Cargando…</p>';
+            try {
+                const snap = await db.collection('padron').orderBy('inicio', 'desc').limit(24).get();
+                padronCargados = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            } catch (e) {
+                console.error('Padrón: no se pudo leer la lista', e);
+                lista.innerHTML = '<p class="padron-vacio">No se pudo leer la lista de padrones.</p>';
+                return;
+            }
+            if (!padronCargados.length) {
+                lista.innerHTML = '<p class="padron-vacio">Todavía no se cargó ningún padrón.</p>';
+                return;
+            }
+            // El que usa hoy la Cloud Function: el último completo que ya empezó a regir.
+            const hoy = padronHoy();
+            const enUso = padronCargados.find(m => m.estado === 'listo' && Number(m.inicio) <= hoy);
+            lista.innerHTML = padronCargados.map(m => {
+                let estado;
+                if (m.estado !== 'listo') estado = ['is-incompleto', 'Carga incompleta'];
+                else if (m === enUso) estado = Number(m.fin) < hoy ? ['is-vencido', 'En uso · vencido'] : ['is-vigente', 'En uso'];
+                else if (Number(m.inicio) > hoy) estado = ['is-proximo', 'Próximo'];
+                else estado = ['is-viejo', 'Anterior'];
+                const subido = m.subidoEn && m.subidoEn.toDate ? ' · subido el ' + m.subidoEn.toDate().toLocaleDateString('es-AR') : '';
+                return `
+                    <div class="padron-item">
+                        <div>
+                            <strong>${escapeHtml(padronMes(m.periodo || m.id))}<span class="padron-estado ${estado[0]}">${estado[1]}</span></strong>
+                            <small>${padronFecha(m.inicio)} al ${padronFecha(m.fin)} · ${padronNum(m.filas || 0)} contribuyentes${subido}</small>
+                        </div>
+                        <button type="button" title="Borrar este padrón" aria-label="Borrar este padrón" data-padron-borrar="${escapeHtml(m.id)}">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>`;
+            }).join('');
+            lista.querySelectorAll('[data-padron-borrar]').forEach(b =>
+                b.addEventListener('click', () => borrarPadron(b.dataset.padronBorrar, b.closest('.padron-item').querySelector('.is-vigente, .is-vencido') != null)));
+        }
+
+        function borrarPadron(id, enUso) {
+            if (padronOcupado) return;
+            showConfirmModal({
+                title: `¿Borrar el padrón de ${padronMes(id)}?`,
+                message: enUso
+                    ? 'Es el que están consultando hoy los vendedores: si lo borrás, pasan a ver el anterior (o nada, si no hay otro).'
+                    : 'Se borra de la base. Si hace falta, lo podés volver a subir con el mismo Excel.',
+                icon: 'fa-trash',
+                confirmText: 'Borrar',
+                onConfirm: async () => {
+                    padronOcupado = true;
+                    try {
+                        const ref = db.collection('padron').doc(id);
+                        // Primero deja de estar "listo": la función lo suelta antes de que falten baldes.
+                        await ref.update({ estado: 'borrando' });
+                        for (let i = 0; i < PADRON_BALDES; i += PADRON_POR_LOTE) {
+                            const lote = db.batch();
+                            for (let j = i; j < Math.min(i + PADRON_POR_LOTE, PADRON_BALDES); j++) {
+                                lote.delete(ref.collection('baldes').doc(String(j).padStart(3, '0')));
+                            }
+                            await lote.commit();
+                        }
+                        await ref.delete();
+                        toast(`Padrón de ${padronMes(id)} borrado.`, 'success');
+                    } finally {
+                        padronOcupado = false;
+                        loadPadron();
+                    }
+                },
+            });
         }
 
     </script>

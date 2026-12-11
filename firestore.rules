@@ -72,6 +72,12 @@ service cloud.firestore {
       allow create: if false;
     }
 
+    // ── PADRÓN DE ALÍCUOTAS IIBB ───────────────────────────────────
+    // Lo sube el admin cada mes (meta del mes + 1000 baldes). Los vendedores
+    // lo consultan de a un CUIT por la Cloud Function `consultarPadron`, que
+    // usa el Admin SDK: el cliente NO lee directo, así nadie se lo baja entero.
+    match /padron/{doc=**} { allow read, write: if isAdmin(); }
+
     // ── Todo lo no contemplado: DENEGADO por defecto ───────────────
     match /{document=**} { allow read, write: if false; }
   }

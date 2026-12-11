@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Padrón de alícuotas IIBB - Uso Interno | Rosso Materiales</title>
+  <meta name="description" content="Consulta del padrón de alícuotas de Ingresos Brutos por CUIT. Uso interno." />
+  <meta name="robots" content="noindex,nofollow" />
+  <link href="assets/FAV.png" rel="icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --brand: #272e68;
+      --brand-2: #1f244f;
+      --brand-soft: #eef0fa;
+      --accent: #ec6434;
+      --accent-2: #d9541f;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e6e8ee;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, .04), 0 2px 6px rgba(16, 24, 40, .06);
+      --header-h: 64px;
+      --ok: #15803d;
+      --ok-bg: #ecfdf3;
+      --warn: #9a5300;
+      --warn-bg: #fff7e6;
+      --err: #dc2626;
+      --err-bg: #fef2f2;
+    }
+
+    * { box-sizing: border-box }
+    html, body { margin: 0; padding: 0 }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5
+    }
+
+    .container { width: min(640px, calc(100% - 32px)); margin-inline: auto }
+
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      height: var(--header-h)
+    }
+
+    .main-nav { display: flex; align-items: center; justify-content: space-between; height: 100% }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--brand-2);
+      font-weight: 600;
+      font-size: .98rem
+    }
+
+    .back-link:hover { color: var(--accent) }
+    .logo-image { height: 38px; width: auto; display: block }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+      color: #fff;
+      padding: 22px 0 20px
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -.01em;
+      line-height: 1.2
+    }
+
+    .page-header h1 i { margin-right: 10px; opacity: .9 }
+    .ph-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px }
+
+    .ph-badge {
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .28);
+      padding: 5px 9px;
+      border-radius: 999px
+    }
+
+    main { padding: 22px 0 60px; display: flex; flex-direction: column; gap: 16px }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 20px
+    }
+
+    /* ── Búsqueda ── */
+    .buscador label { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 8px }
+    .buscador-fila { display: flex; gap: 10px }
+
+    .buscador input {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      padding: 12px 14px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      outline: none;
+      transition: border-color .15s
+    }
+
+    .buscador input:focus { border-color: var(--brand) }
+    .buscador input::placeholder { color: #c3c7d2; font-weight: 600 }
+
+    .buscador button {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: inherit;
+      font-weight: 700;
+      font-size: .98rem;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 12px;
+      padding: 0 20px;
+      cursor: pointer;
+      transition: background .15s
+    }
+
+    .buscador button:hover { background: var(--accent-2) }
+    .buscador button:disabled { opacity: .6; cursor: default }
+    .buscador small { display: block; margin-top: 8px; color: var(--muted); font-size: .84rem }
+
+    /* ── Resultado ── */
+    .resultado:empty { display: none }
+
+    .r-ficha { padding: 0; overflow: hidden }
+    .r-cabeza { padding: 18px 20px 16px; border-bottom: 1px solid var(--line) }
+
+    .r-nombre {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--brand-2);
+      overflow-wrap: anywhere
+    }
+
+    .r-cuit { margin-top: 4px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums }
+    .r-datos { display: grid; grid-template-columns: 1fr 1fr }
+    .r-dato { padding: 16px 20px }
+    .r-dato + .r-dato { border-left: 1px solid var(--line) }
+
+    .r-dato small {
+      display: block;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    .r-alicuota {
+      display: block;
+      margin-top: 2px;
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums
+    }
+
+    .r-tipo {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 1rem
+    }
+
+    .r-tipo-desc { display: block; margin-top: 6px; color: var(--ink); font-size: .88rem; font-weight: 500 }
+
+    .r-pie {
+      padding: 10px 20px;
+      background: #f8f9fc;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .8rem
+    }
+
+    .aviso {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: .93rem
+    }
+
+    .aviso i { margin-top: 3px }
+    .aviso strong { display: block }
+    .aviso--info { background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm) }
+    .aviso--info i { color: var(--brand) }
+    .aviso--warn { background: var(--warn-bg); color: var(--warn) }
+    .aviso--err { background: var(--err-bg); color: #b91c1c }
+
+    .cargando { display: flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 600; padding: 6px 4px }
+
+    /* ── Sin sesión ── */
+    .sin-sesion { text-align: center; padding: 32px 20px }
+    .sin-sesion i { font-size: 2rem; color: var(--brand) }
+    .sin-sesion h2 { margin: 12px 0 6px; font-size: 1.15rem }
+    .sin-sesion p { margin: 0 0 18px; color: var(--muted) }
+
+    .btn-panel {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fff;
+      background: var(--brand);
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px
+    }
+
+    @media (max-width: 480px) {
+      .buscador-fila { flex-direction: column }
+      .buscador button { justify-content: center; padding: 13px 20px }
+      .r-alicuota { font-size: 2rem }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="main-header">
+    <nav class="main-nav container" aria-label="Primaria">
+      <a href="panel-corporativo.html" class="back-link"><i class="fa-solid fa-chevron-left"></i><span>Volver al
+          panel</span></a>
+      <a href="index.html" class="logo" aria-label="Ir al inicio">
+        <img src="https://i.ibb.co/PzZscw0G/Logo-Rosso-Institucional-1.png" alt="Rosso Materiales" class="logo-image" />
+      </a>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1><i class="fa-solid fa-percent"></i>Padrón de alícuotas</h1>
+      <div class="ph-badges">
+        <span class="ph-badge">Ingresos Brutos</span>
+        <span class="ph-badge">Uso interno</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="contenido">
+    <form class="card buscador" id="buscador" novalidate autocomplete="off">
+      <label for="cuit">CUIT del cliente</label>
+      <div class="buscador-fila">
+        <input id="cuit" name="cuit" type="text" inputmode="numeric" maxlength="13" placeholder="30-12345678-9"
+          aria-describedby="cuit-ayuda" autofocus />
+        <button type="submit" id="btn-buscar"><i class="fa-solid fa-magnifying-glass"></i> Consultar</button>
+      </div>
+      <small id="cuit-ayuda">Escribilo o pegalo, con o sin guiones.</small>
+    </form>
+
+    <div class="resultado" id="resultado" aria-live="polite"></div>
+  </main>
+
+  <template id="tpl-sin-sesion">
+    <div class="card sin-sesion">
+      <i class="fa-solid fa-lock"></i>
+      <h2>Herramienta del equipo Rosso</h2>
+      <p>Para consultar el padrón, entrá primero al panel corporativo.</p>
+      <a class="btn-panel" href="panel-corporativo.html"><i class="fa-solid fa-right-to-bracket"></i> Ir al panel</a>
+    </div>
+  </template>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const URL_CONSULTA = 'https://us-central1-backend-panel-vendedores.cloudfunctions.net/consultarPadron';
+
+      // Qué significa cada tipo del padrón de la DGR.
+      const TIPOS = {
+        'CL': 'Contribuyente local',
+        'CM': 'Convenio Multilateral',
+        'E': 'Exento',
+        'E CL': 'Exento · contribuyente local',
+        'E CM': 'Exento · Convenio Multilateral',
+      };
+      const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+        'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+      // Misma sesión que el resto de las herramientas: la deja el login por DNI del panel.
+      let vendedor = '';
+      try { vendedor = localStorage.getItem('vendedorLogueado') || ''; } catch (e) { }
+      if (!vendedor) {
+        document.getElementById('contenido').replaceChildren(
+          document.getElementById('tpl-sin-sesion').content.cloneNode(true));
+        return;
+      }
+
+      const form = document.getElementById('buscador');
+      const input = document.getElementById('cuit');
+      const boton = document.getElementById('btn-buscar');
+      const resultado = document.getElementById('resultado');
+      let ultimoConsultado = '';
+      let consultando = false;
+
+      const soloDigitos = (v) => String(v || '').replace(/\D/g, '');
+
+      function formatearCuit(d) {
+        if (d.length <= 2) return d;
+        if (d.length <= 10) return d.slice(0, 2) + '-' + d.slice(2);
+        return d.slice(0, 2) + '-' + d.slice(2, 10) + '-' + d.slice(10, 11);
+      }
+
+      // Dígito verificador (módulo 11): ataja un número mal tipeado sin gastar una consulta.
+      function cuitValido(c) {
+        if (!/^\d{11}$/.test(c)) return false;
+        const pesos = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+        let suma = 0;
+        for (let i = 0; i < 10; i++) suma += Number(c[i]) * pesos[i];
+        let dv = 11 - (suma % 11);
+        if (dv === 11) dv = 0; else if (dv === 10) dv = 9;
+        return dv === Number(c[10]);
+      }
+
+      const fecha = (n) => { const s = String(n); return `${s.slice(6, 8)}/${s.slice(4, 6)}/${s.slice(0, 4)}`; };
+      const nombreMes = (periodo) => { const [y, m] = String(periodo).split('-'); return `${MESES[Number(m) - 1] || m} ${y}`; };
+      const alicuota = (n) => Number(n).toLocaleString('es-AR', { maximumFractionDigits: 4 }) + ' %';
+      const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g,
+        (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function aviso(tipo, icono, titulo, texto) {
+        return `<div class="aviso aviso--${tipo}"><i class="fa-solid ${icono}"></i>` +
+          `<div><strong>${titulo}</strong>${texto ? esc(texto) : ''}</div></div>`;
+      }
+
+      function avisoVencido(p) {
+        return p && p.vencido
+          ? aviso('warn', 'fa-triangle-exclamation', `El padrón cargado venció el ${fecha(p.fin)}.`,
+            'Todavía no se subió el nuevo: el dato puede haber cambiado. Avisale a administración.')
+          : '';
+      }
+
+      function mostrarFicha(c, p) {
+        const tipo = String(c.tipo || '').toUpperCase();
+        const desc = TIPOS[tipo] || '';
+        resultado.innerHTML = `
+          <article class="card r-ficha">
+            <div class="r-cabeza">
+              <h2 class="r-nombre">${esc(c.contribuyente || 'Sin nombre en el padrón')}</h2>
+              <div class="r-cuit">CUIT ${formatearCuit(c.cuit)}</div>
+            </div>
+            <div class="r-datos">
+              <div class="r-dato">
+                <small>Alícuota</small>
+                <span class="r-alicuota">${alicuota(c.alicuota)}</span>
+              </div>
+              <div class="r-dato">
+                <small>Tipo</small>
+                <span class="r-tipo">${esc(tipo || '—')}</span>
+                ${desc ? `<span class="r-tipo-desc">${esc(desc)}</span>` : ''}
+              </div>
+            </div>
+            <div class="r-pie">Padrón de ${nombreMes(p.periodo)} · vigencia del ${fecha(c.inicio)} al ${fecha(c.fin)}</div>
+          </article>
+          ${avisoVencido(p)}`;
+      }
+
+      async function consultar(cuit) {
+        if (consultando) return;
+        if (!cuitValido(cuit)) {
+          resultado.innerHTML = aviso('err', 'fa-circle-xmark', 'Ese CUIT no es válido.',
+            'Revisá los números: el último dígito no coincide con el resto.');
+          return;
+        }
+        consultando = true;
+        ultimoConsultado = cuit;
+        boton.disabled = true;
+        resultado.innerHTML = '<div class="cargando"><i class="fa-solid fa-spinner fa-spin"></i> Buscando en el padrón…</div>';
+        try {
+          const r = await fetch(URL_CONSULTA, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cuit }),
+          });
+          const data = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            ultimoConsultado = '';
+            resultado.innerHTML = aviso('err', 'fa-circle-xmark', 'No se pudo consultar.',
+              data.error || 'Probá de nuevo en un momento.');
+            return;
+          }
+          if (data.sinPadron) {
+            resultado.innerHTML = aviso('warn', 'fa-triangle-exclamation', 'Todavía no hay un padrón cargado.',
+              'Avisale a administración para que lo suba.');
+          } else if (data.encontrado) {
+            mostrarFicha(data.contribuyente, data.padron);
+          } else {
+            resultado.innerHTML =
+              aviso('info', 'fa-circle-info', `El CUIT ${formatearCuit(cuit)} no figura en el padrón.`,
+                `Se buscó en el padrón de ${nombreMes(data.padron.periodo)}.`) + avisoVencido(data.padron);
+          }
+        } catch (e) {
+          ultimoConsultado = '';
+          resultado.innerHTML = aviso('err', 'fa-wifi', 'No se pudo consultar.',
+            'Revisá la conexión y probá de nuevo.');
+        } finally {
+          consultando = false;
+          boton.disabled = false;
+        }
+      }
+
+      // Formato XX-XXXXXXXX-X mientras se escribe o se pega. Al completar los
+      // 11 números consulta solo: el vendedor suele pegar el CUIT y nada más.
+      input.addEventListener('input', () => {
+        const d = soloDigitos(input.value).slice(0, 11);
+        input.value = formatearCuit(d);
+        if (d.length === 11 && d !== ultimoConsultado) consultar(d);
+        if (d.length < 11) ultimoConsultado = '';
+      });
+
+      // Tocar el campo con un CUIT ya consultado lo selecciona: la próxima consulta es pegar y listo.
+      input.addEventListener('focus', () => { if (input.value) input.select(); });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = soloDigitos(input.value);
+        if (d.length !== 11) {
+          resultado.innerHTML = aviso('err', 'fa-circle-xmark', 'El CUIT tiene que tener 11 números.',
+            d.length ? `Escribiste ${d.length}.` : '');
+          input.focus();
+          return;
+        }
+        consultar(d);
+      });
+    })();
+  </script>
+</body>
+
+</html>

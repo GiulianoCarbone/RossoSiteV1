@@ -1061,3 +1061,113 @@ exports.descartarImagenesCatalogo = onRequest(
     }
   }
 );
+
+/* ═════════════════════════════════════════════════════════════════════════
+   PADRÓN DE ALÍCUOTAS IIBB (`consultarPadron`)
+   Herramienta del panel corporativo: el vendedor pone el CUIT del cliente y
+   ve su tipo y su alícuota según el padrón del mes.
+
+   El padrón lo sube el admin una vez por mes desde el panel admin y queda en
+   `padron/` (formato en ./padron.js). Las reglas de Firestore lo cierran al
+   público: los vendedores entran por DNI, sin Firebase Auth, así que una regla
+   no puede distinguir a un vendedor de cualquier otro. Por eso la lectura pasa
+   por acá: se responde de a UN CUIT exacto, y bajarse el padrón entero
+   exigiría adivinar CUITs de a uno con tope por IP.
+
+   Carga en la base: una consulta lee como mucho un documento de ~4 KB, y la
+   instancia se queda con lo que ya leyó, así que repetir un CUIT (o caer en un
+   balde ya leído) cuesta cero lecturas. El tope por IP vive en memoria a
+   propósito: llevarlo en `chatlimits` como los bots costaría 1 lectura y
+   1 escritura por consulta, más que la consulta misma. Con maxInstances: 3 el
+   tope real por IP es a lo sumo el triple, que sigue siendo inútil para
+   bajarse el padrón adivinando CUITs.
+   ═════════════════════════════════════════════════════════════════════════ */
+const padron = require('./padron');
+
+// Varios vendedores de una sucursal salen por la misma IP: 30/min y 600/día
+// sobran para la atención normal y frenan un recorrido automático.
+const PADRON_TOPE_MIN = 30;
+const PADRON_TOPE_DIA = 600;
+const padronTopes = new Map();
+
+function checkRateLimitPadron(ip) {
+  const now = Date.now();
+  if (padronTopes.size > 5000) padronTopes.clear();   // la memoria no crece sin fin
+  let r = padronTopes.get(ip);
+  if (!r) { r = { minStart: now, minCount: 0, dayStart: now, dayCount: 0 }; padronTopes.set(ip, r); }
+  if (now - r.minStart > 60000) { r.minStart = now; r.minCount = 0; }
+  if (now - r.dayStart > 86400000) { r.dayStart = now; r.dayCount = 0; }
+  r.minCount++; r.dayCount++;
+  if (r.minCount > PADRON_TOPE_MIN) return { ok: false, msg: 'Estás consultando muy rápido. Esperá unos segundos.' };
+  if (r.dayCount > PADRON_TOPE_DIA) return { ok: false, msg: 'Se llegó al límite de consultas de hoy desde esta conexión.' };
+  return { ok: true };
+}
+
+// Metas de los padrones cargados. Se releen cada 5 minutos: un padrón recién
+// publicado tarda como mucho eso en verse.
+const PADRON_METAS_TTL_MS = 5 * 60 * 1000;
+let padronMetas = { at: 0, lista: [] };
+
+async function metasPadron() {
+  if (Date.now() - padronMetas.at < PADRON_METAS_TTL_MS) return padronMetas.lista;
+  const snap = await admin.firestore().collection('padron').orderBy('inicio', 'desc').limit(12).get();
+  padronMetas = { at: Date.now(), lista: snap.docs.map((d) => ({ id: d.id, ...d.data() })) };
+  return padronMetas.lista;
+}
+
+// Baldes ya leídos. La clave lleva la `version` de la publicación: si el admin
+// vuelve a subir el mismo mes, no se mezcla con lo que quedó en memoria.
+const padronBaldes = new Map();
+
+async function baldePadron(meta, id) {
+  const clave = `${meta.id}@${meta.version || 0}/${id}`;
+  if (padronBaldes.has(clave)) return padronBaldes.get(clave);
+  const doc = await admin.firestore().collection('padron').doc(meta.id).collection('baldes').doc(id).get();
+  const mapa = padron.parsearBalde(doc.exists ? doc.get('d') : '');
+  if (padronBaldes.size >= 2500) padronBaldes.clear();  // un mes entero son 1000 baldes
+  padronBaldes.set(clave, mapa);
+  return mapa;
+}
+
+exports.consultarPadron = onRequest(
+  { cors: true, region: 'us-central1', maxInstances: 3 },
+  async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    try {
+      if (req.method !== 'POST') return res.status(405).json({ error: 'Método no permitido' });
+
+      const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip || 'desconocido';
+      const gate = checkRateLimitPadron(ip);
+      if (!gate.ok) return res.status(429).json({ error: gate.msg });
+
+      const cuit = padron.soloDigitos(req.body && req.body.cuit);
+      if (cuit.length !== 11) return res.status(400).json({ error: 'El CUIT tiene que tener 11 números.' });
+
+      const hoy = padron.hoyAR();
+      const meta = padron.elegirPeriodo(await metasPadron(), hoy);
+      if (!meta) return res.json({ ok: true, sinPadron: true });
+
+      const info = { periodo: meta.periodo, inicio: meta.inicio, fin: meta.fin, vencido: hoy > Number(meta.fin) };
+      const fila = (await baldePadron(meta, padron.balde(cuit))).get(cuit);
+      if (!fila) {
+        return res.json({ ok: true, padron: info, encontrado: false, cuitValido: padron.cuitValido(cuit) });
+      }
+      return res.json({
+        ok: true,
+        padron: info,
+        encontrado: true,
+        contribuyente: {
+          cuit: fila.cuit,
+          contribuyente: fila.contribuyente,
+          tipo: fila.tipo,
+          alicuota: fila.alicuota,
+          inicio: fila.inicio || meta.inicio,
+          fin: fila.fin || meta.fin,
+        },
+      });
+    } catch (e) {
+      console.error('consultarPadron error:', e);
+      return res.status(500).json({ error: 'Error interno' });
+    }
+  }
+);
