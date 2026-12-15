@@ -1,0 +1,143 @@
+{
+  "_ayuda": "Qué foto del catálogo usar como textura de cada producto (por SKU). Por defecto se usa la primera foto. 'excluir': productos sin una foto de la cara de la placa (el motivo queda anotado). 'imagen': índice de la foto a usar si no es la primera (0 = primera). 'ajustes': valores que pisan a los que se deducen del nombre. 'recorte': [x0, y0, x1, y1] en fracciones de la foto, para cuando el recorte automático falla. 'completar': 'espejo' alarga con copias espejadas una foto que muestra solo un pedazo de la placa; 'recortar' recorta al centro a la proporción de la placa (solo para placas lisas). En 'ajustes', 'corregirLuz': false deja la foto como está; por defecto se empareja la luz despareja de la foto para que no se armen franjas al repetirla.",
+  "excluir": {
+    "36705": "la foto muestra varias tablas juntas",
+    "33776": "la foto muestra cuatro placas",
+    "34736": "solo tiene ambientación",
+    "34213": "solo tiene ambientación",
+    "37155": "foto cuadrada de una tabla de 20x120",
+    "36604": "malla: la foto no muestra la malla completa",
+    "36605": "malla: la foto no muestra la malla completa",
+    "33374": "la foto muestra varias piezas",
+    "30770": "la foto muestra varias piezas",
+    "37769": "la placa está en perspectiva",
+    "37805": "la foto muestra cuatro placas",
+    "37965": "la foto muestra varias tablas juntas",
+    "34158": "la foto muestra nueve placas",
+    "38339": "el panel está en perspectiva",
+    "38338": "el panel está en perspectiva",
+    "37767": "la foto muestra dos tablas",
+    "36928": "solo tiene ambientación",
+    "37756": "la foto muestra varias tablas juntas",
+    "37752": "la foto muestra varias tablas juntas",
+    "37717": "la foto es un recorte cuadrado de una placa de 45x120 con relieve de rayas",
+    "38931": "la foto es un recorte de una tabla de 19,7x120 (espejar la madera se nota)",
+    "38687": "la foto tiene un reflejo vertical que arma franjas al repetir la placa"
+  },
+  "imagen": {
+    "28014": 1,
+    "38848": 1,
+    "28633": 1
+  },
+  "ajustes": {
+    "38336": {
+      "tamanoCm": [
+        122,
+        122
+      ],
+      "juntaMm": 0,
+      "superficies": [
+        "pared"
+      ],
+      "variacion": "ninguna",
+      "nota": "placa UV de 122x244: la foto es un recorte cuadrado"
+    },
+    "38337": {
+      "tamanoCm": [
+        122,
+        122
+      ],
+      "juntaMm": 0,
+      "superficies": [
+        "pared"
+      ],
+      "variacion": "ninguna",
+      "nota": "placa UV de 122x244: la foto es un recorte cuadrado"
+    },
+    "34006": {
+      "variacion": "rotar-180"
+    },
+    "34007": {
+      "variacion": "rotar-180"
+    },
+    "36595": {
+      "variacion": "rotar-180"
+    },
+    "36596": {
+      "variacion": "rotar-180"
+    },
+    "36594": {
+      "variacion": "rotar-180"
+    },
+    "38740": {
+      "variacion": "rotar-180"
+    },
+    "33431": {
+      "variacion": "rotar-180"
+    },
+    "32700": {
+      "variacion": "rotar-180"
+    },
+    "32845": {
+      "variacion": "ninguna"
+    },
+    "36873": {
+      "variacion": "ninguna"
+    },
+    "34029": {
+      "variacion": "ninguna"
+    },
+    "34028": {
+      "variacion": "ninguna"
+    },
+    "37240": {
+      "variacion": "ninguna"
+    },
+    "38686": {
+      "completar": "espejo",
+      "nota": "foto cuadrada de una placa de 61x122"
+    },
+    "38688": {
+      "completar": "espejo",
+      "nota": "foto casi cuadrada de una placa de 61x122"
+    },
+    "27223": {
+      "completar": "recortar",
+      "nota": "placa lisa cortada arriba y abajo en la foto"
+    },
+    "37236": {
+      "completar": "recortar",
+      "nota": "blanca sobre fondo blanco: recorte interior a mano"
+    },
+    "38162": {
+      "completar": "recortar",
+      "nota": "la foto es un recorte cuadrado; las tiras de piedra son verticales"
+    }
+  },
+  "recorte": {
+    "37236": [
+      0.18,
+      0.03,
+      0.82,
+      0.96
+    ],
+    "37235": [
+      0.17,
+      0.095,
+      0.83,
+      0.975
+    ],
+    "37729": [
+      0.23,
+      0.0,
+      0.775,
+      1.0
+    ],
+    "34028": [
+      0.167,
+      0.0,
+      0.833,
+      1.0
+    ]
+  }
+}

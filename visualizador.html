@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualizador de pisos y revestimientos | Rosso Materiales</title>
+  <meta name="description" content="Probá nuestros cerámicos, porcelanatos y revestimientos en distintos ambientes y mirá cómo quedan al instante. Cambiá la pastina, la junta y la colocación. Rosso Materiales, Tucumán y Salta." />
+  <link rel="canonical" href="https://www.rossomateriales.site/visualizador.html" />
+  <meta name="robots" content="index, follow" />
+  <link href="assets/FAV.png" rel="icon">
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.rossomateriales.site/visualizador.html" />
+  <meta property="og:title" content="Visualizador de pisos y revestimientos | Rosso Materiales" />
+  <meta property="og:description" content="Mirá cómo queda tu piso antes de comprarlo: probá cerámicos y porcelanatos en distintos ambientes, al instante." />
+  <meta property="og:image" content="https://www.rossomateriales.site/assets/og/og-inicio.jpg" />
+  <meta property="og:site_name" content="Rosso Materiales" />
+  <meta property="og:locale" content="es_AR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QBM51JZ19R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QBM51JZ19R');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="style.css" rel="stylesheet" />
+  <link rel="preload" href="assets/visualizador/ambientes.json?v=3" as="fetch" crossorigin>
+  <link rel="preload" href="assets/visualizador/productos.json?v=3" as="fetch" crossorigin>
+  <style>
+    .viz { padding-top: var(--header-h); background: var(--surface); min-height: 100vh; }
+    .viz .container { max-width: 1320px; margin: 0 auto; padding-inline: 16px; }
+    .viz-cabecera { padding-top: 22px; padding-bottom: 14px; }
+    .viz-cabecera h1 { margin: 0; font-size: clamp(1.4rem, 3.6vw, 2.1rem); font-weight: 800; color: var(--brand); letter-spacing: -0.01em; }
+    .viz-cabecera p { margin: 6px 0 0; color: var(--muted); max-width: 70ch; font-size: 0.98rem; }
+
+    /* ---------- disposición ---------- */
+    .viz-app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 28px; }
+    .viz-escena { position: sticky; top: var(--header-h); z-index: 6; background: var(--surface); padding-top: 4px; }
+    @media (min-width: 980px) {
+      .viz-app { grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto 1fr; align-items: start; gap: 18px 22px; }
+      .viz-escena { position: static; grid-column: 1; grid-row: 1; padding-top: 0; }
+      .viz-ambientes { grid-column: 1; grid-row: 2; }
+      .viz-panel { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--header-h) + 14px);
+                   max-height: calc(100vh - var(--header-h) - 28px); overflow-y: auto; }
+    }
+
+    /* ---------- lienzo ---------- */
+    .viz-lienzo { position: relative; aspect-ratio: 1600 / 1067; border-radius: 14px; overflow: hidden;
+                  background: #e5e7eb center / cover no-repeat; box-shadow: 0 10px 30px -12px rgba(31, 36, 79, 0.35); touch-action: pan-y; }
+    .viz-lienzo canvas { display: block; width: 100%; height: 100%; }
+    .viz-cargando { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(249, 250, 251, 0.55);
+                    color: var(--brand); font-weight: 700; font-size: 0.95rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .viz-cargando.visible { opacity: 1; }
+    .viz-cargando span { background: #fff; padding: 8px 14px; border-radius: 999px; box-shadow: var(--shadow); display: inline-flex; gap: 8px; align-items: center; }
+    .viz-error { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; background: #fff; color: var(--ink); }
+    .viz-error.visible { display: grid; }
+    .viz-error a { color: var(--accent); font-weight: 700; }
+
+    .viz-acciones { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 8px; }
+    .viz-flotante { border: 0; background: rgba(255, 255, 255, 0.94); color: var(--brand); font: 600 0.85rem Inter, sans-serif;
+                    height: 38px; padding: 0 13px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px;
+                    cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); transition: background .15s, transform .15s; }
+    .viz-flotante:hover { background: #fff; transform: translateY(-1px); }
+    .viz-flotante[aria-pressed="true"] { background: var(--brand); color: #fff; }
+    .viz-flotante:focus-visible, .viz-panel button:focus-visible, .viz-ambiente:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 600px) { .viz-flotante span { display: none; } .viz-flotante { width: 38px; padding: 0; justify-content: center; } }
+
+    .viz-etiqueta { position: absolute; top: 10px; pointer-events: none; font: 700 0.72rem Inter, sans-serif; letter-spacing: .04em; text-transform: uppercase;
+                    background: rgba(31, 36, 79, 0.78); color: #fff; padding: 4px 9px; border-radius: 999px; display: none; }
+    .viz-etiqueta.izq { left: 10px; } .viz-etiqueta.der { right: 10px; }
+    .comparando .viz-etiqueta { display: block; }
+    .viz-barra { position: absolute; top: 0; bottom: 0; width: 0; display: none; }
+    .comparando .viz-barra { display: block; }
+    .viz-barra::before { content: ''; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: #fff; box-shadow: 0 0 6px rgba(0,0,0,.35); }
+    .viz-barra button { position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%); width: 42px; height: 42px; border-radius: 50%;
+                        border: 0; background: #fff; color: var(--brand); box-shadow: 0 2px 10px rgba(0,0,0,.3); cursor: ew-resize; font-size: 0.95rem; }
+    .comparando .viz-lienzo, .viz-lienzo.comparando { cursor: ew-resize; touch-action: none; }
+
+    /* ---------- ambientes ---------- */
+    .viz-ambientes { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+    .viz-ambiente { flex: 0 0 auto; width: 128px; border: 0; padding: 0; background: none; cursor: pointer; text-align: left; font: inherit; }
+    .viz-ambiente img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; border: 3px solid transparent; transition: border-color .15s; }
+    .viz-ambiente span { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-top: 4px; padding-left: 2px; }
+    .viz-ambiente:hover img { border-color: #cbd5e1; }
+    .viz-ambiente[aria-checked="true"] img { border-color: var(--accent); }
+    .viz-ambiente[aria-checked="true"] span { color: var(--brand); }
+
+    /* ---------- panel ---------- */
+    .viz-panel { background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 14px; }
+    .viz-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #eef0f5; border-radius: 12px; padding: 4px; gap: 4px; }
+    .viz-tabs button { border: 0; background: none; border-radius: 9px; height: 40px; font: 700 0.95rem Inter, sans-serif; color: var(--muted); cursor: pointer; }
+    .viz-tabs button[aria-selected="true"] { background: #fff; color: var(--brand); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+
+    .viz-elegido { margin-top: 14px; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; }
+    .viz-elegido-cab { display: flex; gap: 12px; align-items: center; }
+    .viz-elegido-cab img { width: 58px; height: 58px; border-radius: 8px; object-fit: cover; flex: 0 0 auto; border: 1px solid #e5e7eb; }
+    .viz-elegido-cab .vacio { width: 58px; height: 58px; border-radius: 8px; display: grid; place-items: center; background: #f1f3f7; color: #94a3b8; flex: 0 0 auto; }
+    .viz-elegido h2 { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .viz-elegido .det { margin: 3px 0 0; font-size: 0.84rem; color: var(--muted); }
+    .viz-ajuste { margin-top: 12px; }
+    .viz-ajuste > span { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+    .viz-pastinas { display: flex; gap: 7px; flex-wrap: wrap; }
+    .viz-pastinas button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #cbd5e1; cursor: pointer; padding: 0; }
+    .viz-pastinas button[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--accent); }
+    .viz-segmento { display: flex; flex-wrap: wrap; gap: 6px; }
+    .viz-segmento button { border: 1px solid #d5d9e2; background: #fff; border-radius: 999px; height: 34px; padding: 0 12px;
+                           font: 600 0.85rem Inter, sans-serif; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .viz-segmento button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .viz-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .viz-cta { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 42px; border-radius: 10px;
+               font: 700 0.88rem Inter, sans-serif; text-decoration: none; padding: 0 10px; text-align: center; }
+    .viz-cta.wp { background: #25d366; color: #fff; grid-column: 1 / -1; }
+    .viz-cta.wp:hover { background: #1ebe5b; }
+    .viz-cta.sec { background: #eef0f5; color: var(--brand); }
+    .viz-cta.sec:hover { background: #e2e6ef; }
+    .viz-pista { margin: 10px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .viz-pista a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+    .viz-buscador { margin-top: 16px; }
+    .viz-busqueda { position: relative; }
+    .viz-busqueda i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 0.9rem; }
+    .viz-busqueda input { width: 100%; box-sizing: border-box; height: 42px; border: 1px solid #d5d9e2; border-radius: 10px; padding: 0 12px 0 36px; font: 500 0.95rem Inter, sans-serif; }
+    .viz-busqueda input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(39, 46, 104, .12); }
+    .viz-chips { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; padding-bottom: 2px; }
+    .viz-chips button { flex: 0 0 auto; border: 1px solid #d5d9e2; background: #fff; border-radius: 999px; height: 32px; padding: 0 12px;
+                        font: 600 0.82rem Inter, sans-serif; color: var(--muted); cursor: pointer; }
+    .viz-chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: #fff4ef; }
+    .viz-cuenta { font-size: 0.8rem; color: var(--muted); margin: 10px 0 0; }
+
+    .viz-grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 10px; }
+    .viz-prod { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; font: inherit; min-width: 0; }
+    .viz-prod .img { position: relative; display: block; aspect-ratio: 1; border-radius: 10px; overflow: hidden; border: 3px solid transparent; background: #f1f3f7; transition: border-color .15s; }
+    .viz-prod img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .viz-prod .img .fa-solid { position: absolute; inset: 0; display: grid; place-items: center; color: #94a3b8; font-size: 1.4rem; }
+    .viz-prod:hover .img { border-color: #cbd5e1; }
+    .viz-prod[aria-pressed="true"] .img { border-color: var(--accent); }
+    .viz-prod .t { display: block; font-size: 0.8rem; font-weight: 700; color: var(--ink); margin-top: 4px; line-height: 1.2;
+                   overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .viz-prod .m { display: block; font-size: 0.74rem; color: var(--muted); }
+    .viz-nada { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 18px 0; font-size: 0.9rem; }
+    @media (max-width: 600px) {
+      .viz .container { padding-inline: 12px; }
+      .viz-panel { padding: 12px; }
+      .viz-grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .viz-pastinas { gap: 6px; }
+      .viz-pastinas button { width: 28px; height: 28px; }
+      .viz-segmento button { padding: 0 10px; font-size: 0.82rem; height: 32px; }
+      .viz-ambiente { width: 112px; }
+    }
+
+    /* ---------- tu foto ---------- */
+    .viz-tu-foto { padding-bottom: 20px; }
+    .viz-tu-foto .caja { display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+                         background: var(--brand); color: #fff; border-radius: 14px; padding: 20px 22px; }
+    .viz-tu-foto h2 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+    .viz-tu-foto p { margin: 4px 0 0; opacity: .85; font-size: 0.95rem; max-width: 60ch; }
+    .viz-tu-foto a { background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 18px; border-radius: 10px; white-space: nowrap; }
+    .viz-tu-foto a:hover { filter: brightness(1.06); }
+    .viz-nota { color: var(--muted); font-size: 0.8rem; padding-bottom: 34px; margin: 0 auto; }
+
+    .viz-aviso { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); background: var(--ink); color: #fff;
+                 padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: all .25s; z-index: 80; }
+    .viz-aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <header class="main-header" role="banner">
+    <nav class="main-nav container" aria-label="Primaria">
+      <a href="/" class="logo" aria-label="Ir al inicio">
+        <img src="https://i.ibb.co/PzZscw0G/Logo-Rosso-Institucional-1.png" alt="Rosso Materiales" class="logo-image" />
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="https://rossomateriales.netlify.app"><i class="fa-solid fa-tags"></i> Promociones</a>
+        <a href="catalogo.html"><i class="fa-solid fa-book-open"></i> Catálogo</a>
+        <a href="/sucursales"><i class="fa-solid fa-map-location-dot"></i> Sucursales</a>
+        <a href="/nosotros"><i class="fa-solid fa-users"></i> Nosotros</a>
+        <div class="dropdown">
+          <a href="#" class="dropdown-toggle"><i class="fa-solid fa-wrench"></i> Utilidades</a>
+          <div class="dropdown-menu">
+            <a href="visualizador.html">Visualizador de pisos</a>
+            <a href="visualizador-ia.html">Visualizador IA</a>
+            <a href="calculadora.html">Calculá los m²</a>
+            <a href="calculadora-placasdeyeso.html">Placas de Yeso</a>
+            <a href="calculadora-viguetas.html">Calculadora Viguetas</a>
+            <a href="calculadora-niveladores.html">Calculadora Niveladores</a>
+            <a href="calculadora-cielorraso-pvc.html">Cielorraso PVC</a>
+            <a href="checklist.html">Checklist de Materiales</a>
+            <a href="glosario.html">Glosario</a>
+          </div>
+        </div>
+      </div>
+      <button id="mobile-menu-button" class="mobile-menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú">
+        <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+        </svg>
+      </button>
+      <div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú">
+        <a href="https://rossomateriales.netlify.app"><i class="fa-solid fa-tags"></i> Promociones</a>
+        <a href="catalogo.html"><i class="fa-solid fa-book-open"></i> Catálogo</a>
+        <a href="/sucursales.html"><i class="fa-solid fa-map-location-dot"></i> Sucursales</a>
+        <a href="/nosotros.html"><i class="fa-solid fa-users"></i> Nosotros</a>
+        <div class="dropdown">
+          <a href="#" class="dropdown-toggle"><i class="fa-solid fa-wrench"></i> Utilidades</a>
+          <div class="dropdown-menu">
+            <a href="visualizador.html">Visualizador de pisos</a>
+            <a href="visualizador-ia.html">Visualizador IA</a>
+            <a href="calculadora.html">Calculá los m²</a>
+            <a href="calculadora-placasdeyeso.html">Placas de Yeso</a>
+            <a href="calculadora-viguetas.html">Calculadora Viguetas</a>
+            <a href="calculadora-niveladores.html">Calculadora Niveladores</a>
+            <a href="calculadora-cielorraso-pvc.html">Cielorraso PVC</a>
+            <a href="checklist.html">Checklist de Materiales</a>
+            <a href="glosario.html">Glosario</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="viz">
+    <div class="viz-cabecera container">
+      <h1>Mirá cómo queda antes de comprar</h1>
+      <p>Elegí un ambiente y probá nuestros pisos y revestimientos al instante. Cambiá la pastina, la junta y la colocación hasta que te convenza.</p>
+    </div>
+
+    <div class="viz-app container">
+      <section class="viz-escena" aria-label="Vista del ambiente">
+        <div class="viz-lienzo" id="lienzo">
+          <canvas id="canvas" role="img" aria-label="Ambiente con el producto elegido"></canvas>
+          <span class="viz-etiqueta izq">Con el producto</span>
+          <span class="viz-etiqueta der">Original</span>
+          <div class="viz-barra" id="barra"><button type="button" id="barra-boton" aria-label="Mover la comparación"><i class="fa-solid fa-left-right"></i></button></div>
+          <div class="viz-cargando" id="cargando"><span><i class="fa-solid fa-spinner fa-spin"></i> Cargando…</span></div>
+          <div class="viz-error" id="error-webgl">
+            <div>
+              <p><strong>Tu navegador no puede mostrar el visualizador.</strong></p>
+              <p>Probá con Chrome, Edge o Safari actualizados, o <a href="visualizador-ia.html">mandanos una foto</a> y te lo armamos.</p>
+            </div>
+          </div>
+          <div class="viz-acciones">
+            <button type="button" class="viz-flotante" id="btn-comparar" aria-pressed="false" title="Comparar con el original"><i class="fa-solid fa-table-columns"></i><span>Antes / después</span></button>
+            <button type="button" class="viz-flotante" id="btn-descargar" title="Descargar la imagen"><i class="fa-solid fa-download"></i><span>Descargar</span></button>
+            <button type="button" class="viz-flotante" id="btn-compartir" title="Compartir"><i class="fa-solid fa-share-nodes"></i><span>Compartir</span></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="viz-ambientes" id="ambientes" role="radiogroup" aria-label="Ambiente"></div>
+
+      <aside class="viz-panel" aria-label="Productos">
+        <div class="viz-tabs" role="tablist" aria-label="Superficie">
+          <button type="button" role="tab" id="tab-piso" data-sup="piso" aria-selected="true" aria-controls="panel-productos">Piso</button>
+          <button type="button" role="tab" id="tab-pared" data-sup="pared" aria-selected="false" aria-controls="panel-productos">Pared</button>
+        </div>
+        <div id="panel-productos" role="tabpanel" aria-labelledby="tab-piso">
+          <div class="viz-elegido" id="elegido" aria-live="polite"></div>
+          <div class="viz-buscador">
+            <label class="viz-busqueda">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input id="buscar" type="search" placeholder="Buscá por nombre, medida o marca" autocomplete="off" aria-label="Buscar productos">
+            </label>
+            <div class="viz-chips" id="chips" aria-label="Tipo de producto"></div>
+            <p class="viz-cuenta" id="cuenta"></p>
+          </div>
+          <div class="viz-grilla" id="grilla"></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="viz-tu-foto container">
+      <div class="caja">
+        <div>
+          <h2>¿Querés verlo en tu casa?</h2>
+          <p>Mandanos una foto de tu ambiente y nuestro equipo te arma la imagen con el producto que elijas, en 48 hs hábiles y sin costo.</p>
+        </div>
+        <a href="visualizador-ia.html"><i class="fa-solid fa-camera"></i> Mandar mi foto</a>
+      </div>
+    </section>
+    <p class="viz-nota container">Las imágenes son orientativas: el color y el brillo dependen de la foto del producto y de tu pantalla. Antes de decidir, mirá las muestras en cualquiera de nuestras sucursales.</p>
+  </main>
+
+  <div class="viz-aviso" id="aviso" role="status"></div>
+
+  <footer class="main-footer">
+    <div class="container"><p>&copy; 2025 Rosso Materiales. Todos los derechos reservados.</p></div>
+  </footer>
+
+  <script type="module">
+    import { Motor, PASTINAS, opcionesIniciales } from './js/visualizador/motor.js?v=2';
+
+    const WA_NUMBER = '5493814146917';
+    const URL_PRODUCTO = 'https://www.rossomateriales.site/producto.html?sku=';
+    const JUNTAS = [1.5, 2, 3, 5];
+    // Subir cuando se regeneran los datos (ambientes.py / texturas.py): así nadie mezcla los JSON
+    // nuevos con mapas viejos que tenga guardados el navegador.
+    const DATOS_V = '3';
+    const conVersion = (url) => `${url}?v=${DATOS_V}`;
+    const $ = (id) => document.getElementById(id);
+    const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const medida = (p) => `${p.formato} cm`;
+    const evento = (nombre, datos) => { try { gtag('event', nombre, datos); } catch (e) {} };
+
+    const estado = {
+      ambiente: null,
+      sup: 'piso',
+      elegido: { piso: null, pared: null },     // producto aplicado
+      porUsuario: { piso: false, pared: false }, // el usuario lo eligió (no el del ambiente)
+      opciones: { piso: null, pared: null },
+      filtro: 'Todos',
+      texto: '',
+      comparando: false,
+    };
+    let motor, ambientes = [], productos = [], porSku = new Map();
+
+    function avisar(texto) {
+      const a = $('aviso');
+      a.textContent = texto;
+      a.classList.add('visible');
+      clearTimeout(avisar.t);
+      avisar.t = setTimeout(() => a.classList.remove('visible'), 2600);
+    }
+
+    let cargas = 0;
+    function cargando(si) {
+      cargas = Math.max(0, cargas + (si ? 1 : -1));
+      $('cargando').classList.toggle('visible', cargas > 0);
+    }
+
+    // ------------------------------------------------------------------ ambientes
+    function pintarAmbientes() {
+      $('ambientes').innerHTML = ambientes.map((a) => `
+        <button type="button" class="viz-ambiente" role="radio" data-id="${a.id}" aria-checked="${estado.ambiente && estado.ambiente.id === a.id}">
+          <img src="${a.mini}" alt="" loading="lazy" width="360" height="240"><span>${a.nombre}</span>
+        </button>`).join('');
+    }
+
+    async function elegirAmbiente(id) {
+      const amb = ambientes.find((a) => a.id === id) || ambientes[0];
+      estado.ambiente = amb;
+      $('lienzo').style.backgroundImage = `url(${amb.mini})`;
+      document.querySelectorAll('.viz-ambiente').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.id === amb.id)));
+      cargando(true);
+      try {
+        if (!(await motor.cargarAmbiente(amb))) return;   // ya eligió otro ambiente
+        // Lo que eligió la persona se mantiene; si no eligió nada, va el del ambiente.
+        const tareas = [];
+        for (const sup of ['piso', 'pared']) {
+          if (estado.porUsuario[sup]) continue;
+          const sku = (amb.productoInicial || {})[sup];
+          tareas.push(aplicar(sup, sku ? porSku.get(String(sku)) : null, { usuario: false }));
+        }
+        await Promise.all(tareas);
+      } catch (e) {
+        console.error(e);
+        avisar('No pudimos cargar el ambiente. Revisá tu conexión.');
+      } finally {
+        cargando(false);
+      }
+      guardarEnUrl();
+    }
+
+    // ------------------------------------------------------------------ productos
+    async function aplicar(sup, prod, { usuario = true, opciones = null } = {}) {
+      estado.elegido[sup] = prod || null;
+      if (usuario) estado.porUsuario[sup] = true;
+      estado.opciones[sup] = prod ? { ...opcionesIniciales(prod, sup), ...(opciones || {}) } : null;
+      if (sup === estado.sup) { pintarElegido(); marcarGrilla(); }
+      cargando(true);
+      try {
+        await motor.ponerProducto(sup, prod, estado.opciones[sup]);
+      } catch (e) {
+        console.error(e);
+        avisar('No pudimos cargar ese producto. Probá de nuevo.');
+      } finally {
+        cargando(false);
+      }
+      guardarEnUrl();
+    }
+
+    function ajustar(cambios) {
+      const sup = estado.sup;
+      if (!estado.elegido[sup]) return;
+      estado.porUsuario[sup] = true;   // si lo ajusta, ya es suyo: se queda al cambiar de ambiente
+      Object.assign(estado.opciones[sup], cambios);
+      motor.ajustar(sup, cambios);
+      pintarElegido();
+      guardarEnUrl();
+    }
+
+    function listaDeLaSuperficie() {
+      return productos.filter((p) => p.superficies.includes(estado.sup));
+    }
+
+    function pintarChips() {
+      const lista = listaDeLaSuperficie();
+      const subs = ['Todos', ...new Set(lista.map((p) => p.subcategoria).filter(Boolean))];
+      if (!subs.includes(estado.filtro)) estado.filtro = 'Todos';
+      $('chips').innerHTML = subs.map((s) => `<button type="button" data-filtro="${s}" aria-pressed="${s === estado.filtro}">${s}</button>`).join('');
+    }
+
+    function pintarGrilla() {
+      const q = norm(estado.texto).trim();
+      const palabras = q ? q.split(/\s+/) : [];
+      const lista = listaDeLaSuperficie().filter((p) => {
+        if (estado.filtro !== 'Todos' && p.subcategoria !== estado.filtro) return false;
+        if (!palabras.length) return true;
+        const texto = norm(`${p.nombre} ${p.sku} ${p.marca} ${p.formato} ${p.subcategoria}`);
+        return palabras.every((w) => texto.includes(w));
+      });
+      const original = estado.sup === 'piso' ? 'Piso original' : 'Pared original';
+      const tarjetas = lista.map((p) => `
+        <button type="button" class="viz-prod" data-sku="${p.sku}" aria-pressed="false" title="${p.nombre}">
+          <span class="img"><img src="${p.mini}" alt="" loading="lazy" width="200" height="200"></span>
+          <span class="t">${p.titulo}</span><span class="m">${medida(p)}</span>
+        </button>`);
+      const nada = lista.length ? '' : '<p class="viz-nada">No encontramos productos con esa búsqueda.</p>';
+      $('grilla').innerHTML = (q ? '' : `
+        <button type="button" class="viz-prod" data-sku="" aria-pressed="false" title="Ver el ambiente como era">
+          <span class="img"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></span>
+          <span class="t">${original}</span><span class="m">Sin cambiar</span>
+        </button>`) + tarjetas.join('') + nada;
+      $('cuenta').textContent = `${lista.length} ${lista.length === 1 ? 'producto' : 'productos'}`;
+      marcarGrilla();
+    }
+
+    function marcarGrilla() {
+      const actual = estado.elegido[estado.sup];
+      const sku = actual ? actual.sku : '';
+      document.querySelectorAll('.viz-prod').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sku === sku)));
+    }
+
+    function textoWhatsApp() {
+      const { piso, pared } = estado.elegido;
+      const desc = (p) => `${p.nombre} (SKU: ${p.sku})`;
+      if (piso && pared && piso.sku !== pared.sku) {
+        return `Hola 👋, me interesan estos productos que vi en el visualizador: ${desc(piso)} para el piso y ${desc(pared)} para la pared.`;
+      }
+      const p = estado.elegido[estado.sup] || piso || pared;
+      return `Hola 👋, me interesa ${p.nombre} que vi en el visualizador (SKU: ${p.sku}).`;
+    }
+
+    function pintarElegido() {
+      const sup = estado.sup;
+      const p = estado.elegido[sup];
+      const caja = $('elegido');
+      if (!p) {
+        caja.innerHTML = `
+          <div class="viz-elegido-cab">
+            <span class="vacio"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i></span>
+            <div><h2>${sup === 'piso' ? 'Piso original' : 'Pared original'}</h2>
+            <p class="det">Elegí un producto de la lista para verlo en el ambiente.</p></div>
+          </div>`;
+        return;
+      }
+      const o = estado.opciones[sup];
+      const [w, h] = p.tamanoCm;
+      const cuadrada = Math.abs(w - h) / Math.max(w, h) < 0.05;
+      const grande = Math.max(w, h) >= 58;
+      const pastinas = Object.entries(PASTINAS).map(([k, v]) =>
+        `<button type="button" data-pastina="${k}" aria-pressed="${o.pastina === k}" title="Pastina ${v.nombre.toLowerCase()}" aria-label="Pastina ${v.nombre.toLowerCase()}" style="background:${v.hex}"></button>`).join('');
+      const juntas = JUNTAS.map((j) =>
+        `<button type="button" data-junta="${j}" aria-pressed="${o.juntaMm === j}">${String(j).replace('.', ',')} mm</button>`).join('');
+      const trabaLarga = Math.max(w, h) / Math.min(w, h) >= 2.5 ? 1 / 3 : 0.5;
+      caja.innerHTML = `
+        <div class="viz-elegido-cab">
+          <img src="${p.mini}" alt="">
+          <div><h2>${p.titulo}</h2><p class="det">${medida(p)} · ${p.marca} · SKU ${p.sku}</p></div>
+        </div>
+        <div class="viz-ajuste"><span>Pastina: ${PASTINAS[o.pastina].nombre.toLowerCase()}</span><div class="viz-pastinas">${pastinas}</div></div>
+        <div class="viz-ajuste"><span>Junta</span><div class="viz-segmento">${juntas}</div></div>
+        <div class="viz-ajuste"><span>Colocación</span><div class="viz-segmento">
+          <button type="button" data-trabado="0" aria-pressed="${!o.trabado}">Recta</button>
+          <button type="button" data-trabado="${trabaLarga}" aria-pressed="${!!o.trabado}">Trabada</button>
+          ${cuadrada && !o.trabado ? '' : `<button type="button" data-girar aria-pressed="${!!o.girar}"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Girar</button>`}
+        </div></div>
+        <div class="viz-ctas">
+          <a class="viz-cta wp" id="cta-wp" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(textoWhatsApp())}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp</a>
+          <a class="viz-cta sec" href="${URL_PRODUCTO}${encodeURIComponent(p.sku)}" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> Ver en el catálogo</a>
+          <a class="viz-cta sec" href="calculadora.html"><i class="fa-solid fa-calculator"></i> Calculá las cajas</a>
+        </div>
+        ${grande ? '<p class="viz-pista">En placas grandes conviene usar niveladores: <a href="calculadora-niveladores.html">calculá cuántos necesitás</a>.</p>' : ''}`;
+    }
+
+    function cambiarSuperficie(sup) {
+      estado.sup = sup;
+      document.querySelectorAll('.viz-tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sup === sup)));
+      $('panel-productos').setAttribute('aria-labelledby', `tab-${sup}`);
+      pintarElegido();
+      pintarChips();
+      pintarGrilla();
+    }
+
+    // ------------------------------------------------------------------ url
+    function guardarEnUrl() {
+      const q = new URLSearchParams();
+      if (estado.ambiente) q.set('ambiente', estado.ambiente.id);
+      for (const sup of ['piso', 'pared']) {
+        if (!estado.porUsuario[sup]) continue;   // lo que puso el ambiente no va al link
+        const p = estado.elegido[sup];
+        q.set(sup, p ? p.sku : 'original');
+        const o = estado.opciones[sup];
+        if (p && o) {
+          const ini = opcionesIniciales(p, sup);
+          if (o.pastina !== ini.pastina) q.set(`${sup}-pastina`, o.pastina);
+          if (o.juntaMm !== ini.juntaMm) q.set(`${sup}-junta`, o.juntaMm);
+          if (!!o.girar !== !!ini.girar) q.set(`${sup}-girar`, o.girar ? 1 : 0);
+          if ((o.trabado || 0) !== (ini.trabado || 0)) q.set(`${sup}-trabado`, (o.trabado || 0).toFixed(3));
+        }
+      }
+      history.replaceState(null, '', `${location.pathname}?${q}`);
+    }
+
+    function opcionesDeUrl(q, sup) {
+      const o = {};
+      if (PASTINAS[q.get(`${sup}-pastina`)]) o.pastina = q.get(`${sup}-pastina`);
+      const j = parseFloat(q.get(`${sup}-junta`));
+      if (JUNTAS.includes(j)) o.juntaMm = j;
+      if (q.has(`${sup}-girar`)) o.girar = q.get(`${sup}-girar`) === '1';
+      if (q.has(`${sup}-trabado`)) o.trabado = Math.max(0, Math.min(0.5, parseFloat(q.get(`${sup}-trabado`)) || 0));
+      return o;
+    }
+
+    // ------------------------------------------------------------------ comparar
+    function ponerCorte(x) {
+      const c = Math.max(0, Math.min(1, x));
+      $('barra').style.left = `${c * 100}%`;
+      motor.comparar(c);
+    }
+
+    function alternarComparar() {
+      estado.comparando = !estado.comparando;
+      $('btn-comparar').setAttribute('aria-pressed', String(estado.comparando));
+      $('lienzo').classList.toggle('comparando', estado.comparando);
+      ponerCorte(estado.comparando ? 0.5 : 1);
+      if (estado.comparando) evento('visualizador_comparar', { ambiente: estado.ambiente.id });
+    }
+
+    function iniciarArrastre() {
+      const lienzo = $('lienzo');
+      let arrastrando = false;
+      const mover = (e) => {
+        const r = lienzo.getBoundingClientRect();
+        ponerCorte((e.clientX - r.left) / r.width);
+      };
+      lienzo.addEventListener('pointerdown', (e) => {
+        if (!estado.comparando || e.target.closest('.viz-acciones')) return;
+        arrastrando = true;
+        lienzo.setPointerCapture(e.pointerId);
+        mover(e);
+      });
+      lienzo.addEventListener('pointermove', (e) => { if (arrastrando) mover(e); });
+      const soltar = () => { arrastrando = false; };
+      lienzo.addEventListener('pointerup', soltar);
+      lienzo.addEventListener('pointercancel', soltar);
+      $('barra-boton').addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        ponerCorte(motor.corte + (e.key === 'ArrowLeft' ? -0.05 : 0.05));
+      });
+    }
+
+    // ------------------------------------------------------------------ descargar / compartir
+    async function imagenFinal() {
+      await document.fonts.load('700 26px Inter').catch(() => {});
+      const foto = motor.capturar();
+      const W = foto.width, banda = Math.round(W * 0.075);
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = foto.height + banda;
+      const g = c.getContext('2d');
+      g.drawImage(foto, 0, 0);
+      g.fillStyle = '#ffffff';
+      g.fillRect(0, foto.height, W, banda);
+      const pad = Math.round(banda * 0.22);
+      try {
+        const logo = new Image();
+        logo.src = 'assets/visualizador/marca.png';
+        await logo.decode();
+        const lh = banda - pad * 2;
+        g.drawImage(logo, pad, foto.height + pad, lh * logo.width / logo.height, lh);
+      } catch (e) {}
+      const lineas = [];
+      for (const [sup, nombre] of [['piso', 'Piso'], ['pared', 'Pared']]) {
+        const p = estado.elegido[sup];
+        if (p) lineas.push(`${nombre}: ${p.titulo} ${medida(p)} · ${p.marca}`);
+      }
+      const fs = Math.round(banda * 0.24);
+      const x0 = pad + (banda - pad * 2) * 2.3 + pad;
+      g.fillStyle = '#1f2937';
+      g.font = `700 ${fs}px Inter, Arial, sans-serif`;
+      g.textBaseline = 'middle';
+      const alto = foto.height + banda / 2;
+      lineas.forEach((t, i) => g.fillText(t, x0, alto + (i - (lineas.length - 1) / 2) * fs * 1.3));
+      g.textAlign = 'right';
+      g.fillStyle = '#ec6434';
+      g.font = `800 ${fs}px Inter, Arial, sans-serif`;
+      g.fillText('rossomateriales.site', W - pad * 1.5, alto);
+      return new Promise((r) => c.toBlob(r, 'image/jpeg', 0.9));
+    }
+
+    function nombreArchivo() {
+      const p = estado.elegido.piso || estado.elegido.pared;
+      return `rosso-${estado.ambiente.id}${p ? '-' + norm(p.titulo).replace(/[^a-z0-9]+/g, '-') : ''}.jpg`;
+    }
+
+    async function descargar() {
+      const blob = await imagenFinal();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = nombreArchivo();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      evento('visualizador_descarga', { ambiente: estado.ambiente.id, piso: estado.elegido.piso?.sku, pared: estado.elegido.pared?.sku });
+    }
+
+    async function compartir() {
+      const url = location.href;
+      const texto = 'Mirá cómo queda en el visualizador de Rosso Materiales';
+      try {
+        const blob = await imagenFinal();
+        const archivo = new File([blob], nombreArchivo(), { type: 'image/jpeg' });
+        if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+          await navigator.share({ files: [archivo], text: `${texto}: ${url}` });
+        } else if (navigator.share) {
+          await navigator.share({ title: 'Rosso Materiales', text: texto, url });
+        } else {
+          await navigator.clipboard.writeText(url);
+          avisar('Copiamos el link: pegalo donde quieras.');
+        }
+        evento('visualizador_compartir', { ambiente: estado.ambiente.id });
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+        try { await navigator.clipboard.writeText(url); avisar('Copiamos el link: pegalo donde quieras.'); }
+        catch (e2) { avisar('No pudimos compartir. Copiá el link de la barra de direcciones.'); }
+      }
+    }
+
+    // ------------------------------------------------------------------ eventos
+    function conectar() {
+      $('ambientes').addEventListener('click', (e) => {
+        const b = e.target.closest('.viz-ambiente');
+        if (b && b.dataset.id !== estado.ambiente.id) {
+          elegirAmbiente(b.dataset.id);
+          evento('visualizador_ambiente', { ambiente: b.dataset.id });
+        }
+      });
+      document.querySelector('.viz-tabs').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-sup]');
+        if (b) cambiarSuperficie(b.dataset.sup);
+      });
+      $('grilla').addEventListener('click', (e) => {
+        const b = e.target.closest('.viz-prod');
+        if (!b) return;
+        const prod = b.dataset.sku ? porSku.get(b.dataset.sku) : null;
+        aplicar(estado.sup, prod);
+        if (prod) evento('visualizador_producto', { sku: prod.sku, superficie: estado.sup, ambiente: estado.ambiente.id });
+      });
+      $('chips').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-filtro]');
+        if (!b) return;
+        estado.filtro = b.dataset.filtro;
+        pintarChips();
+        pintarGrilla();
+      });
+      let espera;
+      $('buscar').addEventListener('input', (e) => {
+        clearTimeout(espera);
+        espera = setTimeout(() => { estado.texto = e.target.value; pintarGrilla(); }, 120);
+      });
+      $('elegido').addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (b) {
+          if (b.dataset.pastina) ajustar({ pastina: b.dataset.pastina });
+          else if (b.dataset.junta) ajustar({ juntaMm: parseFloat(b.dataset.junta) });
+          else if (b.dataset.trabado !== undefined) ajustar({ trabado: parseFloat(b.dataset.trabado) });
+          else if (b.hasAttribute('data-girar')) ajustar({ girar: !estado.opciones[estado.sup].girar });
+          return;
+        }
+        if (e.target.closest('#cta-wp')) {
+          e.currentTarget.querySelector('#cta-wp').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(textoWhatsApp())}`;
+          evento('visualizador_whatsapp', { piso: estado.elegido.piso?.sku, pared: estado.elegido.pared?.sku });
+        }
+      });
+      $('btn-comparar').addEventListener('click', alternarComparar);
+      $('btn-descargar').addEventListener('click', () => descargar().catch((e) => { console.error(e); avisar('No pudimos armar la imagen.'); }));
+      $('btn-compartir').addEventListener('click', compartir);
+      new ResizeObserver(() => motor.redimensionar()).observe($('canvas'));
+      iniciarArrastre();
+    }
+
+    // ------------------------------------------------------------------ inicio
+    async function iniciar() {
+      try {
+        motor = new Motor($('canvas'));
+      } catch (e) {
+        console.error(e);
+        $('error-webgl').classList.add('visible');
+        document.querySelector('.viz-acciones').hidden = true;
+        return;
+      }
+      cargando(true);
+      const [a, p] = await Promise.all([
+        fetch(conVersion('assets/visualizador/ambientes.json')).then((r) => r.json()),
+        fetch(conVersion('assets/visualizador/productos.json')).then((r) => r.json()),
+      ]).finally(() => cargando(false));
+      ambientes = a.ambientes.map((x) => ({ ...x, foto: conVersion(x.foto), mapa: conVersion(x.mapa), luz: conVersion(x.luz) }));
+      productos = p.productos.slice().sort((x, y) => x.titulo.localeCompare(y.titulo, 'es'));
+      porSku = new Map(productos.map((x) => [String(x.sku), x]));
+
+      // Estado inicial desde el link (?ambiente=cocina&piso=38061&pared=37241, o ?producto=SKU).
+      const q = new URLSearchParams(location.search);
+      const tareas = [];
+      for (const sup of ['piso', 'pared']) {
+        if (!q.has(sup)) continue;
+        const prod = porSku.get(q.get(sup));
+        if (q.get(sup) === 'original' || (prod && prod.superficies.includes(sup))) {
+          estado.porUsuario[sup] = true;
+          estado.elegido[sup] = prod || null;
+        }
+      }
+      // Si el link solo cambia la pared, se abre en esa pestaña: es lo que le quisieron mostrar.
+      if (estado.elegido.pared && !estado.elegido.piso) estado.sup = 'pared';
+      let ambienteId = q.get('ambiente');
+      const suelto = porSku.get(q.get('producto') || '');
+      if (suelto) {
+        const sup = suelto.superficies.includes('piso') ? 'piso' : 'pared';
+        estado.porUsuario[sup] = true;
+        estado.elegido[sup] = suelto;
+        estado.sup = sup;
+        if (!ambienteId) ambienteId = sup === 'piso' ? 'living' : 'cocina';
+      }
+
+      pintarAmbientes();
+      conectar();
+      // aplicar() deja armadas las opciones (pastina, junta...) antes de pintar la tarjeta del elegido.
+      for (const sup of ['piso', 'pared']) {
+        if (estado.porUsuario[sup]) tareas.push(aplicar(sup, estado.elegido[sup], { opciones: opcionesDeUrl(q, sup) }));
+      }
+      cambiarSuperficie(estado.sup);
+      const amb = ambientes.find((x) => x.id === ambienteId) || ambientes[0];
+      await Promise.all(tareas);
+      await elegirAmbiente(amb.id);
+    }
+
+    iniciar().catch((e) => {
+      console.error(e);
+      cargando(false);
+      avisar('No pudimos cargar el visualizador. Recargá la página.');
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

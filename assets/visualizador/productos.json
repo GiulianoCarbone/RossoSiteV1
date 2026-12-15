@@ -1,0 +1,5085 @@
+{
+ "version": 1,
+ "productos": [
+  {
+   "sku": "33556",
+   "nombre": "Alicura 36x36 - Cerámica Alberdi",
+   "titulo": "Alicura",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/33556.webp",
+   "mini": "assets/visualizador/texturas/mini/33556.webp",
+   "texturaPx": [
+    576,
+    576
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#e2dfdb",
+   "fuente": {
+    "imagen": "rosso/productos/ev0sbgjlcpi9yvnuclok",
+    "caja": [
+     0,
+     0,
+     600,
+     600
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "32845",
+   "nombre": "Aquarium Intense 57,1x57,1 - Cerámica Alberdi",
+   "titulo": "Aquarium Intense",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "57,1x57,1",
+   "tamanoCm": [
+    57.1,
+    57.1
+   ],
+   "textura": "assets/visualizador/texturas/32845.webp",
+   "mini": "assets/visualizador/texturas/mini/32845.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "ninguna",
+   "color": "#aebad9",
+   "fuente": {
+    "imagen": "rosso/32845",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37842",
+   "nombre": "Athenas 61,3x123 In & Out - Cañuelas",
+   "titulo": "Athenas",
+   "marca": "Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "61,3x123",
+   "tamanoCm": [
+    123.0,
+    61.3
+   ],
+   "textura": "assets/visualizador/texturas/37842.webp",
+   "mini": "assets/visualizador/texturas/mini/37842.webp",
+   "texturaPx": [
+    1024,
+    511
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#eeebe4",
+   "fuente": {
+    "imagen": "rosso/productos/sm4xwyoeapgqpwfrcq8a",
+    "caja": [
+     0,
+     2,
+     1366,
+     683
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38580",
+   "nombre": "Atins Lambri Fendi 45x120 - Eliane",
+   "titulo": "Atins Lambri Fendi",
+   "marca": "Eliane",
+   "subcategoria": "Cerámicos",
+   "formato": "45x120",
+   "tamanoCm": [
+    120.0,
+    45.0
+   ],
+   "textura": "assets/visualizador/texturas/38580.webp",
+   "mini": "assets/visualizador/texturas/mini/38580.webp",
+   "texturaPx": [
+    699,
+    265
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#c3beb9",
+   "fuente": {
+    "imagen": "rosso/productos/cjiy387h1rynsixhujhi",
+    "caja": [
+     0,
+     0,
+     727,
+     275
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37766",
+   "nombre": "Atlántica Canela 19,7x120 - Eliane",
+   "titulo": "Atlántica Canela",
+   "marca": "Eliane",
+   "subcategoria": "Porcelanatos",
+   "formato": "19,7x120",
+   "tamanoCm": [
+    120.0,
+    19.7
+   ],
+   "textura": "assets/visualizador/texturas/37766.webp",
+   "mini": "assets/visualizador/texturas/mini/37766.webp",
+   "texturaPx": [
+    462,
+    76
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "marron",
+   "patron": "trabado-1/3",
+   "variacion": "rotar-180",
+   "color": "#916e4f",
+   "fuente": {
+    "imagen": "rosso/37766",
+    "caja": [
+     0,
+     0,
+     480,
+     81
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38568",
+   "nombre": "Aura Alvor Gris 45x120 - Eliane",
+   "titulo": "Aura Alvor Gris",
+   "marca": "Eliane",
+   "subcategoria": "Cerámicos",
+   "formato": "45x120",
+   "tamanoCm": [
+    120.0,
+    45.0
+   ],
+   "textura": "assets/visualizador/texturas/38568.webp",
+   "mini": "assets/visualizador/texturas/mini/38568.webp",
+   "texturaPx": [
+    710,
+    266
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#c9c3b9",
+   "fuente": {
+    "imagen": "rosso/productos/it5hrkube4i4nbgbggca",
+    "caja": [
+     0,
+     0,
+     738,
+     282
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37241",
+   "nombre": "Axella Blanco 34x51 - Cerámica Allpa",
+   "titulo": "Axella Blanco",
+   "marca": "Cerámica Allpa",
+   "subcategoria": "Cerámicos",
+   "formato": "34x51",
+   "tamanoCm": [
+    34.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/37241.webp",
+   "mini": "assets/visualizador/texturas/mini/37241.webp",
+   "texturaPx": [
+    279,
+    418
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#f4f4f4",
+   "fuente": {
+    "imagen": "rosso/37241",
+    "caja": [
+     98,
+     0,
+     387,
+     467
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "36247",
+   "nombre": "Azabache 36x36 - Cerámica Alberdi",
+   "titulo": "Azabache",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/36247.webp",
+   "mini": "assets/visualizador/texturas/mini/36247.webp",
+   "texturaPx": [
+    960,
+    960
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris-oscuro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#494546",
+   "fuente": {
+    "imagen": "rosso/productos/vuudgrt6kuyi0wovj3l3",
+    "caja": [
+     0,
+     0,
+     1000,
+     1000
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36873",
+   "nombre": "Azul Ibiza 32x47 - Cañuelas",
+   "titulo": "Azul Ibiza",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "32x47",
+   "tamanoCm": [
+    32.0,
+    47.0
+   ],
+   "textura": "assets/visualizador/texturas/36873.webp",
+   "mini": "assets/visualizador/texturas/mini/36873.webp",
+   "texturaPx": [
+    315,
+    462
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "ninguna",
+   "color": "#c3c6cc",
+   "fuente": {
+    "imagen": "rosso/36873",
+    "caja": [
+     0,
+     0,
+     327,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "33561",
+   "nombre": "Barcelos Azul 36x36- Cerámica Alberdi",
+   "titulo": "Barcelos Azul",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/33561.webp",
+   "mini": "assets/visualizador/texturas/mini/33561.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#607ea1",
+   "fuente": {
+    "imagen": "rosso/33561",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36618",
+   "nombre": "Bariloche Gris 43x43 - Cañuelas",
+   "titulo": "Bariloche Gris",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "43x43",
+   "tamanoCm": [
+    43.0,
+    43.0
+   ],
+   "textura": "assets/visualizador/texturas/36618.webp",
+   "mini": "assets/visualizador/texturas/mini/36618.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f7f7f8",
+   "fuente": {
+    "imagen": "rosso/36618",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "33553",
+   "nombre": "Benfica Marfil 36x36 - Cerámica Alberdi",
+   "titulo": "Benfica Marfil",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/33553.webp",
+   "mini": "assets/visualizador/texturas/mini/33553.webp",
+   "texturaPx": [
+    462,
+    461
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#d0ccc0",
+   "fuente": {
+    "imagen": "rosso/33553",
+    "caja": [
+     0,
+     0,
+     480,
+     479
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37236",
+   "nombre": "Bianco Mate 32x47 - Cerámica Cañuelas",
+   "titulo": "Bianco Mate",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "32x47",
+   "tamanoCm": [
+    32.0,
+    47.0
+   ],
+   "textura": "assets/visualizador/texturas/37236.webp",
+   "mini": "assets/visualizador/texturas/mini/37236.webp",
+   "texturaPx": [
+    295,
+    430
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#ffffff",
+   "fuente": {
+    "imagen": "rosso/37236",
+    "caja": [
+     86,
+     14,
+     393,
+     460
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "32904",
+   "nombre": "Bianco Plus 60x60 - Eliane",
+   "titulo": "Bianco Plus",
+   "marca": "Eliane",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/32904.webp",
+   "mini": "assets/visualizador/texturas/mini/32904.webp",
+   "texturaPx": [
+    1024,
+    1024
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f3ebdb",
+   "fuente": {
+    "imagen": "rosso/productos/lqxfux0yzw8pqew9loaz",
+    "caja": [
+     0,
+     0,
+     1280,
+     1280
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "27223",
+   "nombre": "Bianco Satinado 25x35 - C. Lourdes",
+   "titulo": "Bianco Satinado",
+   "marca": "Cerámica Lourdes",
+   "subcategoria": "Cerámicos",
+   "formato": "25x35",
+   "tamanoCm": [
+    25.0,
+    35.0
+   ],
+   "textura": "assets/visualizador/texturas/27223.webp",
+   "mini": "assets/visualizador/texturas/mini/27223.webp",
+   "texturaPx": [
+    235,
+    329
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#f3f3f2",
+   "fuente": {
+    "imagen": "rosso/27223",
+    "caja": [
+     118,
+     0,
+     361,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "34006",
+   "nombre": "Biloba Intenso 51x51- Cerámica Alberdi",
+   "titulo": "Biloba Intenso",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "51x51",
+   "tamanoCm": [
+    51.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/34006.webp",
+   "mini": "assets/visualizador/texturas/mini/34006.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#8f8b7c",
+   "fuente": {
+    "imagen": "rosso/34006",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "34007",
+   "nombre": "Biloba Natural 51x51- C. Alberdi",
+   "titulo": "Biloba Natural",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "51x51",
+   "tamanoCm": [
+    51.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/34007.webp",
+   "mini": "assets/visualizador/texturas/mini/34007.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#d1ccc1",
+   "fuente": {
+    "imagen": "rosso/productos/ta4utwve0fov3vbkvgbh",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "28014",
+   "nombre": "Blanco Plus 35x35- Cerámica Lourdes",
+   "titulo": "Blanco Plus",
+   "marca": "Cerámica Lourdes",
+   "subcategoria": "Cerámicos",
+   "formato": "35x35",
+   "tamanoCm": [
+    35.0,
+    35.0
+   ],
+   "textura": "assets/visualizador/texturas/28014.webp",
+   "mini": "assets/visualizador/texturas/mini/28014.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#ededed",
+   "fuente": {
+    "imagen": "rosso/28014",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36595",
+   "nombre": "Bologna Beige 50x50- Cañuelas",
+   "titulo": "Bologna Beige",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "50x50",
+   "tamanoCm": [
+    50.0,
+    50.0
+   ],
+   "textura": "assets/visualizador/texturas/36595.webp",
+   "mini": "assets/visualizador/texturas/mini/36595.webp",
+   "texturaPx": [
+    569,
+    569
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marron",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#7e6955",
+   "fuente": {
+    "imagen": "rosso/productos/xjrcxne4ymh3akj1xjmp",
+    "caja": [
+     0,
+     0,
+     591,
+     591
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36596",
+   "nombre": "Bologna Gris 50x50 - Cañuelas",
+   "titulo": "Bologna Gris",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "50x50",
+   "tamanoCm": [
+    50.0,
+    50.0
+   ],
+   "textura": "assets/visualizador/texturas/36596.webp",
+   "mini": "assets/visualizador/texturas/mini/36596.webp",
+   "texturaPx": [
+    532,
+    532
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "beige",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#aeacab",
+   "fuente": {
+    "imagen": "rosso/productos/ew2ouryd9kpyaahtdy1l",
+    "caja": [
+     0,
+     0,
+     554,
+     554
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36594",
+   "nombre": "Bologna Tiza 50x50 - Cañuelas",
+   "titulo": "Bologna Tiza",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "50x50",
+   "tamanoCm": [
+    50.0,
+    50.0
+   ],
+   "textura": "assets/visualizador/texturas/36594.webp",
+   "mini": "assets/visualizador/texturas/mini/36594.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#e8e3df",
+   "fuente": {
+    "imagen": "rosso/36594",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37840",
+   "nombre": "Brest 61,3x123 - Cañuelas",
+   "titulo": "Brest",
+   "marca": "Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "61,3x123",
+   "tamanoCm": [
+    123.0,
+    61.3
+   ],
+   "textura": "assets/visualizador/texturas/37840.webp",
+   "mini": "assets/visualizador/texturas/mini/37840.webp",
+   "texturaPx": [
+    1024,
+    502
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#ececeb",
+   "fuente": {
+    "imagen": "rosso/productos/r6zco7682khssctllefw",
+    "caja": [
+     3,
+     0,
+     1732,
+     846
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38167",
+   "nombre": "Burgos 60x60 -Cerámica Alberdi",
+   "titulo": "Burgos",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38167.webp",
+   "mini": "assets/visualizador/texturas/mini/38167.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#bbbab6",
+   "fuente": {
+    "imagen": "rosso/productos/wmp8rqsu26nsc2dz5but",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37609",
+   "nombre": "Cairo Beige 45x45 - Cerámica Cortines",
+   "titulo": "Cairo Beige",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "45x45",
+   "tamanoCm": [
+    45.0,
+    45.0
+   ],
+   "textura": "assets/visualizador/texturas/37609.webp",
+   "mini": "assets/visualizador/texturas/mini/37609.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#e1d4c2",
+   "fuente": {
+    "imagen": "rosso/37609",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38848",
+   "nombre": "Calacata 61x61 Rectificado - Cerámica Alberdi",
+   "titulo": "Calacata",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "61x61",
+   "tamanoCm": [
+    61.0,
+    61.0
+   ],
+   "textura": "assets/visualizador/texturas/38848.webp",
+   "mini": "assets/visualizador/texturas/mini/38848.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 1.5,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f4f4f4",
+   "fuente": {
+    "imagen": "rosso/productos/nxq2n0gqt2uebxjompvy",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38165",
+   "nombre": "Calacata Beige 60x60 - Cerámica Alberdi",
+   "titulo": "Calacata Beige",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38165.webp",
+   "mini": "assets/visualizador/texturas/mini/38165.webp",
+   "texturaPx": [
+    450,
+    450
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f4f4f4",
+   "fuente": {
+    "imagen": "rosso/productos/jzjnbfntei9idddkazt4",
+    "caja": [
+     62,
+     61,
+     530,
+     529
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "33557",
+   "nombre": "Calera Beige 36x36 - Cerámica Alberdi",
+   "titulo": "Calera Beige",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/33557.webp",
+   "mini": "assets/visualizador/texturas/mini/33557.webp",
+   "texturaPx": [
+    768,
+    768
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "beige",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#bfaf8f",
+   "fuente": {
+    "imagen": "rosso/productos/mkewspd8np72sz0noosx",
+    "caja": [
+     0,
+     0,
+     800,
+     800
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38168",
+   "nombre": "Calgary Gris 60x60 - Cerámica Alberdi",
+   "titulo": "Calgary Gris",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38168.webp",
+   "mini": "assets/visualizador/texturas/mini/38168.webp",
+   "texturaPx": [
+    984,
+    984
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#8a8a8a",
+   "fuente": {
+    "imagen": "rosso/productos/owlre69vl0n2ty9qffam",
+    "caja": [
+     0,
+     0,
+     1024,
+     1024
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38688",
+   "nombre": "Calia Gris 61x122 Rectificado - Cerámica Alberdi",
+   "titulo": "Calia Gris",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "61x122",
+   "tamanoCm": [
+    122.0,
+    61.0
+   ],
+   "textura": "assets/visualizador/texturas/38688.webp",
+   "mini": "assets/visualizador/texturas/mini/38688.webp",
+   "texturaPx": [
+    684,
+    342
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 1.5,
+   "pastina": "beige",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#b4b3b0",
+   "fuente": {
+    "imagen": "rosso/productos/xigh83bxhsw3drnlxfl2",
+    "caja": [
+     45,
+     45,
+     401,
+     401
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "33566",
+   "nombre": "California Beige 36x36- Cerámica Alberdi",
+   "titulo": "California Beige",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/33566.webp",
+   "mini": "assets/visualizador/texturas/mini/33566.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#e2cdb7",
+   "fuente": {
+    "imagen": "rosso/33566",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "35704",
+   "nombre": "California Gris 36x36- Cerámica Lourdes",
+   "titulo": "California Gris",
+   "marca": "Cerámica Lourdes",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/35704.webp",
+   "mini": "assets/visualizador/texturas/mini/35704.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#98948b",
+   "fuente": {
+    "imagen": "rosso/productos/oqfd0ujhzhd7jc1wckhw",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38092",
+   "nombre": "California Gris 61x61 Rectificado - C. Alberdi",
+   "titulo": "California Gris",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "61x61",
+   "tamanoCm": [
+    61.0,
+    61.0
+   ],
+   "textura": "assets/visualizador/texturas/38092.webp",
+   "mini": "assets/visualizador/texturas/mini/38092.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 1.5,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#97948a",
+   "fuente": {
+    "imagen": "rosso/34934",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38683",
+   "nombre": "California Gris Claro 61x61 Rectificado - C. Alberdi",
+   "titulo": "California Gris Claro",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "61x61",
+   "tamanoCm": [
+    61.0,
+    61.0
+   ],
+   "textura": "assets/visualizador/texturas/38683.webp",
+   "mini": "assets/visualizador/texturas/mini/38683.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 1.5,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#c5c2ba",
+   "fuente": {
+    "imagen": "rosso/productos/bkpnqo28te14hvv1z76o",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37057",
+   "nombre": "Cannes 60x60 - Cañuelas",
+   "titulo": "Cannes",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/37057.webp",
+   "mini": "assets/visualizador/texturas/mini/37057.webp",
+   "texturaPx": [
+    446,
+    446
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#fdfdfc",
+   "fuente": {
+    "imagen": "rosso/37057",
+    "caja": [
+     0,
+     16,
+     480,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38157",
+   "nombre": "Cantara Marfil 61x61 Rectificado - Cerámica Alberdi",
+   "titulo": "Cantara Marfil",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "61x61",
+   "tamanoCm": [
+    61.0,
+    61.0
+   ],
+   "textura": "assets/visualizador/texturas/38157.webp",
+   "mini": "assets/visualizador/texturas/mini/38157.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 1.5,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f5f1e7",
+   "fuente": {
+    "imagen": "rosso/productos/zxcx1su3fmxoqcbp069w",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "31674",
+   "nombre": "Cemento Gris 53x53 - San Pietro",
+   "titulo": "Cemento Gris",
+   "marca": "San Pietro",
+   "subcategoria": "Porcelanatos",
+   "formato": "53x53",
+   "tamanoCm": [
+    53.0,
+    53.0
+   ],
+   "textura": "assets/visualizador/texturas/31674.webp",
+   "mini": "assets/visualizador/texturas/mini/31674.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "beige",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#afaaa3",
+   "fuente": {
+    "imagen": "rosso/31674",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38373",
+   "nombre": "Cemento Nórdico 60x60 -Cerámica  Alberdi",
+   "titulo": "Cemento Nórdico",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38373.webp",
+   "mini": "assets/visualizador/texturas/mini/38373.webp",
+   "texturaPx": [
+    217,
+    217
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#d6d8d5",
+   "fuente": {
+    "imagen": "rosso/productos/twpf8a9q7hi1nmlnutvy",
+    "caja": [
+     0,
+     0,
+     225,
+     225
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37154",
+   "nombre": "Century Calcio 60x60 - Cerámica Alberdi",
+   "titulo": "Century Calcio",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/37154.webp",
+   "mini": "assets/visualizador/texturas/mini/37154.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#faecdb",
+   "fuente": {
+    "imagen": "rosso/37154",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38686",
+   "nombre": "Concrete Gris 61x122 Rectificado - Cerámica Alberdi",
+   "titulo": "Concrete Gris",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "61x122",
+   "tamanoCm": [
+    122.0,
+    61.0
+   ],
+   "textura": "assets/visualizador/texturas/38686.webp",
+   "mini": "assets/visualizador/texturas/mini/38686.webp",
+   "texturaPx": [
+    862,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 1.5,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#cdccc7",
+   "fuente": {
+    "imagen": "rosso/productos/ibdqsilqhc2j5zhxz33l",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36853",
+   "nombre": "Cordillera Cobre 45x45 - Cerámica Cortines",
+   "titulo": "Cordillera Cobre",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "45x45",
+   "tamanoCm": [
+    45.0,
+    45.0
+   ],
+   "textura": "assets/visualizador/texturas/36853.webp",
+   "mini": "assets/visualizador/texturas/mini/36853.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#907e69",
+   "fuente": {
+    "imagen": "rosso/36853",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38064",
+   "nombre": "Cotto Cortines 50x50 - Cerámica Cortines",
+   "titulo": "Cotto Cortines",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "50x50",
+   "tamanoCm": [
+    50.0,
+    50.0
+   ],
+   "textura": "assets/visualizador/texturas/38064.webp",
+   "mini": "assets/visualizador/texturas/mini/38064.webp",
+   "texturaPx": [
+    480,
+    480
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marron",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#85523a",
+   "fuente": {
+    "imagen": "rosso/productos/edpxwpc82shjsmidmwwy",
+    "caja": [
+     0,
+     0,
+     500,
+     500
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "34132",
+   "nombre": "Cotto Marfil HD Plus 35x35 - Cerámica Lourdes",
+   "titulo": "Cotto Marfil HD Plus",
+   "marca": "Cerámica Lourdes",
+   "subcategoria": "Cerámicos",
+   "formato": "35x35",
+   "tamanoCm": [
+    35.0,
+    35.0
+   ],
+   "textura": "assets/visualizador/texturas/34132.webp",
+   "mini": "assets/visualizador/texturas/mini/34132.webp",
+   "texturaPx": [
+    416,
+    416
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#e6d9d0",
+   "fuente": {
+    "imagen": "rosso/productos/vks439m7d9grzhz5fwd5",
+    "caja": [
+     53,
+     58,
+     495,
+     490
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38740",
+   "nombre": "Curupay 51x51 - Cerámica Alberdi",
+   "titulo": "Curupay",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "51x51",
+   "tamanoCm": [
+    51.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/38740.webp",
+   "mini": "assets/visualizador/texturas/mini/38740.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#b78f69",
+   "fuente": {
+    "imagen": "rosso/productos/gz7dzic5pekuwhvctj2f",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38742",
+   "nombre": "Cuzco Beige 51x51 - Cerámica Alberdi",
+   "titulo": "Cuzco Beige",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "51x51",
+   "tamanoCm": [
+    51.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/38742.webp",
+   "mini": "assets/visualizador/texturas/mini/38742.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#8b8170",
+   "fuente": {
+    "imagen": "rosso/33774",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37836",
+   "nombre": "Edessa 20x123 - Cañuelas",
+   "titulo": "Edessa",
+   "marca": "Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "20x123",
+   "tamanoCm": [
+    123.0,
+    20.0
+   ],
+   "textura": "assets/visualizador/texturas/37836.webp",
+   "mini": "assets/visualizador/texturas/mini/37836.webp",
+   "texturaPx": [
+    1024,
+    167
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "trabado-1/3",
+   "variacion": "rotar-180",
+   "color": "#a6835f",
+   "fuente": {
+    "imagen": "rosso/productos/ie54kaibwqgzfgwptmqs",
+    "caja": [
+     2,
+     0,
+     1942,
+     306
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "33554",
+   "nombre": "Garden 36x36 - Cerámica Allpa",
+   "titulo": "Garden",
+   "marca": "Cerámica Allpa",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/33554.webp",
+   "mini": "assets/visualizador/texturas/mini/33554.webp",
+   "texturaPx": [
+    875,
+    875
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#a49e95",
+   "fuente": {
+    "imagen": "rosso/productos/ysudulkg05inc1einlsp",
+    "caja": [
+     41,
+     38,
+     952,
+     949
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "33552",
+   "nombre": "Gema Diamante 36x36- Cerámica Alberdi",
+   "titulo": "Gema Diamante",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/33552.webp",
+   "mini": "assets/visualizador/texturas/mini/33552.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#e2dcd9",
+   "fuente": {
+    "imagen": "rosso/productos/pvkwrx5t3dpxjxzdtbot",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "33558",
+   "nombre": "Gema Esmeralda 36x36- Cerámica Alberdi",
+   "titulo": "Gema Esmeralda",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/33558.webp",
+   "mini": "assets/visualizador/texturas/mini/33558.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris-oscuro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#3f5c45",
+   "fuente": {
+    "imagen": "rosso/33558",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "33551",
+   "nombre": "Gema Zafiro 36x36 - Cerámica Alberdi",
+   "titulo": "Gema Zafiro",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/33551.webp",
+   "mini": "assets/visualizador/texturas/mini/33551.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#767d8e",
+   "fuente": {
+    "imagen": "rosso/productos/kytqzmvj9llv7ldvr2ed",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36598",
+   "nombre": "Glaciar Tramado 32x47 - Cañuelas",
+   "titulo": "Glaciar Tramado",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "32x47",
+   "tamanoCm": [
+    32.0,
+    47.0
+   ],
+   "textura": "assets/visualizador/texturas/36598.webp",
+   "mini": "assets/visualizador/texturas/mini/36598.webp",
+   "texturaPx": [
+    309,
+    454
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#eeeeee",
+   "fuente": {
+    "imagen": "rosso/36598",
+    "caja": [
+     82,
+     4,
+     412,
+     476
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "34090",
+   "nombre": "Gloria Beige 53x53 - San Pietro",
+   "titulo": "Gloria Beige",
+   "marca": "San Pietro",
+   "subcategoria": "Porcelanatos",
+   "formato": "53x53",
+   "tamanoCm": [
+    53.0,
+    53.0
+   ],
+   "textura": "assets/visualizador/texturas/34090.webp",
+   "mini": "assets/visualizador/texturas/mini/34090.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#d9d4cd",
+   "fuente": {
+    "imagen": "rosso/34090",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36597",
+   "nombre": "Guijon Microvenecita 32x47 - Cañuelas",
+   "titulo": "Guijon Microvenecita",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "32x47",
+   "tamanoCm": [
+    32.0,
+    47.0
+   ],
+   "textura": "assets/visualizador/texturas/36597.webp",
+   "mini": "assets/visualizador/texturas/mini/36597.webp",
+   "texturaPx": [
+    305,
+    449
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#f2f2f2",
+   "fuente": {
+    "imagen": "rosso/36597",
+    "caja": [
+     84,
+     6,
+     401,
+     473
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "37730",
+   "nombre": "Ice Pulido 57.5X57,5 - Tendenza",
+   "titulo": "Ice Pulido",
+   "marca": "Tendenza",
+   "subcategoria": "Porcelanatos",
+   "formato": "57,5x57,5",
+   "tamanoCm": [
+    57.5,
+    57.5
+   ],
+   "textura": "assets/visualizador/texturas/37730.webp",
+   "mini": "assets/visualizador/texturas/mini/37730.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#eeeeed",
+   "fuente": {
+    "imagen": "rosso/37730",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38169",
+   "nombre": "Imola Gris 60x120 - Cerámica Alberdi",
+   "titulo": "Imola Gris",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x120",
+   "tamanoCm": [
+    60.0,
+    120.0
+   ],
+   "textura": "assets/visualizador/texturas/38169.webp",
+   "mini": "assets/visualizador/texturas/mini/38169.webp",
+   "texturaPx": [
+    420,
+    841
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "beige",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#b0b1ac",
+   "fuente": {
+    "imagen": "rosso/productos/fybcfzhxa1zfai9kbv84",
+    "caja": [
+     271,
+     74,
+     763,
+     949
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38170",
+   "nombre": "Imola Marfil 60x120 - Cerámica Alberdi",
+   "titulo": "Imola Marfil",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x120",
+   "tamanoCm": [
+    60.0,
+    120.0
+   ],
+   "textura": "assets/visualizador/texturas/38170.webp",
+   "mini": "assets/visualizador/texturas/mini/38170.webp",
+   "texturaPx": [
+    195,
+    385
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#c3c1b9",
+   "fuente": {
+    "imagen": "rosso/productos/srd8uzoiwu4rcllcwmxd",
+    "caja": [
+     148,
+     50,
+     351,
+     449
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "31669",
+   "nombre": "Kairo Marfil 53x53 - San Pietro",
+   "titulo": "Kairo Marfil",
+   "marca": "San Pietro",
+   "subcategoria": "Porcelanatos",
+   "formato": "53x53",
+   "tamanoCm": [
+    53.0,
+    53.0
+   ],
+   "textura": "assets/visualizador/texturas/31669.webp",
+   "mini": "assets/visualizador/texturas/mini/31669.webp",
+   "texturaPx": [
+    458,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#ecdac2",
+   "fuente": {
+    "imagen": "rosso/31669",
+    "caja": [
+     0,
+     0,
+     476,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37848",
+   "nombre": "Kastoria 20x123 - Cañuelas",
+   "titulo": "Kastoria",
+   "marca": "Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "20x123",
+   "tamanoCm": [
+    123.0,
+    20.0
+   ],
+   "textura": "assets/visualizador/texturas/37848.webp",
+   "mini": "assets/visualizador/texturas/mini/37848.webp",
+   "texturaPx": [
+    1024,
+    166
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "beige",
+   "patron": "trabado-1/3",
+   "variacion": "rotar-180",
+   "color": "#b2ada6",
+   "fuente": {
+    "imagen": "rosso/productos/eti3iedflvlficpkorbd",
+    "caja": [
+     0,
+     6,
+     1929,
+     330
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38741",
+   "nombre": "Laja 51x51 - Cerámica Alberdi",
+   "titulo": "Laja",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "51x51",
+   "tamanoCm": [
+    51.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/38741.webp",
+   "mini": "assets/visualizador/texturas/mini/38741.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#a89c9a",
+   "fuente": {
+    "imagen": "rosso/productos/vatl5lahw2q9x9y09kp2",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "33549",
+   "nombre": "Lenga Rojizo 36x36- Cerámica Alberdi",
+   "titulo": "Lenga Rojizo",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/33549.webp",
+   "mini": "assets/visualizador/texturas/mini/33549.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marron",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#823918",
+   "fuente": {
+    "imagen": "rosso/productos/b9g0lqrexfamfcqxesdp",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36927",
+   "nombre": "Liguria Mate 61,5x61,5 - Cañuelas",
+   "titulo": "Liguria Mate",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "61,5x61,5",
+   "tamanoCm": [
+    61.5,
+    61.5
+   ],
+   "textura": "assets/visualizador/texturas/36927.webp",
+   "mini": "assets/visualizador/texturas/mini/36927.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#fbefe1",
+   "fuente": {
+    "imagen": "rosso/36927",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37055",
+   "nombre": "Lille 60x60 - Cañuelas",
+   "titulo": "Lille",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/37055.webp",
+   "mini": "assets/visualizador/texturas/mini/37055.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#e4e1dc",
+   "fuente": {
+    "imagen": "rosso/37055",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37768",
+   "nombre": "Listel Prisma Veggie Br. 7x25 - Eliane",
+   "titulo": "Listel Prisma Veggie Br.",
+   "marca": "Eliane",
+   "subcategoria": "Cerámicos",
+   "formato": "7x25",
+   "tamanoCm": [
+    25.0,
+    7.0
+   ],
+   "textura": "assets/visualizador/texturas/37768.webp",
+   "mini": "assets/visualizador/texturas/mini/37768.webp",
+   "texturaPx": [
+    710,
+    202
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-oscuro",
+   "patron": "trabado-1/3",
+   "variacion": "rotar-180",
+   "color": "#507271",
+   "fuente": {
+    "imagen": "rosso/productos/e53muwldaofkg31dpcca",
+    "caja": [
+     0,
+     0,
+     738,
+     210
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38425",
+   "nombre": "Losa Beige HD 35x35 - Cerámica Lourdes",
+   "titulo": "Losa Beige HD",
+   "marca": "Cerámica Lourdes",
+   "subcategoria": "Cerámicos",
+   "formato": "35x35",
+   "tamanoCm": [
+    35.0,
+    35.0
+   ],
+   "textura": "assets/visualizador/texturas/38425.webp",
+   "mini": "assets/visualizador/texturas/mini/38425.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#d3c3aa",
+   "fuente": {
+    "imagen": "rosso/productos/agqvewemwkwdkraqpzaa",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38426",
+   "nombre": "Losa Gris HD 35x35 - Cerámica Lourdes",
+   "titulo": "Losa Gris HD",
+   "marca": "Cerámica Lourdes",
+   "subcategoria": "Cerámicos",
+   "formato": "35x35",
+   "tamanoCm": [
+    35.0,
+    35.0
+   ],
+   "textura": "assets/visualizador/texturas/38426.webp",
+   "mini": "assets/visualizador/texturas/mini/38426.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#8e8b87",
+   "fuente": {
+    "imagen": "rosso/productos/khn2poyi2qnhhw2hwp1w",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "34526",
+   "nombre": "Madera Parquet HD 35x35 - Cerámica Lourdes",
+   "titulo": "Madera Parquet HD",
+   "marca": "Cerámica Lourdes",
+   "subcategoria": "Cerámicos",
+   "formato": "35x35",
+   "tamanoCm": [
+    35.0,
+    35.0
+   ],
+   "textura": "assets/visualizador/texturas/34526.webp",
+   "mini": "assets/visualizador/texturas/mini/34526.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marron",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#a05d2a",
+   "fuente": {
+    "imagen": "rosso/productos/n7jimcyxqzgdiryap859",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38324",
+   "nombre": "Mahal Cristal 60x120 - Eliane",
+   "titulo": "Mahal Cristal",
+   "marca": "Eliane",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x120",
+   "tamanoCm": [
+    120.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38324.webp",
+   "mini": "assets/visualizador/texturas/mini/38324.webp",
+   "texturaPx": [
+    1024,
+    510
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#e5e6de",
+   "fuente": {
+    "imagen": "rosso/productos/qhhuemzfaxx5cuv2tfme",
+    "caja": [
+     0,
+     0,
+     1280,
+     637
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36600",
+   "nombre": "Malaga Beige 32x47- Cañuelas",
+   "titulo": "Malaga Beige",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "32x47",
+   "tamanoCm": [
+    32.0,
+    47.0
+   ],
+   "textura": "assets/visualizador/texturas/36600.webp",
+   "mini": "assets/visualizador/texturas/mini/36600.webp",
+   "texturaPx": [
+    315,
+    462
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#e8e1ce",
+   "fuente": {
+    "imagen": "rosso/36600",
+    "caja": [
+     60,
+     0,
+     424,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "36599",
+   "nombre": "Malaga Gris 32x47 - Cañuelas",
+   "titulo": "Malaga Gris",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "32x47",
+   "tamanoCm": [
+    32.0,
+    47.0
+   ],
+   "textura": "assets/visualizador/texturas/36599.webp",
+   "mini": "assets/visualizador/texturas/mini/36599.webp",
+   "texturaPx": [
+    313,
+    462
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#dfdfd5",
+   "fuente": {
+    "imagen": "rosso/36599",
+    "caja": [
+     75,
+     0,
+     400,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "37153",
+   "nombre": "Manhattan Dark 60x60 - Cerámica Alberdi",
+   "titulo": "Manhattan Dark",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/37153.webp",
+   "mini": "assets/visualizador/texturas/mini/37153.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#c5c2bc",
+   "fuente": {
+    "imagen": "rosso/37153",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37151",
+   "nombre": "Manhattan Nigth 60x60 - Cerámica Alberdi",
+   "titulo": "Manhattan Nigth",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/37151.webp",
+   "mini": "assets/visualizador/texturas/mini/37151.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-oscuro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#646365",
+   "fuente": {
+    "imagen": "rosso/37151",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37149",
+   "nombre": "Manhattan White 60x60- Cerámica Alberdi",
+   "titulo": "Manhattan White",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/37149.webp",
+   "mini": "assets/visualizador/texturas/mini/37149.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#e6e3d6",
+   "fuente": {
+    "imagen": "rosso/37149",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37970",
+   "nombre": "Marmol Calacata 50x50 - Cerámica Cortines",
+   "titulo": "Marmol Calacata",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "50x50",
+   "tamanoCm": [
+    50.0,
+    50.0
+   ],
+   "textura": "assets/visualizador/texturas/37970.webp",
+   "mini": "assets/visualizador/texturas/mini/37970.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f2f2f2",
+   "fuente": {
+    "imagen": "rosso/37970",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37235",
+   "nombre": "Marmol Calacatta Br. 32x47 - Cerámica Cañuelas",
+   "titulo": "Marmol Calacatta Br.",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "32x47",
+   "tamanoCm": [
+    32.0,
+    47.0
+   ],
+   "textura": "assets/visualizador/texturas/37235.webp",
+   "mini": "assets/visualizador/texturas/mini/37235.webp",
+   "texturaPx": [
+    277,
+    407
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#f8f7f4",
+   "fuente": {
+    "imagen": "rosso/37235",
+    "caja": [
+     81,
+     45,
+     398,
+     468
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "37152",
+   "nombre": "Metropolitan Grey 57,1x57,1 - Cerámica Alberdi",
+   "titulo": "Metropolitan Grey",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "57,1x57,1",
+   "tamanoCm": [
+    57.1,
+    57.1
+   ],
+   "textura": "assets/visualizador/texturas/37152.webp",
+   "mini": "assets/visualizador/texturas/mini/37152.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "beige",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#bcbaae",
+   "fuente": {
+    "imagen": "rosso/37152",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37806",
+   "nombre": "Michelangelo Pulido 57.5X117 - Tendenza",
+   "titulo": "Michelangelo Pulido",
+   "marca": "Tendenza",
+   "subcategoria": "Porcelanatos",
+   "formato": "57,5x117",
+   "tamanoCm": [
+    57.5,
+    117.0
+   ],
+   "textura": "assets/visualizador/texturas/37806.webp",
+   "mini": "assets/visualizador/texturas/mini/37806.webp",
+   "texturaPx": [
+    227,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#faf9f7",
+   "fuente": {
+    "imagen": "rosso/37806",
+    "caja": [
+     108,
+     0,
+     371,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38731",
+   "nombre": "Montpellier 60x60 - Cañuelas",
+   "titulo": "Montpellier",
+   "marca": "Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38731.webp",
+   "mini": "assets/visualizador/texturas/mini/38731.webp",
+   "texturaPx": [
+    532,
+    532
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "negra",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#26251d",
+   "fuente": {
+    "imagen": "rosso/productos/gllpmycwpkqsjdzacyqq",
+    "caja": [
+     0,
+     0,
+     554,
+     554
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37839",
+   "nombre": "Montpellier 61,3x123 - Cañuelas",
+   "titulo": "Montpellier",
+   "marca": "Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "61,3x123",
+   "tamanoCm": [
+    123.0,
+    61.3
+   ],
+   "textura": "assets/visualizador/texturas/37839.webp",
+   "mini": "assets/visualizador/texturas/mini/37839.webp",
+   "texturaPx": [
+    1024,
+    511
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "negra",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#12120d",
+   "fuente": {
+    "imagen": "rosso/productos/joyn7kpg7odqonrmpjsu",
+    "caja": [
+     0,
+     0,
+     1361,
+     678
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38059",
+   "nombre": "Murete Crayon 35x60 - Cerámica Cortines",
+   "titulo": "Murete Crayon",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "35x60",
+   "tamanoCm": [
+    35.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38059.webp",
+   "mini": "assets/visualizador/texturas/mini/38059.webp",
+   "texturaPx": [
+    243,
+    417
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#d4c2ab",
+   "fuente": {
+    "imagen": "rosso/28089",
+    "caja": [
+     118,
+     7,
+     371,
+     472
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "32501",
+   "nombre": "Murete Crayon Neon 30x45 - Cerámica Cortines",
+   "titulo": "Murete Crayon Neon",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "30x45",
+   "tamanoCm": [
+    30.0,
+    45.0
+   ],
+   "textura": "assets/visualizador/texturas/32501.webp",
+   "mini": "assets/visualizador/texturas/mini/32501.webp",
+   "texturaPx": [
+    292,
+    441
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-oscuro",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#707677",
+   "fuente": {
+    "imagen": "rosso/32501",
+    "caja": [
+     88,
+     10,
+     392,
+     469
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38161",
+   "nombre": "Muro Piedra Brick 31x53 - Cerámica Lourdes",
+   "titulo": "Muro Piedra Brick",
+   "marca": "Cerámica Lourdes",
+   "subcategoria": "Cerámicos",
+   "formato": "31x53",
+   "tamanoCm": [
+    31.0,
+    53.0
+   ],
+   "textura": "assets/visualizador/texturas/38161.webp",
+   "mini": "assets/visualizador/texturas/mini/38161.webp",
+   "texturaPx": [
+    387,
+    668
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-oscuro",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#76675e",
+   "fuente": {
+    "imagen": "rosso/productos/wtp6z17mzdsehzoo0nbm",
+    "caja": [
+     198,
+     52,
+     601,
+     746
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "32323",
+   "nombre": "Muro Piedra Natural 31x53 - Cerámica Lourdes",
+   "titulo": "Muro Piedra Natural",
+   "marca": "Cerámica Lourdes",
+   "subcategoria": "Cerámicos",
+   "formato": "31x53",
+   "tamanoCm": [
+    31.0,
+    53.0
+   ],
+   "textura": "assets/visualizador/texturas/32323.webp",
+   "mini": "assets/visualizador/texturas/mini/32323.webp",
+   "texturaPx": [
+    543,
+    946
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#8c827b",
+   "fuente": {
+    "imagen": "rosso/productos/l2andapuuxmcfx3yqiez",
+    "caja": [
+     0,
+     0,
+     565,
+     984
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "32423",
+   "nombre": "Mármol Carrara Br. 53x53 - San Pietro",
+   "titulo": "Mármol Carrara Br.",
+   "marca": "San Pietro",
+   "subcategoria": "Porcelanatos",
+   "formato": "53x53",
+   "tamanoCm": [
+    53.0,
+    53.0
+   ],
+   "textura": "assets/visualizador/texturas/32423.webp",
+   "mini": "assets/visualizador/texturas/mini/32423.webp",
+   "texturaPx": [
+    694,
+    691
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f2f1ef",
+   "fuente": {
+    "imagen": "rosso/productos/ob0qoalz8k5zplgjp2xv",
+    "caja": [
+     122,
+     39,
+     844,
+     758
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "37056",
+   "nombre": "Nantes 60x60 - Cañuelas",
+   "titulo": "Nantes",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/37056.webp",
+   "mini": "assets/visualizador/texturas/mini/37056.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris-oscuro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#726f6a",
+   "fuente": {
+    "imagen": "rosso/37056",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "28633",
+   "nombre": "Negro Plus 35x35- Cerámica Lourdes",
+   "titulo": "Negro Plus",
+   "marca": "Cerámica Lourdes",
+   "subcategoria": "Cerámicos",
+   "formato": "35x35",
+   "tamanoCm": [
+    35.0,
+    35.0
+   ],
+   "textura": "assets/visualizador/texturas/28633.webp",
+   "mini": "assets/visualizador/texturas/mini/28633.webp",
+   "texturaPx": [
+    532,
+    532
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "negra",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#3e3e3e",
+   "fuente": {
+    "imagen": "rosso/productos/lcctzdf81p4nelbhtkrj",
+    "caja": [
+     0,
+     0,
+     554,
+     554
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36616",
+   "nombre": "Niza Beige 43x43 - Cañuelas",
+   "titulo": "Niza Beige",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "43x43",
+   "tamanoCm": [
+    43.0,
+    43.0
+   ],
+   "textura": "assets/visualizador/texturas/36616.webp",
+   "mini": "assets/visualizador/texturas/mini/36616.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f0dfd0",
+   "fuente": {
+    "imagen": "rosso/36616",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36617",
+   "nombre": "Niza Gris 43x43- Cañuelas",
+   "titulo": "Niza Gris",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "43x43",
+   "tamanoCm": [
+    43.0,
+    43.0
+   ],
+   "textura": "assets/visualizador/texturas/36617.webp",
+   "mini": "assets/visualizador/texturas/mini/36617.webp",
+   "texturaPx": [
+    460,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#dbdbdb",
+   "fuente": {
+    "imagen": "rosso/36617",
+    "caja": [
+     0,
+     0,
+     478,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37751",
+   "nombre": "Obsidian Mate 57.5x57.5 - Tendenza",
+   "titulo": "Obsidian Mate",
+   "marca": "Tendenza",
+   "subcategoria": "Porcelanatos",
+   "formato": "57,5x57,5",
+   "tamanoCm": [
+    57.5,
+    57.5
+   ],
+   "textura": "assets/visualizador/texturas/37751.webp",
+   "mini": "assets/visualizador/texturas/mini/37751.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "negra",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#38383c",
+   "fuente": {
+    "imagen": "rosso/37751",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38571",
+   "nombre": "Palatino Vein Marfil 60x120 - Eliane",
+   "titulo": "Palatino Vein Marfil",
+   "marca": "Eliane",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x120",
+   "tamanoCm": [
+    120.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38571.webp",
+   "mini": "assets/visualizador/texturas/mini/38571.webp",
+   "texturaPx": [
+    710,
+    355
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#e5dbc9",
+   "fuente": {
+    "imagen": "rosso/productos/o5rull3q3wutdz3f02t1",
+    "caja": [
+     0,
+     0,
+     738,
+     369
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38562",
+   "nombre": "Palatino Vein Roma Marfil 45x120 - Eliane",
+   "titulo": "Palatino Vein Roma Marfil",
+   "marca": "Eliane",
+   "subcategoria": "Cerámicos",
+   "formato": "45x120",
+   "tamanoCm": [
+    120.0,
+    45.0
+   ],
+   "textura": "assets/visualizador/texturas/38562.webp",
+   "mini": "assets/visualizador/texturas/mini/38562.webp",
+   "texturaPx": [
+    710,
+    266
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#cdc2b2",
+   "fuente": {
+    "imagen": "rosso/productos/d8um0higxyh42oqj0src",
+    "caja": [
+     0,
+     0,
+     738,
+     276
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37844",
+   "nombre": "Pargas 61,3x123 In & Out - Cañuelas",
+   "titulo": "Pargas",
+   "marca": "Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "61,3x123",
+   "tamanoCm": [
+    123.0,
+    61.3
+   ],
+   "textura": "assets/visualizador/texturas/37844.webp",
+   "mini": "assets/visualizador/texturas/mini/37844.webp",
+   "texturaPx": [
+    980,
+    490
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#837c75",
+   "fuente": {
+    "imagen": "rosso/productos/rq0a90fiqw87oqimk5kb",
+    "caja": [
+     0,
+     0,
+     1020,
+     510
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37240",
+   "nombre": "Paris 34x51 - Cerámica Allpa",
+   "titulo": "Paris",
+   "marca": "Cerámica Allpa",
+   "subcategoria": "Cerámicos",
+   "formato": "34x51",
+   "tamanoCm": [
+    34.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/37240.webp",
+   "mini": "assets/visualizador/texturas/mini/37240.webp",
+   "texturaPx": [
+    265,
+    398
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "ninguna",
+   "color": "#d1d1cc",
+   "fuente": {
+    "imagen": "rosso/37240",
+    "caja": [
+     104,
+     18,
+     379,
+     461
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "33555",
+   "nombre": "Parquet Viraro 36x36- Cerámica Alberdi",
+   "titulo": "Parquet Viraro",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/33555.webp",
+   "mini": "assets/visualizador/texturas/mini/33555.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marron",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#a54627",
+   "fuente": {
+    "imagen": "rosso/33555",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38063",
+   "nombre": "Pavimenti Palladio 50x50 - Cerámica Cortines",
+   "titulo": "Pavimenti Palladio",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "50x50",
+   "tamanoCm": [
+    50.0,
+    50.0
+   ],
+   "textura": "assets/visualizador/texturas/38063.webp",
+   "mini": "assets/visualizador/texturas/mini/38063.webp",
+   "texturaPx": [
+    217,
+    217
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f1ece9",
+   "fuente": {
+    "imagen": "rosso/productos/s0jsfbxgf78o8iw9cqfe",
+    "caja": [
+     0,
+     0,
+     225,
+     225
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37729",
+   "nombre": "Pearl Pulido 57.5X117 - Tendenza",
+   "titulo": "Pearl Pulido",
+   "marca": "Tendenza",
+   "subcategoria": "Porcelanatos",
+   "formato": "57,5x117",
+   "tamanoCm": [
+    57.5,
+    117.0
+   ],
+   "textura": "assets/visualizador/texturas/37729.webp",
+   "mini": "assets/visualizador/texturas/mini/37729.webp",
+   "texturaPx": [
+    227,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#f6f6f6",
+   "fuente": {
+    "imagen": "rosso/37729",
+    "caja": [
+     110,
+     0,
+     372,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "37239",
+   "nombre": "Piedra Amalfi 46x46 - Cerámica Allpa",
+   "titulo": "Piedra Amalfi",
+   "marca": "Cerámica Allpa",
+   "subcategoria": "Cerámicos",
+   "formato": "46x46",
+   "tamanoCm": [
+    46.0,
+    46.0
+   ],
+   "textura": "assets/visualizador/texturas/37239.webp",
+   "mini": "assets/visualizador/texturas/mini/37239.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#bc8c70",
+   "fuente": {
+    "imagen": "rosso/37239",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38027",
+   "nombre": "Piedra Basalto Acero 35x60 - Cerámica Cortines",
+   "titulo": "Piedra Basalto Acero",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "35x60",
+   "tamanoCm": [
+    35.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38027.webp",
+   "mini": "assets/visualizador/texturas/mini/38027.webp",
+   "texturaPx": [
+    267,
+    462
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#87857b",
+   "fuente": {
+    "imagen": "rosso/38027",
+    "caja": [
+     100,
+     0,
+     377,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38336",
+   "nombre": "Placa UV Crema Marfil",
+   "titulo": "Placa UV Crema Marfil",
+   "marca": "",
+   "subcategoria": "Placas UV",
+   "formato": "122x122",
+   "tamanoCm": [
+    122,
+    122
+   ],
+   "textura": "assets/visualizador/texturas/38336.webp",
+   "mini": "assets/visualizador/texturas/mini/38336.webp",
+   "texturaPx": [
+    532,
+    532
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 0,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "ninguna",
+   "color": "#e5e1db",
+   "fuente": {
+    "imagen": "rosso/productos/pmsp3bwfxlx3topai3zc",
+    "caja": [
+     0,
+     0,
+     554,
+     554
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38337",
+   "nombre": "Placas UV Zulu",
+   "titulo": "Placas UV Zulu",
+   "marca": "",
+   "subcategoria": "Placas UV",
+   "formato": "122x122",
+   "tamanoCm": [
+    122,
+    122
+   ],
+   "textura": "assets/visualizador/texturas/38337.webp",
+   "mini": "assets/visualizador/texturas/mini/38337.webp",
+   "texturaPx": [
+    490,
+    490
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 0,
+   "pastina": "negra",
+   "patron": "recto",
+   "variacion": "ninguna",
+   "color": "#212122",
+   "fuente": {
+    "imagen": "rosso/productos/ofctripebufk7vc0b84c",
+    "caja": [
+     0,
+     0,
+     510,
+     510
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37868",
+   "nombre": "Place 60x120 - Eliane",
+   "titulo": "Place",
+   "marca": "Eliane",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x120",
+   "tamanoCm": [
+    120.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/37868.webp",
+   "mini": "assets/visualizador/texturas/mini/37868.webp",
+   "texturaPx": [
+    710,
+    355
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#e1e1e1",
+   "fuente": {
+    "imagen": "rosso/productos/ys3bmejtxh8xstsa8orc",
+    "caja": [
+     0,
+     0,
+     738,
+     369
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37758",
+   "nombre": "Poison Pulido 57.3X117 - Tendenza",
+   "titulo": "Poison Pulido",
+   "marca": "Tendenza",
+   "subcategoria": "Porcelanatos",
+   "formato": "57,3x117",
+   "tamanoCm": [
+    57.3,
+    117.0
+   ],
+   "textura": "assets/visualizador/texturas/37758.webp",
+   "mini": "assets/visualizador/texturas/mini/37758.webp",
+   "texturaPx": [
+    226,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "negra",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#2b2a27",
+   "fuente": {
+    "imagen": "rosso/37758",
+    "caja": [
+     108,
+     0,
+     371,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "37753",
+   "nombre": "Polar Pulido 57.5X57.5 - Tendenza",
+   "titulo": "Polar Pulido",
+   "marca": "Tendenza",
+   "subcategoria": "Porcelanatos",
+   "formato": "57,5x57,5",
+   "tamanoCm": [
+    57.5,
+    57.5
+   ],
+   "textura": "assets/visualizador/texturas/37753.webp",
+   "mini": "assets/visualizador/texturas/mini/37753.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f6f6f5",
+   "fuente": {
+    "imagen": "rosso/37753",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38060",
+   "nombre": "Portland Grey 60x60 - Cerámica Cortines",
+   "titulo": "Portland Grey",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38060.webp",
+   "mini": "assets/visualizador/texturas/mini/38060.webp",
+   "texturaPx": [
+    576,
+    576
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#e4e3e4",
+   "fuente": {
+    "imagen": "rosso/productos/v0rrxe1o8mze9qiwzi8c",
+    "caja": [
+     0,
+     0,
+     600,
+     600
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38090",
+   "nombre": "Portland Gris 61x61 Rectificado - Cerámica Alberdi",
+   "titulo": "Portland Gris",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "61x61",
+   "tamanoCm": [
+    61.0,
+    61.0
+   ],
+   "textura": "assets/visualizador/texturas/38090.webp",
+   "mini": "assets/visualizador/texturas/mini/38090.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 1.5,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#cdcbc8",
+   "fuente": {
+    "imagen": "rosso/productos/zasrhzjs4egrqs8jfvnv",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38091",
+   "nombre": "Portland Negro 61x61 Rectificado - C. Alberdi",
+   "titulo": "Portland Negro",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "61x61",
+   "tamanoCm": [
+    61.0,
+    61.0
+   ],
+   "textura": "assets/visualizador/texturas/38091.webp",
+   "mini": "assets/visualizador/texturas/mini/38091.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 1.5,
+   "pastina": "gris-oscuro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#616161",
+   "fuente": {
+    "imagen": "rosso/32698",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38058",
+   "nombre": "Portland Sand  60x60cm - Cerámica Cortines",
+   "titulo": "Portland Sand",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38058.webp",
+   "mini": "assets/visualizador/texturas/mini/38058.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f2e8d6",
+   "fuente": {
+    "imagen": "rosso/35670",
+    "caja": [
+     16,
+     0,
+     463,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38061",
+   "nombre": "Portland Steel 60x60 - Cerámica Cortines",
+   "titulo": "Portland Steel",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38061.webp",
+   "mini": "assets/visualizador/texturas/mini/38061.webp",
+   "texturaPx": [
+    576,
+    576
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#c2bec2",
+   "fuente": {
+    "imagen": "rosso/productos/gosbhwj4plhlspi16hzy",
+    "caja": [
+     0,
+     0,
+     600,
+     600
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36601",
+   "nombre": "Potenza Negra 50x50 - Cañuelas",
+   "titulo": "Potenza Negra",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "50x50",
+   "tamanoCm": [
+    50.0,
+    50.0
+   ],
+   "textura": "assets/visualizador/texturas/36601.webp",
+   "mini": "assets/visualizador/texturas/mini/36601.webp",
+   "texturaPx": [
+    532,
+    532
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "negra",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#353633",
+   "fuente": {
+    "imagen": "rosso/productos/wz2zgddy94mzcelxv3rg",
+    "caja": [
+     0,
+     0,
+     554,
+     554
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36706",
+   "nombre": "Puglia 20x62 - Cañuelas",
+   "titulo": "Puglia",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "20x62",
+   "tamanoCm": [
+    20.0,
+    62.0
+   ],
+   "textura": "assets/visualizador/texturas/36706.webp",
+   "mini": "assets/visualizador/texturas/mini/36706.webp",
+   "texturaPx": [
+    152,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "trabado-1/3",
+   "variacion": "rotar-180",
+   "color": "#ab8a6d",
+   "fuente": {
+    "imagen": "rosso/36706",
+    "caja": [
+     161,
+     0,
+     319,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "30707",
+   "nombre": "Pulpis Brown 60x120 - Eliane",
+   "titulo": "Pulpis Brown",
+   "marca": "Eliane",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x120",
+   "tamanoCm": [
+    120.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/30707.webp",
+   "mini": "assets/visualizador/texturas/mini/30707.webp",
+   "texturaPx": [
+    753,
+    377
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-oscuro",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#4e473c",
+   "fuente": {
+    "imagen": "rosso/productos/fjgbfas4f1zbdg8pzztz",
+    "caja": [
+     0,
+     0,
+     783,
+     391
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38325",
+   "nombre": "Pulpis Gray 60x120 - Eliane",
+   "titulo": "Pulpis Gray",
+   "marca": "Eliane",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x120",
+   "tamanoCm": [
+    120.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38325.webp",
+   "mini": "assets/visualizador/texturas/mini/38325.webp",
+   "texturaPx": [
+    753,
+    377
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#95908d",
+   "fuente": {
+    "imagen": "rosso/productos/ellqm9ealpmid8aly4y4",
+    "caja": [
+     0,
+     0,
+     783,
+     391
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37750",
+   "nombre": "Rocks Smoke Mate 60X60 - Tendenza",
+   "titulo": "Rocks Smoke Mate",
+   "marca": "Tendenza",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/37750.webp",
+   "mini": "assets/visualizador/texturas/mini/37750.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#c8c8c8",
+   "fuente": {
+    "imagen": "rosso/37750",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38564",
+   "nombre": "Rovere Alvor Noce 45x120 - Eliane",
+   "titulo": "Rovere Alvor Noce",
+   "marca": "Eliane",
+   "subcategoria": "Cerámicos",
+   "formato": "45x120",
+   "tamanoCm": [
+    120.0,
+    45.0
+   ],
+   "textura": "assets/visualizador/texturas/38564.webp",
+   "mini": "assets/visualizador/texturas/mini/38564.webp",
+   "texturaPx": [
+    710,
+    266
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "beige",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#cdac84",
+   "fuente": {
+    "imagen": "rosso/productos/oaqwaua6m09ij1dhn0yb",
+    "caja": [
+     0,
+     0,
+     738,
+     282
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36497",
+   "nombre": "Rubi 36x36 - Cerámica Alberdi",
+   "titulo": "Rubi",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/36497.webp",
+   "mini": "assets/visualizador/texturas/mini/36497.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marron",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#a96542",
+   "fuente": {
+    "imagen": "rosso/36497",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38162",
+   "nombre": "Salerno Gris 34x51 - Cerámica Alberdi",
+   "titulo": "Salerno Gris",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "34x51",
+   "tamanoCm": [
+    51.0,
+    34.0
+   ],
+   "textura": "assets/visualizador/texturas/38162.webp",
+   "mini": "assets/visualizador/texturas/mini/38162.webp",
+   "texturaPx": [
+    431,
+    287
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "beige",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#adacab",
+   "fuente": {
+    "imagen": "rosso/productos/hzmhwevxnseasnkysb1h",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38768",
+   "nombre": "Sand Off White 60x120 - Eliane",
+   "titulo": "Sand Off White",
+   "marca": "Eliane",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x120",
+   "tamanoCm": [
+    120.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38768.webp",
+   "mini": "assets/visualizador/texturas/mini/38768.webp",
+   "texturaPx": [
+    710,
+    355
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#e0dbd8",
+   "fuente": {
+    "imagen": "rosso/productos/lfhtjpc8qpq9hoxuzhm4",
+    "caja": [
+     0,
+     0,
+     738,
+     369
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38008",
+   "nombre": "Sierra Beige 50x50 - Cerámica Cortines",
+   "titulo": "Sierra Beige",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "50x50",
+   "tamanoCm": [
+    50.0,
+    50.0
+   ],
+   "textura": "assets/visualizador/texturas/38008.webp",
+   "mini": "assets/visualizador/texturas/mini/38008.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#ede6db",
+   "fuente": {
+    "imagen": "rosso/37608",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37606",
+   "nombre": "Sierra Gris 50x50 cm - Cerámica Cortines",
+   "titulo": "Sierra Gris",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "50x50",
+   "tamanoCm": [
+    50.0,
+    50.0
+   ],
+   "textura": "assets/visualizador/texturas/37606.webp",
+   "mini": "assets/visualizador/texturas/mini/37606.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#ddd9da",
+   "fuente": {
+    "imagen": "rosso/37606",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36620",
+   "nombre": "Snow 34x51 - Cerámica Allpa",
+   "titulo": "Snow",
+   "marca": "Cerámica Allpa",
+   "subcategoria": "Cerámicos",
+   "formato": "34x51",
+   "tamanoCm": [
+    34.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/36620.webp",
+   "mini": "assets/visualizador/texturas/mini/36620.webp",
+   "texturaPx": [
+    268,
+    402
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#efefef",
+   "fuente": {
+    "imagen": "rosso/36620",
+    "caja": [
+     103,
+     0,
+     381,
+     454
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "33431",
+   "nombre": "Stage Beige 51x51 - Cerámica Alberdi",
+   "titulo": "Stage Beige",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "51x51",
+   "tamanoCm": [
+    51.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/33431.webp",
+   "mini": "assets/visualizador/texturas/mini/33431.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#9e9080",
+   "fuente": {
+    "imagen": "rosso/productos/ti2mi91avtsc1mi1npv0",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "32700",
+   "nombre": "Stage Gris 51x51 - Cerámica Alberdi",
+   "titulo": "Stage Gris",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "51x51",
+   "tamanoCm": [
+    51.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/32700.webp",
+   "mini": "assets/visualizador/texturas/mini/32700.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#d4d6d3",
+   "fuente": {
+    "imagen": "rosso/32700",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38088",
+   "nombre": "Statuario Blanco 60x60 - Cerámica Cortines",
+   "titulo": "Statuario Blanco",
+   "marca": "Cerámica Cortine",
+   "subcategoria": "Cerámicos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38088.webp",
+   "mini": "assets/visualizador/texturas/mini/38088.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#fdfdfd",
+   "fuente": {
+    "imagen": "rosso/productos/p6vk0vfno1hyt0oqhh3w",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37712",
+   "nombre": "Stelar Black 60x120 - Eliane",
+   "titulo": "Stelar Black",
+   "marca": "Eliane",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x120",
+   "tamanoCm": [
+    120.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/37712.webp",
+   "mini": "assets/visualizador/texturas/mini/37712.webp",
+   "texturaPx": [
+    462,
+    230
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "negra",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#070707",
+   "fuente": {
+    "imagen": "rosso/37712",
+    "caja": [
+     0,
+     0,
+     480,
+     238
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37713",
+   "nombre": "Stelar White 60x120 - Eliane",
+   "titulo": "Stelar White",
+   "marca": "Eliane",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x120",
+   "tamanoCm": [
+    120.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/37713.webp",
+   "mini": "assets/visualizador/texturas/mini/37713.webp",
+   "texturaPx": [
+    462,
+    230
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#f3f1ed",
+   "fuente": {
+    "imagen": "rosso/37713",
+    "caja": [
+     0,
+     0,
+     480,
+     238
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "37837",
+   "nombre": "Tebas 20x123 - Cañuelas",
+   "titulo": "Tebas",
+   "marca": "Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "20x123",
+   "tamanoCm": [
+    123.0,
+    20.0
+   ],
+   "textura": "assets/visualizador/texturas/37837.webp",
+   "mini": "assets/visualizador/texturas/mini/37837.webp",
+   "texturaPx": [
+    1024,
+    166
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "beige",
+   "patron": "trabado-1/3",
+   "variacion": "rotar-180",
+   "color": "#d6b390",
+   "fuente": {
+    "imagen": "rosso/productos/hgibzd3b3ntf1qpa4tt1",
+    "caja": [
+     0,
+     2,
+     1922,
+     323
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "36707",
+   "nombre": "Tivoli 20X62 - Cañuelas",
+   "titulo": "Tivoli",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "20x62",
+   "tamanoCm": [
+    20.0,
+    62.0
+   ],
+   "textura": "assets/visualizador/texturas/36707.webp",
+   "mini": "assets/visualizador/texturas/mini/36707.webp",
+   "texturaPx": [
+    151,
+    459
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marfil",
+   "patron": "trabado-1/3",
+   "variacion": "rotar-180",
+   "color": "#e4ccb4",
+   "fuente": {
+    "imagen": "rosso/36707",
+    "caja": [
+     161,
+     3,
+     318,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38067",
+   "nombre": "Toledo Beige 50x50 - Cerámica Cortines",
+   "titulo": "Toledo Beige",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "50x50",
+   "tamanoCm": [
+    50.0,
+    50.0
+   ],
+   "textura": "assets/visualizador/texturas/38067.webp",
+   "mini": "assets/visualizador/texturas/mini/38067.webp",
+   "texturaPx": [
+    419,
+    421
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "beige",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#cfb9a5",
+   "fuente": {
+    "imagen": "rosso/37605",
+    "caja": [
+     22,
+     0,
+     457,
+     437
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38065",
+   "nombre": "Toledo negro 50x50 - Cerámica Cortines",
+   "titulo": "Toledo negro",
+   "marca": "Cerámica Cortines",
+   "subcategoria": "Cerámicos",
+   "formato": "50x50",
+   "tamanoCm": [
+    50.0,
+    50.0
+   ],
+   "textura": "assets/visualizador/texturas/38065.webp",
+   "mini": "assets/visualizador/texturas/mini/38065.webp",
+   "texturaPx": [
+    462,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#767782",
+   "fuente": {
+    "imagen": "rosso/37607",
+    "caja": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38080",
+   "nombre": "Toscana 60x120 - Eliane",
+   "titulo": "Toscana",
+   "marca": "Eliane",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x120",
+   "tamanoCm": [
+    120.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38080.webp",
+   "mini": "assets/visualizador/texturas/mini/38080.webp",
+   "texturaPx": [
+    356,
+    178
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#eeede9",
+   "fuente": {
+    "imagen": "rosso/productos/cbl2u2hm7rli3p5i84qe",
+    "caja": [
+     0,
+     153,
+     381,
+     337
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "27177",
+   "nombre": "Travertino Gris HD Plus 35x35 - Cerámica Lourdes",
+   "titulo": "Travertino Gris HD Plus",
+   "marca": "Cerámica Lourdes",
+   "subcategoria": "Cerámicos",
+   "formato": "35x35",
+   "tamanoCm": [
+    35.0,
+    35.0
+   ],
+   "textura": "assets/visualizador/texturas/27177.webp",
+   "mini": "assets/visualizador/texturas/mini/27177.webp",
+   "texturaPx": [
+    444,
+    444
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#bbbbbb",
+   "fuente": {
+    "imagen": "rosso/27177",
+    "caja": [
+     0,
+     0,
+     480,
+     462
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "27178",
+   "nombre": "Travertino Marrón HD Plus 35x35- Cerámica",
+   "titulo": "Travertino Marrón HD Plus",
+   "marca": "",
+   "subcategoria": "Cerámicos",
+   "formato": "35x35",
+   "tamanoCm": [
+    35.0,
+    35.0
+   ],
+   "textura": "assets/visualizador/texturas/27178.webp",
+   "mini": "assets/visualizador/texturas/mini/27178.webp",
+   "texturaPx": [
+    532,
+    532
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "gris",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#b1a086",
+   "fuente": {
+    "imagen": "rosso/productos/ivlag3owk0uwtd6dogkw",
+    "caja": [
+     0,
+     0,
+     554,
+     554
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "36708",
+   "nombre": "Umbrio 20x62 - Cañuelas",
+   "titulo": "Umbrio",
+   "marca": "Cerámica Cañuelas",
+   "subcategoria": "Cerámicos",
+   "formato": "20x62",
+   "tamanoCm": [
+    20.0,
+    62.0
+   ],
+   "textura": "assets/visualizador/texturas/36708.webp",
+   "mini": "assets/visualizador/texturas/mini/36708.webp",
+   "texturaPx": [
+    139,
+    430
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "blanca",
+   "patron": "trabado-1/3",
+   "variacion": "rotar-180",
+   "color": "#f0f0ef",
+   "fuente": {
+    "imagen": "rosso/36708",
+    "caja": [
+     165,
+     17,
+     314,
+     463
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "37757",
+   "nombre": "Unique Pulido 57.3X117 - Tendenza",
+   "titulo": "Unique Pulido",
+   "marca": "Tendenza",
+   "subcategoria": "Porcelanatos",
+   "formato": "57,3x117",
+   "tamanoCm": [
+    57.3,
+    117.0
+   ],
+   "textura": "assets/visualizador/texturas/37757.webp",
+   "mini": "assets/visualizador/texturas/mini/37757.webp",
+   "texturaPx": [
+    226,
+    462
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "rotar-180",
+   "color": "#cecabe",
+   "fuente": {
+    "imagen": "rosso/37757",
+    "caja": [
+     107,
+     0,
+     370,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "34029",
+   "nombre": "Veneto Gris 34x51 - Cerámica Alberdi",
+   "titulo": "Veneto Gris",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "34x51",
+   "tamanoCm": [
+    34.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/34029.webp",
+   "mini": "assets/visualizador/texturas/mini/34029.webp",
+   "texturaPx": [
+    299,
+    451
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "ninguna",
+   "color": "#c9cdd0",
+   "fuente": {
+    "imagen": "rosso/34029",
+    "caja": [
+     84,
+     5,
+     395,
+     474
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "34028",
+   "nombre": "Veneto Intenso 34x51 - Cerámica Alberdi",
+   "titulo": "Veneto Intenso",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "34x51",
+   "tamanoCm": [
+    34.0,
+    51.0
+   ],
+   "textura": "assets/visualizador/texturas/34028.webp",
+   "mini": "assets/visualizador/texturas/mini/34028.webp",
+   "texturaPx": [
+    307,
+    462
+   ],
+   "superficies": [
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris-claro",
+   "patron": "recto",
+   "variacion": "ninguna",
+   "color": "#ccd3eb",
+   "fuente": {
+    "imagen": "rosso/34028",
+    "caja": [
+     80,
+     0,
+     399,
+     480
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38164",
+   "nombre": "Verona 36x36 - Cerámica Alberdi",
+   "titulo": "Verona",
+   "marca": "",
+   "subcategoria": "Cerámicos",
+   "formato": "36x36",
+   "tamanoCm": [
+    36.0,
+    36.0
+   ],
+   "textura": "assets/visualizador/texturas/38164.webp",
+   "mini": "assets/visualizador/texturas/mini/38164.webp",
+   "texturaPx": [
+    426,
+    434
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 3,
+   "pastina": "marron",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#925d4d",
+   "fuente": {
+    "imagen": "rosso/productos/vse0ckzhcxqxmr8qguty",
+    "caja": [
+     0,
+     0,
+     442,
+     452
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38156",
+   "nombre": "Viterbo Gris 61x61 Rectificado - Cerámica Alberdi",
+   "titulo": "Viterbo Gris",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Cerámicos",
+   "formato": "61x61",
+   "tamanoCm": [
+    61.0,
+    61.0
+   ],
+   "textura": "assets/visualizador/texturas/38156.webp",
+   "mini": "assets/visualizador/texturas/mini/38156.webp",
+   "texturaPx": [
+    431,
+    431
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 1.5,
+   "pastina": "marfil",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#d4d4cd",
+   "fuente": {
+    "imagen": "rosso/productos/lymjrelj3xyzhjyeomij",
+    "caja": [
+     0,
+     0,
+     447,
+     447
+    ],
+    "fondoRecortado": false
+   }
+  },
+  {
+   "sku": "38069",
+   "nombre": "Wood Ebony Mate 19x118 - Tendenza",
+   "titulo": "Wood Ebony Mate",
+   "marca": "Tendenza",
+   "subcategoria": "Porcelanatos",
+   "formato": "19x118",
+   "tamanoCm": [
+    118.0,
+    19.0
+   ],
+   "textura": "assets/visualizador/texturas/38069.webp",
+   "mini": "assets/visualizador/texturas/mini/38069.webp",
+   "texturaPx": [
+    473,
+    76
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "gris",
+   "patron": "trabado-1/3",
+   "variacion": "rotar-180",
+   "color": "#9a7c67",
+   "fuente": {
+    "imagen": "rosso/productos/oqratj4y2jkrp9za7vqf",
+    "caja": [
+     31,
+     234,
+     522,
+     319
+    ],
+    "fondoRecortado": true
+   }
+  },
+  {
+   "sku": "38166",
+   "nombre": "Zen Bianco 60x60 - Cerámica Alberdi",
+   "titulo": "Zen Bianco",
+   "marca": "Cerámica Alberdi",
+   "subcategoria": "Porcelanatos",
+   "formato": "60x60",
+   "tamanoCm": [
+    60.0,
+    60.0
+   ],
+   "textura": "assets/visualizador/texturas/38166.webp",
+   "mini": "assets/visualizador/texturas/mini/38166.webp",
+   "texturaPx": [
+    217,
+    217
+   ],
+   "superficies": [
+    "piso",
+    "pared"
+   ],
+   "juntaMm": 2,
+   "pastina": "blanca",
+   "patron": "recto",
+   "variacion": "rotar-90",
+   "color": "#f2e5da",
+   "fuente": {
+    "imagen": "rosso/productos/ex64xokkgehzlxtsgufu",
+    "caja": [
+     0,
+     0,
+     225,
+     225
+    ],
+    "fondoRecortado": false
+   }
+  }
+ ]
+}

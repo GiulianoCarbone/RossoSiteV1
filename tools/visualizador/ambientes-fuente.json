@@ -1,0 +1,225 @@
+{
+  "_ayuda": "Ambientes del visualizador. 'camara': cx y yh = punto de fuga de las líneas que van al fondo (yh es el horizonte), f = foco en px, h = altura de la cámara en cm (se midió con un objeto de alto conocido: mesada 90, mesa 76, inodoro, cama, muro). Todo en px de la foto original (2496x1664). 'superficies': qué se puede cambiar (piso, fondo = pared del fondo, costados = paredes de los costados). 'planos': fija la distancia de la pared del fondo (Zfondo, cm) o la posición de las paredes de los costados (Xizquierda/Xderecha, cm) cuando no se ve dónde tocan el piso. 'soloPared': polígonos (px) que limitan la pared del fondo (ej.: la franja entre mesada y alacenas). 'excluir': polígonos que no se cubren nunca (sin agrandar: se miden sobre el borde, como la columna de la galería). 'objetos': cajas [x0, y0, x1, y1] con un objeto apoyado contra la pared (botellas, parrilla); se recorta su silueta y tampoco se cubre; un mueble de color (la mesa y los bancos de madera) va como {\"caja\": [...], \"color\": true}: así el piso en sombra que se ve entre las patas no se toma como mueble. 'forzar': polígonos que son pared aunque la segmentación diga otra cosa (ej.: la pared detrás del vidrio de la ducha). 'forzarPiso': lo mismo para el piso (ej.: lo que se ve entre las patas de la mesa de la galería; la mesa y los bancos van como 'objetos'). 'zocaloCm': alto del zócalo; esa franja no cuenta para medir la luz de las paredes. 'productoInicial': SKU con que arranca el ambiente. 'rincones': x (px) de los dos rincones donde la pared del fondo se encuentra con las de los costados.",
+  "ambientes": [
+    {
+      "id": "living",
+      "nombre": "Living",
+      "archivo": "living.jpg",
+      "camara": {
+        "cx": 1578.6,
+        "yh": 786.5,
+        "f": 1803.6,
+        "h": 76.9,
+        "giro": 15.311,
+        "origen": [34.13, 34.66],
+        "_calibrada": "calibrar.py living --altura 85: la habitación está vista en diagonal"
+      },
+      "clasesPiso": [
+        3
+      ],
+      "clasesPared": [
+        0
+      ],
+      "superficies": [
+        "piso",
+        "fondo"
+      ],
+      "productoInicial": {
+        "piso": "38848"
+      },
+      "rincones": [811, 2392]
+    },
+    {
+      "id": "cocina",
+      "nombre": "Cocina",
+      "archivo": "cocina.jpg",
+      "camara": {
+        "cx": 1220,
+        "yh": 769,
+        "f": 1202,
+        "h": 113
+      },
+      "clasesPiso": [
+        3
+      ],
+      "clasesPared": [
+        0
+      ],
+      "superficies": [
+        "piso",
+        "fondo"
+      ],
+      "planos": {
+        "Zfondo": 360
+      },
+      "soloPared": [
+        [
+          [828, 560],
+          [1960, 560],
+          [1960, 850],
+          [828, 850]
+        ]
+      ],
+      "productoInicial": {
+        "piso": "38061",
+        "pared": "37241"
+      },
+      "rincones": [593, 1909],
+      "objetos": [
+        [812, 745, 970, 862],
+        [1034, 738, 1152, 862],
+        [1354, 822, 1652, 862],
+        [1534, 800, 1612, 862],
+        [1698, 798, 1818, 862]
+      ]
+    },
+    {
+      "id": "bano",
+      "nombre": "Baño",
+      "archivo": "bano.jpg",
+      "camara": {
+        "cx": 1217,
+        "yh": 839,
+        "f": 1725,
+        "h": 119
+      },
+      "clasesPiso": [
+        3
+      ],
+      "clasesPared": [
+        0
+      ],
+      "superficies": [
+        "piso",
+        "fondo",
+        "costados"
+      ],
+      "productoInicial": {
+        "piso": "38168",
+        "pared": "37235"
+      },
+      "rincones": [727, 1700],
+      "zocaloCm": 12,
+      "forzar": [
+        [
+          [1452, 512],
+          [1698, 512],
+          [1698, 1150],
+          [1452, 1150]
+        ],
+        [
+          [1406, 576],
+          [1441, 518],
+          [1441, 1150],
+          [1406, 1150]
+        ],
+        [
+          [1702, 512],
+          [1817, 512],
+          [1817, 1198],
+          [1702, 1152]
+        ]
+      ],
+      "objetos": [
+        [1490, 512, 1652, 982]
+      ],
+      "excluir": [
+        [
+          [1710, 718],
+          [1800, 708],
+          [1800, 846],
+          [1710, 850]
+        ]
+      ]
+    },
+    {
+      "id": "dormitorio",
+      "nombre": "Dormitorio",
+      "archivo": "dormitorio.jpg",
+      "camara": {
+        "cx": 1270,
+        "yh": 670,
+        "f": 1862,
+        "h": 110
+      },
+      "clasesPiso": [
+        3
+      ],
+      "clasesPared": [
+        0
+      ],
+      "superficies": [
+        "piso",
+        "fondo"
+      ],
+      "productoInicial": {
+        "piso": "36595"
+      },
+      "rincones": [562, 2059]
+    },
+    {
+      "id": "galeria",
+      "nombre": "Galería con parrilla",
+      "archivo": "galeria.jpg",
+      "camara": {
+        "cx": 1106,
+        "yh": 782,
+        "f": 2923,
+        "h": 116
+      },
+      "clasesPiso": [
+        3
+      ],
+      "clasesPared": [
+        0
+      ],
+      "superficies": [
+        "piso",
+        "fondo"
+      ],
+      "productoInicial": {
+        "piso": "38064"
+      },
+      "rincones": [640, 1981],
+      "objetos": [
+        [1700, 470, 2070, 1180],
+        {"caja": [1270, 895, 1860, 1350], "color": true},
+        {"caja": [1095, 1010, 1325, 1355], "color": true},
+        {"caja": [1675, 1005, 2110, 1360], "color": true}
+      ],
+      "excluir": [
+        [[234, 95], [497, 95], [497, 1335], [446, 1377], [234, 1379]],
+        [[1732, 1124], [1810, 1151], [1898, 1191], [1898, 1245], [1808, 1211], [1750, 1176], [1732, 1170]]
+      ],
+      "forzarPiso": [
+        [[1090, 1120], [1981, 1120], [2105, 1176], [2105, 1400], [1090, 1400]]
+      ]
+    },
+    {
+      "id": "patio",
+      "nombre": "Patio",
+      "archivo": "patio.jpg",
+      "camara": {
+        "cx": 1245,
+        "yh": 891,
+        "f": 1572,
+        "h": 92
+      },
+      "clasesPiso": [
+        3
+      ],
+      "clasesPared": [
+        0
+      ],
+      "superficies": [
+        "piso",
+        "fondo"
+      ],
+      "productoInicial": {
+        "piso": "38741",
+        "pared": "38161"
+      },
+      "rincones": [0, 2153]
+    }
+  ]
+}

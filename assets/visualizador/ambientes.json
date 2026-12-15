@@ -1,0 +1,438 @@
+{
+ "version": 1,
+ "ambientes": [
+  {
+   "id": "living",
+   "nombre": "Living",
+   "foto": "assets/visualizador/ambientes/living/foto.webp",
+   "mini": "assets/visualizador/ambientes/living/mini.webp",
+   "mapa": "assets/visualizador/ambientes/living/mapa.png",
+   "luz": "assets/visualizador/ambientes/living/luz.webp",
+   "px": [
+    1600,
+    1067
+   ],
+   "xCentro": 1026.6025641025644,
+   "planos": [
+    {
+     "id": "piso",
+     "superficie": "piso",
+     "canal": "r",
+     "luzMedia": 0.2214,
+     "matriz": [
+      [
+       0.0009120305747148289,
+       -0.0004196759469905527,
+       -1.0
+      ],
+      [
+       -0.0002496915430601247,
+       -0.00042619303611756695,
+       -0.5869066998554399
+      ],
+      [
+       -4.558178519159976e-22,
+       1.2296394579271989e-05,
+       -0.0061994322670496285
+      ]
+     ]
+    },
+    {
+     "id": "fondo",
+     "superficie": "pared",
+     "canal": "g",
+     "luzMedia": 0.3611,
+     "matriz": [
+      [
+       0.0007186955683840167,
+       0.0,
+       -1.0
+      ],
+      [
+       2.2458985239886553e-05,
+       -0.0007554777537031192,
+       0.4530042543686125
+      ],
+      [
+       2.920544244458587e-07,
+       0.0,
+       0.0009378095389244456
+      ]
+     ]
+    }
+   ],
+   "productoInicial": {
+    "piso": "38848"
+   }
+  },
+  {
+   "id": "cocina",
+   "nombre": "Cocina",
+   "foto": "assets/visualizador/ambientes/cocina/foto.webp",
+   "mini": "assets/visualizador/ambientes/cocina/mini.webp",
+   "mapa": "assets/visualizador/ambientes/cocina/mapa.png",
+   "luz": "assets/visualizador/ambientes/cocina/luz.webp",
+   "px": [
+    1600,
+    1067
+   ],
+   "xCentro": 782.0512820512821,
+   "planos": [
+    {
+     "id": "piso",
+     "superficie": "piso",
+     "canal": "r",
+     "luzMedia": 0.2056,
+     "matriz": [
+      [
+       0.00042717354955339176,
+       0.0007098906954868111,
+       -0.6840113303105742
+      ],
+      [
+       0.0,
+       0.0013609068835329296,
+       -1.0
+      ],
+      [
+       0.0,
+       3.7802968987025825e-06,
+       -0.0018634925096809526
+      ]
+     ]
+    },
+    {
+     "id": "fondo",
+     "superficie": "pared",
+     "canal": "g",
+     "luzMedia": 0.3515,
+     "matriz": [
+      [
+       0.0013609068835329296,
+       0.0,
+       -0.517319090983992
+      ],
+      [
+       0.0,
+       -0.0013609068835329296,
+       1.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.002912767225795195
+      ]
+     ]
+    }
+   ],
+   "productoInicial": {
+    "piso": "38061",
+    "pared": "37241"
+   }
+  },
+  {
+   "id": "bano",
+   "nombre": "Baño",
+   "foto": "assets/visualizador/ambientes/bano/foto.webp",
+   "mini": "assets/visualizador/ambientes/bano/mini.webp",
+   "mapa": "assets/visualizador/ambientes/bano/mapa.png",
+   "luz": "assets/visualizador/ambientes/bano/luz.webp",
+   "px": [
+    1600,
+    1067
+   ],
+   "xCentro": 780.1282051282052,
+   "planos": [
+    {
+     "id": "piso",
+     "superficie": "piso",
+     "canal": "r",
+     "luzMedia": 0.2577,
+     "matriz": [
+      [
+       0.00024901906941266204,
+       0.0003827307398932113,
+       -0.4001072424651372
+      ],
+      [
+       0.0,
+       0.0013473684210526314,
+       -1.0
+      ],
+      [
+       0.0,
+       2.0925972219551432e-06,
+       -0.0011254417110386958
+      ]
+     ]
+    },
+    {
+     "id": "fondo",
+     "superficie": "pared",
+     "canal": "g",
+     "luzMedia": 0.5698,
+     "matriz": [
+      [
+       0.0013473684210526312,
+       0.0,
+       -0.6279082321187582
+      ],
+      [
+       0.0,
+       -0.0013473684210526312,
+       1.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0023139296204311684
+      ]
+     ]
+    },
+    {
+     "id": "izquierda",
+     "superficie": "pared",
+     "canal": "b",
+     "luzMedia": 0.347,
+     "matriz": [
+      [
+       0.002145804676753782,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0003965851324681537,
+       0.0006095329226720889,
+       -0.637206556625401
+      ],
+      [
+       3.3326481720012916e-06,
+       0.0,
+       -0.002599892836747162
+      ]
+     ]
+    },
+    {
+     "id": "derecha",
+     "superficie": "pared",
+     "canal": "b",
+     "luzMedia": 0.5005,
+     "matriz": [
+      [
+       0.0009176470588235293,
+       0.0,
+       -1.0
+      ],
+      [
+       0.00016959846547314576,
+       -0.0002569411764705882,
+       0.005879688832054573
+      ],
+      [
+       1.4251971888499644e-06,
+       0.0,
+       -0.0011118365248912864
+      ]
+     ]
+    }
+   ],
+   "productoInicial": {
+    "piso": "38168",
+    "pared": "37235"
+   }
+  },
+  {
+   "id": "dormitorio",
+   "nombre": "Dormitorio",
+   "foto": "assets/visualizador/ambientes/dormitorio/foto.webp",
+   "mini": "assets/visualizador/ambientes/dormitorio/mini.webp",
+   "mapa": "assets/visualizador/ambientes/dormitorio/mapa.png",
+   "luz": "assets/visualizador/ambientes/dormitorio/luz.webp",
+   "px": [
+    1600,
+    1067
+   ],
+   "xCentro": 814.1025641025642,
+   "planos": [
+    {
+     "id": "piso",
+     "superficie": "piso",
+     "canal": "r",
+     "luzMedia": 0.1389,
+     "matriz": [
+      [
+       0.00028422705114434436,
+       0.0005849789308435923,
+       -0.48263092219136167
+      ],
+      [
+       0.0,
+       0.0015384615384615382,
+       -1.0
+      ],
+      [
+       0.0,
+       2.583882283130403e-06,
+       -0.0011097443139085705
+      ]
+     ]
+    },
+    {
+     "id": "fondo",
+     "superficie": "pared",
+     "canal": "g",
+     "luzMedia": 0.2603,
+     "matriz": [
+      [
+       0.0015384615384615385,
+       0.0,
+       -0.5542406311637083
+      ],
+      [
+       0.0,
+       -0.0015384615384615385,
+       1.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0030840953917876993
+      ]
+     ]
+    }
+   ],
+   "productoInicial": {
+    "piso": "36595"
+   }
+  },
+  {
+   "id": "galeria",
+   "nombre": "Galería con parrilla",
+   "foto": "assets/visualizador/ambientes/galeria/foto.webp",
+   "mini": "assets/visualizador/ambientes/galeria/mini.webp",
+   "mapa": "assets/visualizador/ambientes/galeria/mapa.png",
+   "luz": "assets/visualizador/ambientes/galeria/luz.webp",
+   "px": [
+    1600,
+    1067
+   ],
+   "xCentro": 840.0641025641027,
+   "planos": [
+    {
+     "id": "piso",
+     "superficie": "piso",
+     "canal": "r",
+     "luzMedia": 0.2351,
+     "matriz": [
+      [
+       0.0001614779336298324,
+       0.00022180904074134682,
+       -0.2256726054194409
+      ],
+      [
+       0.0,
+       0.0013913043478260866,
+       -1.0
+      ],
+      [
+       0.0,
+       1.3920511519813136e-06,
+       -0.0006978102569547355
+      ]
+     ]
+    },
+    {
+     "id": "fondo",
+     "superficie": "pared",
+     "canal": "g",
+     "luzMedia": 0.3041,
+     "matriz": [
+      [
+       0.0013913043478260868,
+       0.0,
+       -0.5707915273132663
+      ],
+      [
+       0.0,
+       -0.0013913043478260868,
+       1.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.002608311229000885
+      ]
+     ]
+    }
+   ],
+   "productoInicial": {
+    "piso": "38064"
+   }
+  },
+  {
+   "id": "patio",
+   "nombre": "Patio",
+   "foto": "assets/visualizador/ambientes/patio/foto.webp",
+   "mini": "assets/visualizador/ambientes/patio/mini.webp",
+   "mapa": "assets/visualizador/ambientes/patio/mapa.png",
+   "luz": "assets/visualizador/ambientes/patio/luz.webp",
+   "px": [
+    1600,
+    1067
+   ],
+   "xCentro": 798.0769230769231,
+   "planos": [
+    {
+     "id": "piso",
+     "superficie": "piso",
+     "canal": "r",
+     "luzMedia": 0.187,
+     "matriz": [
+      [
+       0.0001790298839557731,
+       0.001136480334097833,
+       -0.7919847328244275
+      ],
+      [
+       0.0,
+       0.0014349775784753362,
+       -1.0
+      ],
+      [
+       0.0,
+       1.945976999519273e-06,
+       -0.001111452247802354
+      ]
+     ]
+    },
+    {
+     "id": "fondo",
+     "superficie": "pared",
+     "canal": "g",
+     "luzMedia": 0.1497,
+     "matriz": [
+      [
+       0.0014349775784753362,
+       0.0,
+       -2.229337557493783e-16
+      ],
+      [
+       0.0,
+       -0.0014349775784753362,
+       1.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.001960946053361729
+      ]
+     ]
+    }
+   ],
+   "productoInicial": {
+    "piso": "38741",
+    "pared": "38161"
+   }
+  }
+ ]
+}
