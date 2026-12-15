@@ -13,6 +13,7 @@
  *   await motor.ponerProducto('piso', producto);        // de productos.json (null = original)
  *   motor.ajustar('piso', { pastina: 'gris', juntaMm: 2, girar: true, trabado: 0.5 });
  *   motor.comparar(0.5);                                // a la derecha de la mitad, la foto original
+ *   motor.zoom(2.5);                                    // el lienzo se muestra ampliado: más resolución
  *   const lienzo = motor.capturar();                    // canvas 2D a tamaño completo
  */
 
@@ -165,6 +166,7 @@ const ALBEDO = { piso: 0.5, pared: 0.78 };
 const PLANOS = ['piso', 'fondo', 'izquierda', 'derecha'];
 const MAX_TEXTURAS = 14;
 const ANCHO_MAX = 1600;
+const ANCHO_MAX_ZOOM = 2400;   // con zoom se dibuja más grande que la foto: las placas y juntas salen nítidas
 
 function aLineal(hex) {
   const n = parseInt(hex.slice(1), 16);
@@ -218,6 +220,7 @@ export class Motor {
     this.sup = { piso: null, pared: null };      // lo que se está dibujando
     this.pedidos = { piso: null, pared: null };  // lo último que se pidió (para restaurar)
     this.corte = 1;
+    this.escala = 1;                    // zoom con que se muestra el lienzo (lo maneja la página)
     this.pendiente = 0;
     this.turnos = {};
     this._preparar();
@@ -389,11 +392,18 @@ export class Motor {
     this.dibujar();
   }
 
+  /** La página amplía el lienzo con CSS: se dibuja con más píxeles para que no se vea borroso. */
+  zoom(escala) {
+    this.escala = Math.max(1, escala || 1);
+    this.redimensionar();
+  }
+
   redimensionar() {
     if (!this.ambiente) return;
     const [W, H] = this.ambiente.px;
     const css = this.canvas.clientWidth || W;
-    const ancho = Math.round(Math.min(ANCHO_MAX, W, css * (window.devicePixelRatio || 1)));
+    const tope = this.escala > 1 ? Math.min(ANCHO_MAX_ZOOM, W * 1.5) : Math.min(ANCHO_MAX, W);
+    const ancho = Math.round(Math.min(tope, css * (window.devicePixelRatio || 1) * this.escala));
     const alto = Math.round(ancho * H / W);
     if (this.canvas.width !== ancho || this.canvas.height !== alto) {
       this.canvas.width = ancho;

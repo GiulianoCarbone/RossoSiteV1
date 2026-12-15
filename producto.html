@@ -225,6 +225,18 @@
     }
     .btn-pdp-calc:hover { background: #eff6ff; }
 
+    /* Visualizador: solo en los productos que tienen textura (assets/visualizador/productos.json) */
+    .btn-pdp-viz {
+      padding: 13px;
+      background: #fff4ef; color: var(--accent);
+      border: 1.5px solid var(--accent); border-radius: 11px;
+      font-size: 0.92rem; font-weight: 700;
+      font-family: inherit; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background .15s;
+    }
+    .btn-pdp-viz:hover { background: #ffe8dd; }
+
     /* Modal Calculadora */
     .modal-calc {
       position: fixed; inset: 0; z-index: 2000;
@@ -255,6 +267,15 @@
       border-radius: 10px; font-family: inherit; font-size: 1rem; outline: none; transition: border-color 0.2s;
     }
     .mc-input:focus { border-color: var(--brand); }
+    select.mc-input { background: #fff; color: inherit; }
+    /* Placa y junta en una fila (se apilan en pantallas angostas) */
+    .mc-fila { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
+    .mc-fila .mc-field { margin-bottom: 0; }
+    .mc-placa { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; }
+    .mc-placa > span { color: var(--muted); font-weight: 700; }
+    .mc-input.corto { padding-left: 12px; }
+    @media (max-width: 480px) { .mc-fila { grid-template-columns: 1fr; gap: 0; } .mc-fila .mc-field { margin-bottom: 20px; } }
+    .mc-card small { display: block; margin-top: 2px; font-size: 0.72rem; color: var(--muted); }
 
     .mc-results {
       background: #f8fafc; border-radius: 14px; padding: 20px; margin-top: 24px;
@@ -485,7 +506,7 @@
       <div class="dropdown">
         <a href="#" class="dropdown-toggle"><i class="fa-solid fa-wrench"></i> Utilidades</a>
         <div class="dropdown-menu">
-          <a href="visualizador-ia.html">Visualizador IA</a>
+          <a href="visualizador.html">Visualizador de pisos</a>
           <a href="calculadora.html">Calculá los m²</a>
           <a href="calculadora-placasdeyeso.html">Placas de Yeso</a>
           <a href="calculadora-viguetas.html">Calculadora Viguetas</a>
@@ -575,6 +596,9 @@
           <button class="btn-pdp-calc" id="btn-calc" onclick="abrirCalculadora()" style="display:none">
             <i class="fa-solid fa-calculator"></i> Calcular m², pegamento y pastina
           </button>
+          <a class="btn-pdp-viz" id="btn-viz" href="visualizador.html" style="display:none" onclick="trackVisualizador()">
+            <i class="fa-solid fa-couch"></i> Verlo en un ambiente
+          </a>
         </div>
       </div>
 
@@ -634,28 +658,49 @@
         </div>
       </div>
       <div class="mc-field">
-        <label class="mc-label">Rendimiento por caja (m²/caja) - <small id="mc-rend-info">Opcional</small></label>
+        <label class="mc-label" for="mc-rend"><span id="mc-rend-tit">Rendimiento por caja (m²/caja)</span> - <small id="mc-rend-info">Opcional</small></label>
         <div class="mc-input-wrap">
           <i class="fa-solid fa-box-open"></i>
           <input type="number" id="mc-rend" class="mc-input" placeholder="Ej: 2.14" value="2" oninput="runMc()" />
         </div>
       </div>
+      <div class="mc-fila" id="mc-fila-placa">
+        <div class="mc-field">
+          <label class="mc-label" for="mc-pl-a">Placa (cm) <small id="mc-placa-info"></small></label>
+          <div class="mc-placa">
+            <input type="number" id="mc-pl-a" class="mc-input corto" placeholder="Ej: 60" step="0.1" aria-label="Largo de la placa en centímetros" oninput="runMc()" />
+            <span aria-hidden="true">×</span>
+            <input type="number" id="mc-pl-b" class="mc-input corto" placeholder="Ej: 60" step="0.1" aria-label="Ancho de la placa en centímetros" oninput="runMc()" />
+          </div>
+        </div>
+        <div class="mc-field">
+          <label class="mc-label" for="mc-junta">Junta entre placas</label>
+          <select id="mc-junta" class="mc-input corto" onchange="runMc()">
+            <option value="1.5">1,5 mm · rectificado</option>
+            <option value="2">2 mm · porcelanato</option>
+            <option value="3" selected>3 mm · cerámico</option>
+            <option value="5">5 mm · rústico</option>
+          </select>
+        </div>
+      </div>
 
       <div class="mc-results">
         <div class="mc-result-main">
-          <span>Cajas Necesarias (+10% extra)</span>
+          <span id="res-cajas-tit">Cajas Necesarias (+10% extra)</span>
           <strong id="res-cajas">-</strong>
         </div>
         <div class="mc-card">
           <i class="fa-solid fa-fill-drip"></i>
-          <span>Pegamento (25kg)</span>
+          <span id="res-peg-tit">Pegamento (25kg)</span>
           <strong id="res-peg">-</strong>
+          <small id="res-peg-nota"></small>
           <em class="mc-peg-regalo" id="res-peg-regalo" style="display:none"></em>
         </div>
         <div class="mc-card">
           <i class="fa-solid fa-brush"></i>
           <span>Pastina (2kg)</span>
           <strong id="res-pas">-</strong>
+          <small id="res-pas-kg"></small>
         </div>
         <div class="mc-card" style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; text-align: left; padding: 10px 20px;">
           <div>
@@ -971,14 +1016,33 @@
                    catLower.includes("cerámicos");
     
     document.getElementById('btn-calc').style.display = esPiso ? 'flex' : 'none';
+    mostrarBotonVisualizador(esPiso ? p : null);
 
     // Autocompletar "rendimiento por caja" desde la descripción (queda editable por el cliente)
     if (esPiso) {
       const rendInput = document.getElementById('mc-rend');
       const rendInfo  = document.getElementById('mc-rend-info');
       const rend = extraerRendimiento(p.descripcion);
-      if (rendInput) rendInput.value = rend != null ? rend : 2;
-      if (rendInfo)  rendInfo.textContent = rend != null ? 'detectado del producto' : 'Opcional — verificá el valor';
+      // Lo que se vende por unidad sin rendimiento por caja (placas UV, WPC) se calcula por placa,
+      // con la medida de cada una, como en la lista de materiales del visualizador.
+      const m2Placa = rend == null ? m2PorUnidad(p) : null;
+      const porPlaca = m2Placa != null;
+      if (rendInput) rendInput.value = rend != null ? rend : porPlaca ? m2Placa : 2;
+      if (rendInfo)  rendInfo.textContent = rend != null ? 'detectado del producto' : porPlaca ? 'del producto' : 'Opcional — verificá el valor';
+      document.getElementById('mc-rend-tit').textContent  = porPlaca ? 'Medida de cada placa (m²)' : 'Rendimiento por caja (m²/caja)';
+      document.getElementById('res-cajas-tit').textContent = porPlaca ? 'Placas necesarias (+10% extra)' : 'Cajas Necesarias (+10% extra)';
+
+      // Placa, junta y espesor para la pastina (mismas reglas que el visualizador; quedan editables)
+      const placa = medidaDelNombre(p.nombre);
+      const datos = datosDePlaca(p, placa);
+      document.getElementById('mc-pl-a').value = placa ? placa[0] : '';
+      document.getElementById('mc-pl-b').value = placa ? placa[1] : '';
+      document.getElementById('mc-placa-info').textContent = placa ? '· del producto' : '';
+      adhesivoDeMontaje = datos.juntaMm === 0;
+      document.getElementById('mc-fila-placa').style.display = adhesivoDeMontaje ? 'none' : '';
+      document.getElementById('res-peg-tit').textContent = adhesivoDeMontaje ? 'Pegamento' : 'Pegamento (25kg)';
+      if (!adhesivoDeMontaje) document.getElementById('mc-junta').value = String(datos.juntaMm);
+      espesorPlacaMm = datos.espesorMm;
     }
 
     // Promociones: badges y franjas de condiciones (si la config ya está en caché)
@@ -1031,6 +1095,49 @@
     return null;
   }
 
+  /* Pastina en kg por m²: (A + B) / (A × B) × espesor × junta × 1,6 (densidad), con A y B en mm, más un 15%
+     por pérdidas. Es la misma fórmula de visualizador.html y calculadora.html: si cambia, cambiala en las tres.
+     La junta y el espesor por defecto siguen las reglas de tools/visualizador/texturas.py. */
+  let espesorPlacaMm = 8;
+  // Las placas UV y los paneles WPC se pegan con adhesivo de montaje y van sin junta:
+  // no llevan pegamento cementicio de 25 kg ni pastina.
+  let adhesivoDeMontaje = false;
+  const FORMATOS_PARED = new Set(['25x35', '32x47', '34x51', '45x120', '7x25', '30x45', '31x53', '35x60']);
+  const PALABRAS_PARED = ['murete', 'muro piedra', 'listel', 'lambri', 'placa uv', 'placas uv'];
+  const sinAcentos = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  function medidaDelNombre(nombre) {
+    const m = String(nombre || '').match(/(\d+(?:[.,]\d+)?)\s*[xX×]\s*(\d+(?:[.,]\d+)?)/);
+    if (!m) return null;
+    const a = parseFloat(m[1].replace(',', '.')), b = parseFloat(m[2].replace(',', '.'));
+    return placaValida(a, b) ? [a, b] : null;
+  }
+  function placaValida(a, b) { return a >= 5 && b >= 5 && a <= 300 && b <= 300; }
+  function datosDePlaca(p, placa) {
+    const nombre = sinAcentos(p.nombre);
+    const porcelanato = sinAcentos(p.subcategoria).includes('porcelanato');
+    const formato = placa ? placa.map(Math.round).sort((x, y) => x - y).join('x') : '';
+    const pared = FORMATOS_PARED.has(formato) || PALABRAS_PARED.some(k => nombre.includes(k));
+    const juntaMm = /placas? uv|\bwpc\b/.test(nombre) ? 0 : nombre.includes('rectificado') ? 1.5 : (porcelanato || pared) ? 2 : 3;
+    const m = String(p.descripcion || '').match(/espesor(?:\s+de)?\s*(\d{1,2}(?:[.,]\d)?)\s*mm|(\d{1,2}(?:[.,]\d)?)\s*mm\s+de\s+espesor/i);
+    const e = m ? parseFloat((m[1] || m[2]).replace(',', '.')) : NaN;
+    return { juntaMm, espesorMm: (e >= 4 && e <= 20) ? e : (porcelanato ? 9 : 8) };
+  }
+  function kgPastinaPorM2(ladoACm, ladoBCm, espesorMm, juntaMm) {
+    const a = ladoACm * 10, b = ladoBCm * 10;
+    return (a + b) / (a * b) * espesorMm * juntaMm * 1.6 * 1.15;
+  }
+
+  /* m² de cada pieza de lo que se vende por unidad: de la descripción ("1220 mm de ancho por 2440 mm")
+     o de la medida del nombre en cm ("WPC Forest 25x285 cm"). Se redondea hacia abajo para no quedar corto. */
+  function m2PorUnidad(p) {
+    if (!/^unid/i.test(String(p.unidad || '').trim())) return null;
+    const m = String(p.descripcion || '').match(/(\d{3,4})\s*mm(?:\s+de\s+\w+)?\s*(?:por|x|,)\s*(\d{3,4})\s*mm/i);
+    const placa = medidaDelNombre(p.nombre);
+    const m2 = m ? (+m[1]) * (+m[2]) / 1e6 : placa ? placa[0] * placa[1] / 1e4 : null;
+    return m2 ? Math.floor(m2 * 100) / 100 : null;
+  }
+
   function runMc() {
     const m2   = parseFloat(document.getElementById('mc-m2').value)   || 0;
     const rend = parseFloat(document.getElementById('mc-rend').value) || 1;
@@ -1038,7 +1145,9 @@
     if (m2 <= 0) {
       document.getElementById('res-cajas').textContent = '-';
       document.getElementById('res-peg').textContent   = '-';
+      document.getElementById('res-peg-nota').textContent = '';
       document.getElementById('res-pas').textContent   = '-';
+      document.getElementById('res-pas-kg').textContent = '';
       document.getElementById('res-m2-total').textContent = '-';
       return;
     }
@@ -1046,13 +1155,24 @@
     const superficieConDesperdicio = m2 * 1.10;
     const cajas = Math.ceil(superficieConDesperdicio / rend);
     const peg   = Math.ceil(superficieConDesperdicio / 5);   // 1 bolsa cada 5m2
-    const pas   = Math.ceil((superficieConDesperdicio * 0.5) / 2); // Bolsa 2kg (0.5kg/m2)
+    // Pastina: sobre la superficie real (los recortes no llevan junta), en bolsas de 2kg
+    const pa    = parseFloat(document.getElementById('mc-pl-a').value);
+    const pb    = parseFloat(document.getElementById('mc-pl-b').value);
+    const junta = parseFloat(document.getElementById('mc-junta').value) || 3;
+    const placaOk = placaValida(pa, pb);
+    const kgPas = placaOk ? kgPastinaPorM2(pa, pb, espesorPlacaMm, junta) * m2 : 0;
+    const pas   = Math.max(1, Math.ceil(kgPas / 2));
     
     calculoCajas = cajas;
 
     document.getElementById('res-cajas').textContent = cajas;
-    document.getElementById('res-peg').textContent   = `${peg} ${peg === 1 ? 'bolsa' : 'bolsas'}`;
-    document.getElementById('res-pas').textContent   = `${pas} ${pas === 1 ? 'bolsa' : 'bolsas'}`;
+    document.getElementById('res-peg').textContent   = adhesivoDeMontaje ? 'Adhesivo de montaje'
+      : `${peg} ${peg === 1 ? 'bolsa' : 'bolsas'}`;
+    document.getElementById('res-peg-nota').textContent = adhesivoDeMontaje ? 'consultá cuál conviene' : '';
+    document.getElementById('res-pas').textContent   = adhesivoDeMontaje ? 'No lleva'
+      : placaOk ? `${pas} ${pas === 1 ? 'bolsa' : 'bolsas'}` : 'Falta la placa';
+    document.getElementById('res-pas-kg').textContent = (placaOk && !adhesivoDeMontaje)
+      ? `${kgPas.toLocaleString('es-AR', { maximumFractionDigits: 1 })} kg` : '';
     document.getElementById('res-m2-total').textContent = (cajas * rend).toFixed(2) + ' m²';
     pintarPromoCalc(cajas * rend);
   }
@@ -1302,6 +1422,30 @@
   }
 
   // Clic en "Consultar por WhatsApp" desde la ficha: suma contacto global + consulta al producto
+  /* "Verlo en un ambiente": el visualizador tiene textura de una parte de los revestimientos.
+     El ?v= va igual que DATOS_V de visualizador.html, así comparten la copia del navegador. */
+  let skusVisualizador = null;
+  async function mostrarBotonVisualizador(p) {
+    const btn = document.getElementById('btn-viz');
+    btn.style.display = 'none';
+    if (!p) return;
+    if (!skusVisualizador) {
+      skusVisualizador = fetch('assets/visualizador/productos.json?v=5')
+        .then((r) => (r.ok ? r.json() : { productos: [] }))
+        .then((d) => new Set((d.productos || []).map((x) => String(x.sku))))
+        .catch(() => new Set());
+    }
+    const skus = await skusVisualizador;
+    if (!skus.has(String(p.sku))) return;
+    btn.href = 'visualizador.html?producto=' + encodeURIComponent(p.sku);
+    btn.dataset.sku = p.sku;
+    btn.style.display = 'flex';
+  }
+
+  function trackVisualizador() {
+    try { gtag('event', 'producto_visualizador', { sku: document.getElementById('btn-viz').dataset.sku }); } catch (e) {}
+  }
+
   function trackConsultaProducto() {
     if (producto && producto.sku) {
       trackEvent('contacts', {

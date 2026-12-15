@@ -83,11 +83,97 @@ def bajar(url):
     return urllib.request.urlopen(req, timeout=60).read()
 
 
-def revestimientos():
+def catalogo():
+    """Todos los productos disponibles del snapshot público del catálogo."""
     crudo = json.loads(bajar(SNAPSHOT_URL))
     doc = {k: valor(v) for k, v in crudo['fields'].items()}
-    return [p for p in doc['productos']
-            if 'revestimiento' in norm(p.get('categoria')) and p.get('disponible') is not False]
+    return [p for p in doc['productos'] if p.get('disponible') is not False]
+
+
+def revestimientos(todos=None):
+    return [p for p in (todos if todos is not None else catalogo())
+            if 'revestimiento' in norm(p.get('categoria'))]
+
+
+# ------------------------------------------------------------------ datos para la lista de materiales
+_DEC = r'(\d{1,2}[.,]\d{1,2})'
+# Mismos patrones que extraerRendimiento() de producto.html, de mayor a menor confianza.
+# m(?!m) evita confundir con "mm" (juntas, espesor).
+_RENDIMIENTO = [re.compile(x, re.I) for x in (
+    r'rendimiento[^.]{0,30}?' + _DEC + r'\s*m(?!m)',
+    r'rinde[^.]{0,30}?' + _DEC + r'\s*m(?!m)',
+    _DEC + r'\s*m2?\s*(?:por|x|/)\s*caja',
+    r'caja[^.]{0,40}?' + _DEC + r'\s*m(?!m)',
+)]
+_PIEZAS = re.compile(r'(\d{1,2})\s*piezas?\s*(?:por|x|en cada)\s*caja|caja[^.]{0,25}?\b(\d{1,2})\s*piezas?', re.I)
+_ESPESOR = re.compile(r'espesor(?:\s+de)?\s*(\d{1,2}(?:[.,]\d)?)\s*mm|(\d{1,2}(?:[.,]\d)?)\s*mm\s+de\s+espesor', re.I)
+
+
+def m2_por_caja(descripcion, tam_cm):
+    txt = str(descripcion or '').replace('²', '2')
+    for rx in _RENDIMIENTO:
+        m = rx.search(txt)
+        if m:
+            v = float(m.group(1).replace(',', '.'))
+            if 0.8 <= v <= 4.0:
+                return v
+    m = _PIEZAS.search(txt)                       # "2 piezas por caja": se calcula con la medida
+    if m and tam_cm:
+        v = int(m.group(1) or m.group(2)) * tam_cm[0] * tam_cm[1] / 10000
+        if 0.5 <= v <= 4.0:
+            return round(v, 4)
+    return None
+
+
+def espesor_mm(descripcion):
+    m = _ESPESOR.search(str(descripcion or ''))
+    if m:
+        v = float((m.group(1) or m.group(2)).replace(',', '.'))
+        if 4 <= v <= 20:
+            return v
+    return None
+
+
+_PIEZA_MM = re.compile(r'(\d{3,4})\s*mm(?:\s+de\s+\w+)?\s*(?:por|x)\s*(\d{3,4})\s*mm', re.I)
+
+
+def datos_de_venta(p, tam_cm):
+    unidad = norm(p.get('unidad')).replace('²', '2')
+    unidad = 'm2' if unidad.startswith('m') else ('caja' if 'caja' in unidad else 'unidad')
+    datos = {'unidadVenta': unidad,
+             'm2Caja': m2_por_caja(p.get('descripcion'), tam_cm),
+             'espesorMm': espesor_mm(p.get('descripcion'))}
+    # Lo que se vende por unidad (placas UV) puede medir más que lo que se dibuja: va la medida real.
+    m = _PIEZA_MM.search(str(p.get('descripcion') or ''))
+    if unidad == 'unidad' and m:
+        datos['m2Unidad'] = round(int(m.group(1)) * int(m.group(2)) / 1e6, 4)
+    return datos
+
+
+# Pegamentos y pastina que sugiere la lista de materiales; se buscan por nombre en el catálogo.
+COMPLEMENTOS = {
+    'pegamentoEstandar': r'pegamento estandar ceramica',
+    'pegamentoFlex': r'pegamento flex porcelanato',
+    'pegamentoSobrePiso': r'pegamento piso (s/|sobre )piso',
+    'pastina': r'pastina prestige',
+}
+
+
+def complementos(todos, avisos):
+    salida = {}
+    for clave, patron in COMPLEMENTOS.items():
+        p = next((x for x in todos if re.search(patron, norm(x.get('nombre')))), None)
+        if not p:
+            avisos.append(f'complemento "{clave}": no está en el catálogo (la lista lo nombra sin link)')
+            continue
+        kg = re.search(r'x\s*(\d+(?:[.,]\d+)?)\s*kg', norm(p['nombre']))
+        dato = {'sku': str(p['sku']), 'nombre': re.sub(r'\s*\(.*?\)', '', p['nombre']).strip(),
+                'kg': float(kg.group(1).replace(',', '.')) if kg else None}
+        colores = re.search(r'\((.*?)\)', p['nombre'])
+        if colores:
+            dato['colores'] = [c.strip() for c in re.split(r',|\by\b', colores.group(1)) if c.strip()]
+        salida[clave] = dato
+    return salida
 
 
 def original(public_id):
@@ -317,6 +403,7 @@ def procesar(p, sel, avisos):
         'patron': ajuste.get('patron') or ('trabado-1/3' if proporcion >= 3 else 'recto'),
         'variacion': ajuste.get('variacion') or ('rotar-90' if proporcion < 1.05 else 'rotar-180'),
         'color': '#%02x%02x%02x' % color,
+        **datos_de_venta(p, ajuste.get('tamanoCm') or tam),
         'fuente': {'imagen': imagenes[i], 'caja': list(caja), 'fondoRecortado': recortada},
     }
 
@@ -346,14 +433,45 @@ def hoja_de_control(productos, destino):
     hoja.save(destino, quality=82)
 
 
+def actualizar_datos(todos):
+    """Refresca los datos de venta de productos.json desde el catálogo, sin rehacer texturas."""
+    datos = json.load(open(SALIDA_JSON, encoding='utf-8'))
+    por_sku = {str(p['sku']): p for p in todos}
+    avisos = []
+    for prod in datos['productos']:
+        p = por_sku.get(prod['sku'])
+        if not p:
+            avisos.append(f"{prod['sku']} {prod['nombre']}: ya no está en el catálogo (se deja como estaba)")
+            continue
+        prod.update(datos_de_venta(p, prod['tamanoCm']))
+    datos['complementos'] = complementos(todos, avisos)
+    # Los datos de venta van antes de 'fuente', como en un armado completo.
+    orden = lambda d: {**{k: v for k, v in d.items() if k != 'fuente'}, 'fuente': d['fuente']}
+    datos['productos'] = [orden(p) for p in datos['productos']]
+    with open(SALIDA_JSON, 'w', encoding='utf-8') as f:
+        json.dump(datos, f, ensure_ascii=False, indent=1)
+    con = sum(1 for p in datos['productos'] if p.get('m2Caja'))
+    print(f"{len(datos['productos'])} productos; {con} con m2 por caja; complementos: {', '.join(datos['complementos'])}")
+    for a in avisos:
+        print('  -', a)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--hoja', help='arma una hoja de control en esta ruta (.jpg)')
+    ap.add_argument('--solo-datos', action='store_true',
+                    help='actualiza m2 por caja, espesor, unidad y complementos sin tocar las texturas')
     args = ap.parse_args()
+
+    todos = catalogo()
+    if args.solo_datos:
+        actualizar_datos(todos)
+        return
 
     sel = json.load(open(os.path.join(AQUI, 'seleccion.json'), encoding='utf-8'))
     productos, avisos, excluidos = [], [], 0
-    for p in sorted(revestimientos(), key=lambda p: p['nombre']):
+    extras = complementos(todos, avisos)
+    for p in sorted(revestimientos(todos), key=lambda p: p['nombre']):
         if str(p['sku']) in sel['excluir']:
             excluidos += 1
             continue
@@ -363,7 +481,7 @@ def main():
 
     os.makedirs(os.path.dirname(SALIDA_JSON), exist_ok=True)
     with open(SALIDA_JSON, 'w', encoding='utf-8') as f:
-        json.dump({'version': 1, 'productos': productos}, f, ensure_ascii=False, indent=1)
+        json.dump({'version': 1, 'productos': productos, 'complementos': extras}, f, ensure_ascii=False, indent=1)
     # Las texturas de productos que ya no van (excluidos, sin foto útil) no se suben al sitio.
     vigentes = {f"{p['sku']}.webp" for p in productos}
     for carpeta in (SALIDA_TEX, SALIDA_MINI):

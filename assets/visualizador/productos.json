@@ -27,6 +27,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#e2dfdb",
+   "unidadVenta": "unidad",
+   "m2Caja": 2.68,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/ev0sbgjlcpi9yvnuclok",
     "caja": [
@@ -64,6 +67,9 @@
    "patron": "recto",
    "variacion": "ninguna",
    "color": "#aebad9",
+   "unidadVenta": "caja",
+   "m2Caja": 1.65,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/32845",
     "caja": [
@@ -101,6 +107,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#eeebe4",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/sm4xwyoeapgqpwfrcq8a",
     "caja": [
@@ -137,6 +146,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#c3beb9",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 13.0,
    "fuente": {
     "imagen": "rosso/productos/cjiy387h1rynsixhujhi",
     "caja": [
@@ -174,6 +186,9 @@
    "patron": "trabado-1/3",
    "variacion": "rotar-180",
    "color": "#916e4f",
+   "unidadVenta": "caja",
+   "m2Caja": 1.42,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37766",
     "caja": [
@@ -210,6 +225,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#c9c3b9",
+   "unidadVenta": "m2",
+   "m2Caja": 1.62,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/it5hrkube4i4nbgbggca",
     "caja": [
@@ -246,6 +264,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#f4f4f4",
+   "unidadVenta": "caja",
+   "m2Caja": 2.27,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37241",
     "caja": [
@@ -283,6 +304,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#494546",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/vuudgrt6kuyi0wovj3l3",
     "caja": [
@@ -319,6 +343,9 @@
    "patron": "recto",
    "variacion": "ninguna",
    "color": "#c3c6cc",
+   "unidadVenta": "caja",
+   "m2Caja": 2.3,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/36873",
     "caja": [
@@ -356,6 +383,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#607ea1",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/33561",
     "caja": [
@@ -393,6 +423,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f7f7f8",
+   "unidadVenta": "m2",
+   "m2Caja": 2.2,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/36618",
     "caja": [
@@ -430,6 +463,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#d0ccc0",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/33553",
     "caja": [
@@ -466,6 +502,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#ffffff",
+   "unidadVenta": "m2",
+   "m2Caja": 2.3,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37236",
     "caja": [
@@ -503,6 +542,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f3ebdb",
+   "unidadVenta": "m2",
+   "m2Caja": 1.8,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/productos/lqxfux0yzw8pqew9loaz",
     "caja": [
@@ -539,6 +581,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#f3f3f2",
+   "unidadVenta": "m2",
+   "m2Caja": 2.22,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/27223",
     "caja": [
@@ -576,6 +621,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#8f8b7c",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/34006",
     "caja": [
@@ -613,6 +661,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#d1ccc1",
+   "unidadVenta": "m2",
+   "m2Caja": 2.08,
+   "espesorMm": 6.0,
    "fuente": {
     "imagen": "rosso/productos/ta4utwve0fov3vbkvgbh",
     "caja": [
@@ -650,6 +701,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#ededed",
+   "unidadVenta": "m2",
+   "m2Caja": 2.2,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/28014",
     "caja": [
@@ -687,6 +741,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#7e6955",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/xjrcxne4ymh3akj1xjmp",
     "caja": [
@@ -724,6 +781,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#aeacab",
+   "unidadVenta": "m2",
+   "m2Caja": 2.3,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/ew2ouryd9kpyaahtdy1l",
     "caja": [
@@ -761,6 +821,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#e8e3df",
+   "unidadVenta": "m2",
+   "m2Caja": 2.3,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/36594",
     "caja": [
@@ -798,6 +861,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#ececeb",
+   "unidadVenta": "m2",
+   "m2Caja": 1.5,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/r6zco7682khssctllefw",
     "caja": [
@@ -835,6 +901,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#bbbab6",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 6.0,
    "fuente": {
     "imagen": "rosso/productos/wmp8rqsu26nsc2dz5but",
     "caja": [
@@ -872,6 +941,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#e1d4c2",
+   "unidadVenta": "m2",
+   "m2Caja": 1.62,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37609",
     "caja": [
@@ -909,6 +981,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f4f4f4",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/nxq2n0gqt2uebxjompvy",
     "caja": [
@@ -946,6 +1021,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f4f4f4",
+   "unidadVenta": "m2",
+   "m2Caja": 2.88,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/jzjnbfntei9idddkazt4",
     "caja": [
@@ -983,6 +1061,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#bfaf8f",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": 7.0,
    "fuente": {
     "imagen": "rosso/productos/mkewspd8np72sz0noosx",
     "caja": [
@@ -1020,6 +1101,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#8a8a8a",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/owlre69vl0n2ty9qffam",
     "caja": [
@@ -1057,6 +1141,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#b4b3b0",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/productos/xigh83bxhsw3drnlxfl2",
     "caja": [
@@ -1094,6 +1181,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#e2cdb7",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": 7.0,
    "fuente": {
     "imagen": "rosso/33566",
     "caja": [
@@ -1131,6 +1221,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#98948b",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/oqfd0ujhzhd7jc1wckhw",
     "caja": [
@@ -1168,6 +1261,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#97948a",
+   "unidadVenta": "m2",
+   "m2Caja": 2.63,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/34934",
     "caja": [
@@ -1205,6 +1301,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#c5c2ba",
+   "unidadVenta": "m2",
+   "m2Caja": 2.63,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/bkpnqo28te14hvv1z76o",
     "caja": [
@@ -1242,6 +1341,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#fdfdfc",
+   "unidadVenta": "m2",
+   "m2Caja": 1.8,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37057",
     "caja": [
@@ -1279,6 +1381,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f5f1e7",
+   "unidadVenta": "m2",
+   "m2Caja": 2.63,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/zxcx1su3fmxoqcbp069w",
     "caja": [
@@ -1316,6 +1421,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#afaaa3",
+   "unidadVenta": "caja",
+   "m2Caja": 1.9663,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/31674",
     "caja": [
@@ -1353,6 +1461,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#d6d8d5",
+   "unidadVenta": "m2",
+   "m2Caja": 2.88,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/twpf8a9q7hi1nmlnutvy",
     "caja": [
@@ -1390,6 +1501,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#faecdb",
+   "unidadVenta": "caja",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37154",
     "caja": [
@@ -1427,6 +1541,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#cdccc7",
+   "unidadVenta": "m2",
+   "m2Caja": 2.25,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/productos/ibdqsilqhc2j5zhxz33l",
     "caja": [
@@ -1464,6 +1581,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#907e69",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/36853",
     "caja": [
@@ -1501,6 +1621,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#85523a",
+   "unidadVenta": "m2",
+   "m2Caja": 2.25,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/edpxwpc82shjsmidmwwy",
     "caja": [
@@ -1538,6 +1661,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#e6d9d0",
+   "unidadVenta": "m2",
+   "m2Caja": 2.2,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/vks439m7d9grzhz5fwd5",
     "caja": [
@@ -1575,6 +1701,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#b78f69",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/gz7dzic5pekuwhvctj2f",
     "caja": [
@@ -1612,6 +1741,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#8b8170",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 7.0,
    "fuente": {
     "imagen": "rosso/33774",
     "caja": [
@@ -1649,6 +1781,9 @@
    "patron": "trabado-1/3",
    "variacion": "rotar-180",
    "color": "#a6835f",
+   "unidadVenta": "m2",
+   "m2Caja": 1.46,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/productos/ie54kaibwqgzfgwptmqs",
     "caja": [
@@ -1686,6 +1821,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#a49e95",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": 7.0,
    "fuente": {
     "imagen": "rosso/productos/ysudulkg05inc1einlsp",
     "caja": [
@@ -1723,6 +1861,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#e2dcd9",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": 7.0,
    "fuente": {
     "imagen": "rosso/productos/pvkwrx5t3dpxjxzdtbot",
     "caja": [
@@ -1760,6 +1901,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#3f5c45",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": 6.0,
    "fuente": {
     "imagen": "rosso/33558",
     "caja": [
@@ -1797,6 +1941,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#767d8e",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/kytqzmvj9llv7ldvr2ed",
     "caja": [
@@ -1833,6 +1980,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#eeeeee",
+   "unidadVenta": "m2",
+   "m2Caja": 2.3,
+   "espesorMm": 7.0,
    "fuente": {
     "imagen": "rosso/36598",
     "caja": [
@@ -1870,6 +2020,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#d9d4cd",
+   "unidadVenta": "caja",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/34090",
     "caja": [
@@ -1906,6 +2059,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#f2f2f2",
+   "unidadVenta": "m2",
+   "m2Caja": 2.3,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/36597",
     "caja": [
@@ -1943,6 +2099,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#eeeeed",
+   "unidadVenta": "caja",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37730",
     "caja": [
@@ -1980,6 +2139,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#b0b1ac",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/fybcfzhxa1zfai9kbv84",
     "caja": [
@@ -2017,6 +2179,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#c3c1b9",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/srd8uzoiwu4rcllcwmxd",
     "caja": [
@@ -2054,6 +2219,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#ecdac2",
+   "unidadVenta": "caja",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/31669",
     "caja": [
@@ -2091,6 +2259,9 @@
    "patron": "trabado-1/3",
    "variacion": "rotar-180",
    "color": "#b2ada6",
+   "unidadVenta": "m2",
+   "m2Caja": 1.46,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/productos/eti3iedflvlficpkorbd",
     "caja": [
@@ -2128,6 +2299,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#a89c9a",
+   "unidadVenta": "m2",
+   "m2Caja": 2.08,
+   "espesorMm": 7.0,
    "fuente": {
     "imagen": "rosso/productos/vatl5lahw2q9x9y09kp2",
     "caja": [
@@ -2165,6 +2339,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#823918",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": 7.0,
    "fuente": {
     "imagen": "rosso/productos/b9g0lqrexfamfcqxesdp",
     "caja": [
@@ -2202,6 +2379,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#fbefe1",
+   "unidadVenta": "m2",
+   "m2Caja": 1.9,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/36927",
     "caja": [
@@ -2239,6 +2419,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#e4e1dc",
+   "unidadVenta": "m2",
+   "m2Caja": 1.8,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/37055",
     "caja": [
@@ -2275,6 +2458,9 @@
    "patron": "trabado-1/3",
    "variacion": "rotar-180",
    "color": "#507271",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/e53muwldaofkg31dpcca",
     "caja": [
@@ -2312,6 +2498,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#d3c3aa",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/agqvewemwkwdkraqpzaa",
     "caja": [
@@ -2349,6 +2538,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#8e8b87",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/khn2poyi2qnhhw2hwp1w",
     "caja": [
@@ -2386,6 +2578,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#a05d2a",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/n7jimcyxqzgdiryap859",
     "caja": [
@@ -2423,6 +2618,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#e5e6de",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 9.5,
    "fuente": {
     "imagen": "rosso/productos/qhhuemzfaxx5cuv2tfme",
     "caja": [
@@ -2459,6 +2657,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#e8e1ce",
+   "unidadVenta": "m2",
+   "m2Caja": 2.3,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/36600",
     "caja": [
@@ -2495,6 +2696,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#dfdfd5",
+   "unidadVenta": "m2",
+   "m2Caja": 2.3,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/36599",
     "caja": [
@@ -2532,6 +2736,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#c5c2bc",
+   "unidadVenta": "caja",
+   "m2Caja": 2.88,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37153",
     "caja": [
@@ -2569,6 +2776,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#646365",
+   "unidadVenta": "caja",
+   "m2Caja": 2.88,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37151",
     "caja": [
@@ -2606,6 +2816,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#e6e3d6",
+   "unidadVenta": "caja",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37149",
     "caja": [
@@ -2643,6 +2856,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f2f2f2",
+   "unidadVenta": "m2",
+   "m2Caja": 2.25,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37970",
     "caja": [
@@ -2679,6 +2895,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#f8f7f4",
+   "unidadVenta": "m2",
+   "m2Caja": 2.3,
+   "espesorMm": 7.0,
    "fuente": {
     "imagen": "rosso/37235",
     "caja": [
@@ -2716,6 +2935,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#bcbaae",
+   "unidadVenta": "caja",
+   "m2Caja": 1.65,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37152",
     "caja": [
@@ -2753,6 +2975,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#faf9f7",
+   "unidadVenta": "caja",
+   "m2Caja": 1.3455,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37806",
     "caja": [
@@ -2790,6 +3015,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#26251d",
+   "unidadVenta": "m2",
+   "m2Caja": 1.8,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/gllpmycwpkqsjdzacyqq",
     "caja": [
@@ -2827,6 +3055,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#12120d",
+   "unidadVenta": "m2",
+   "m2Caja": 1.5,
+   "espesorMm": 9.0,
    "fuente": {
     "imagen": "rosso/productos/joyn7kpg7odqonrmpjsu",
     "caja": [
@@ -2863,6 +3094,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#d4c2ab",
+   "unidadVenta": "m2",
+   "m2Caja": 1.68,
+   "espesorMm": 5.7,
    "fuente": {
     "imagen": "rosso/28089",
     "caja": [
@@ -2899,6 +3133,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#707677",
+   "unidadVenta": "m2",
+   "m2Caja": 1.35,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/32501",
     "caja": [
@@ -2935,6 +3172,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#76675e",
+   "unidadVenta": "m2",
+   "m2Caja": 1.48,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/wtp6z17mzdsehzoo0nbm",
     "caja": [
@@ -2971,6 +3211,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#8c827b",
+   "unidadVenta": "m2",
+   "m2Caja": 1.48,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/l2andapuuxmcfx3yqiez",
     "caja": [
@@ -3008,6 +3251,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f2f1ef",
+   "unidadVenta": "m2",
+   "m2Caja": 2.0,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/ob0qoalz8k5zplgjp2xv",
     "caja": [
@@ -3045,6 +3291,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#726f6a",
+   "unidadVenta": "m2",
+   "m2Caja": 1.8,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/37056",
     "caja": [
@@ -3082,6 +3331,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#3e3e3e",
+   "unidadVenta": "m2",
+   "m2Caja": 2.2,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/lcctzdf81p4nelbhtkrj",
     "caja": [
@@ -3119,6 +3371,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f0dfd0",
+   "unidadVenta": "m2",
+   "m2Caja": 2.2,
+   "espesorMm": 7.0,
    "fuente": {
     "imagen": "rosso/36616",
     "caja": [
@@ -3156,6 +3411,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#dbdbdb",
+   "unidadVenta": "m2",
+   "m2Caja": 2.2,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/36617",
     "caja": [
@@ -3193,6 +3451,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#38383c",
+   "unidadVenta": "caja",
+   "m2Caja": 1.42,
+   "espesorMm": 10.0,
    "fuente": {
     "imagen": "rosso/37751",
     "caja": [
@@ -3230,6 +3491,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#e5dbc9",
+   "unidadVenta": "m2",
+   "m2Caja": 1.44,
+   "espesorMm": 9.5,
    "fuente": {
     "imagen": "rosso/productos/o5rull3q3wutdz3f02t1",
     "caja": [
@@ -3266,6 +3530,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#cdc2b2",
+   "unidadVenta": "m2",
+   "m2Caja": 1.62,
+   "espesorMm": 13.0,
    "fuente": {
     "imagen": "rosso/productos/d8um0higxyh42oqj0src",
     "caja": [
@@ -3303,6 +3570,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#837c75",
+   "unidadVenta": "m2",
+   "m2Caja": 1.5,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/rq0a90fiqw87oqimk5kb",
     "caja": [
@@ -3339,6 +3609,9 @@
    "patron": "recto",
    "variacion": "ninguna",
    "color": "#d1d1cc",
+   "unidadVenta": "m2",
+   "m2Caja": 2.27,
+   "espesorMm": 6.0,
    "fuente": {
     "imagen": "rosso/37240",
     "caja": [
@@ -3376,6 +3649,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#a54627",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": 6.0,
    "fuente": {
     "imagen": "rosso/33555",
     "caja": [
@@ -3413,6 +3689,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f1ece9",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/s0jsfbxgf78o8iw9cqfe",
     "caja": [
@@ -3450,6 +3729,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#f6f6f6",
+   "unidadVenta": "caja",
+   "m2Caja": 1.3455,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37729",
     "caja": [
@@ -3487,6 +3769,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#bc8c70",
+   "unidadVenta": "m2",
+   "m2Caja": 2.58,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37239",
     "caja": [
@@ -3523,6 +3808,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#87857b",
+   "unidadVenta": "m2",
+   "m2Caja": 1.47,
+   "espesorMm": 9.2,
    "fuente": {
     "imagen": "rosso/38027",
     "caja": [
@@ -3559,6 +3847,10 @@
    "patron": "recto",
    "variacion": "ninguna",
    "color": "#e5e1db",
+   "unidadVenta": "unidad",
+   "m2Caja": null,
+   "espesorMm": null,
+   "m2Unidad": 2.9768,
    "fuente": {
     "imagen": "rosso/productos/pmsp3bwfxlx3topai3zc",
     "caja": [
@@ -3595,6 +3887,10 @@
    "patron": "recto",
    "variacion": "ninguna",
    "color": "#212122",
+   "unidadVenta": "unidad",
+   "m2Caja": null,
+   "espesorMm": null,
+   "m2Unidad": 2.9768,
    "fuente": {
     "imagen": "rosso/productos/ofctripebufk7vc0b84c",
     "caja": [
@@ -3632,6 +3928,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#e1e1e1",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/ys3bmejtxh8xstsa8orc",
     "caja": [
@@ -3669,6 +3968,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#2b2a27",
+   "unidadVenta": "caja",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37758",
     "caja": [
@@ -3706,6 +4008,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f6f6f5",
+   "unidadVenta": "caja",
+   "m2Caja": 1.65,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37753",
     "caja": [
@@ -3743,6 +4048,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#e4e3e4",
+   "unidadVenta": "m2",
+   "m2Caja": 1.44,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/v0rrxe1o8mze9qiwzi8c",
     "caja": [
@@ -3780,6 +4088,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#cdcbc8",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/productos/zasrhzjs4egrqs8jfvnv",
     "caja": [
@@ -3817,6 +4128,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#616161",
+   "unidadVenta": "m2",
+   "m2Caja": 2.63,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/32698",
     "caja": [
@@ -3854,6 +4168,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f2e8d6",
+   "unidadVenta": "m2",
+   "m2Caja": 2.16,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/35670",
     "caja": [
@@ -3891,6 +4208,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#c2bec2",
+   "unidadVenta": "m2",
+   "m2Caja": 1.44,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/gosbhwj4plhlspi16hzy",
     "caja": [
@@ -3928,6 +4248,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#353633",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/productos/wz2zgddy94mzcelxv3rg",
     "caja": [
@@ -3965,6 +4288,9 @@
    "patron": "trabado-1/3",
    "variacion": "rotar-180",
    "color": "#ab8a6d",
+   "unidadVenta": "m2",
+   "m2Caja": 1.75,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/36706",
     "caja": [
@@ -4002,6 +4328,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#4e473c",
+   "unidadVenta": "m2",
+   "m2Caja": 1.44,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/fjgbfas4f1zbdg8pzztz",
     "caja": [
@@ -4039,6 +4368,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#95908d",
+   "unidadVenta": "m2",
+   "m2Caja": 1.44,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/ellqm9ealpmid8aly4y4",
     "caja": [
@@ -4076,6 +4408,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#c8c8c8",
+   "unidadVenta": "caja",
+   "m2Caja": 1.42,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37750",
     "caja": [
@@ -4112,6 +4447,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#cdac84",
+   "unidadVenta": "m2",
+   "m2Caja": 1.62,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/oaqwaua6m09ij1dhn0yb",
     "caja": [
@@ -4149,6 +4487,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#a96542",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/36497",
     "caja": [
@@ -4185,6 +4526,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#adacab",
+   "unidadVenta": "m2",
+   "m2Caja": 2.27,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/hzmhwevxnseasnkysb1h",
     "caja": [
@@ -4222,6 +4566,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#e0dbd8",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 10.0,
    "fuente": {
     "imagen": "rosso/productos/lfhtjpc8qpq9hoxuzhm4",
     "caja": [
@@ -4259,6 +4606,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#ede6db",
+   "unidadVenta": "m2",
+   "m2Caja": 1.75,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37608",
     "caja": [
@@ -4296,6 +4646,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#ddd9da",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 9.0,
    "fuente": {
     "imagen": "rosso/37606",
     "caja": [
@@ -4332,6 +4685,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#efefef",
+   "unidadVenta": "m2",
+   "m2Caja": 2.27,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/36620",
     "caja": [
@@ -4369,6 +4725,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#9e9080",
+   "unidadVenta": "m2",
+   "m2Caja": 2.08,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/ti2mi91avtsc1mi1npv0",
     "caja": [
@@ -4406,6 +4765,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#d4d6d3",
+   "unidadVenta": "m2",
+   "m2Caja": 2.08,
+   "espesorMm": 6.0,
    "fuente": {
     "imagen": "rosso/32700",
     "caja": [
@@ -4443,6 +4805,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#fdfdfd",
+   "unidadVenta": "m2",
+   "m2Caja": 2.16,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/p6vk0vfno1hyt0oqhh3w",
     "caja": [
@@ -4480,6 +4845,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#070707",
+   "unidadVenta": "caja",
+   "m2Caja": null,
+   "espesorMm": 10.0,
    "fuente": {
     "imagen": "rosso/37712",
     "caja": [
@@ -4517,6 +4885,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#f3f1ed",
+   "unidadVenta": "caja",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37713",
     "caja": [
@@ -4554,6 +4925,9 @@
    "patron": "trabado-1/3",
    "variacion": "rotar-180",
    "color": "#d6b390",
+   "unidadVenta": "m2",
+   "m2Caja": 1.46,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/hgibzd3b3ntf1qpa4tt1",
     "caja": [
@@ -4591,6 +4965,9 @@
    "patron": "trabado-1/3",
    "variacion": "rotar-180",
    "color": "#e4ccb4",
+   "unidadVenta": "m2",
+   "m2Caja": 1.75,
+   "espesorMm": 8.0,
    "fuente": {
     "imagen": "rosso/36707",
     "caja": [
@@ -4628,6 +5005,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#cfb9a5",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 9.0,
    "fuente": {
     "imagen": "rosso/37605",
     "caja": [
@@ -4665,6 +5045,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#767782",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 9.0,
    "fuente": {
     "imagen": "rosso/37607",
     "caja": [
@@ -4702,6 +5085,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#eeede9",
+   "unidadVenta": "m2",
+   "m2Caja": 1.44,
+   "espesorMm": 10.5,
    "fuente": {
     "imagen": "rosso/productos/cbl2u2hm7rli3p5i84qe",
     "caja": [
@@ -4739,6 +5125,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#bbbbbb",
+   "unidadVenta": "m2",
+   "m2Caja": 2.2,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/27177",
     "caja": [
@@ -4776,6 +5165,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#b1a086",
+   "unidadVenta": "m2",
+   "m2Caja": 2.2,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/ivlag3owk0uwtd6dogkw",
     "caja": [
@@ -4813,6 +5205,9 @@
    "patron": "trabado-1/3",
    "variacion": "rotar-180",
    "color": "#f0f0ef",
+   "unidadVenta": "m2",
+   "m2Caja": 1.75,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/36708",
     "caja": [
@@ -4850,6 +5245,9 @@
    "patron": "recto",
    "variacion": "rotar-180",
    "color": "#cecabe",
+   "unidadVenta": "caja",
+   "m2Caja": 1.35,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/37757",
     "caja": [
@@ -4886,6 +5284,9 @@
    "patron": "recto",
    "variacion": "ninguna",
    "color": "#c9cdd0",
+   "unidadVenta": "m2",
+   "m2Caja": 2.27,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/34029",
     "caja": [
@@ -4922,6 +5323,9 @@
    "patron": "recto",
    "variacion": "ninguna",
    "color": "#ccd3eb",
+   "unidadVenta": "m2",
+   "m2Caja": 2.27,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/34028",
     "caja": [
@@ -4959,6 +5363,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#925d4d",
+   "unidadVenta": "m2",
+   "m2Caja": 2.68,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/vse0ckzhcxqxmr8qguty",
     "caja": [
@@ -4996,6 +5403,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#d4d4cd",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/lymjrelj3xyzhjyeomij",
     "caja": [
@@ -5033,6 +5443,9 @@
    "patron": "trabado-1/3",
    "variacion": "rotar-180",
    "color": "#9a7c67",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": null,
    "fuente": {
     "imagen": "rosso/productos/oqratj4y2jkrp9za7vqf",
     "caja": [
@@ -5070,6 +5483,9 @@
    "patron": "recto",
    "variacion": "rotar-90",
    "color": "#f2e5da",
+   "unidadVenta": "m2",
+   "m2Caja": null,
+   "espesorMm": 6.0,
    "fuente": {
     "imagen": "rosso/productos/ex64xokkgehzlxtsgufu",
     "caja": [
@@ -5081,5 +5497,35 @@
     "fondoRecortado": false
    }
   }
- ]
+ ],
+ "complementos": {
+  "pegamentoEstandar": {
+   "sku": "36479",
+   "nombre": "Pegamento Estandar Cerámica x25kg - Weber",
+   "kg": 25.0
+  },
+  "pegamentoFlex": {
+   "sku": "37076",
+   "nombre": "Pegamento Flex Porcelanato x25kg - Weber",
+   "kg": 25.0
+  },
+  "pegamentoSobrePiso": {
+   "sku": "37302",
+   "nombre": "Pegamento Piso S/Piso x25kg - Weber",
+   "kg": 25.0
+  },
+  "pastina": {
+   "sku": "30442",
+   "nombre": "Pastina Prestige x2kg -Weber",
+   "kg": 2.0,
+   "colores": [
+    "Negro",
+    "Hueso",
+    "Plata",
+    "Beige",
+    "Nieve",
+    "Cedro"
+   ]
+  }
+ }
 }

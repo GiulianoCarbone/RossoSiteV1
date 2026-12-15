@@ -296,6 +296,51 @@ def estimar_planos(cam, prob, H, W, cfg):
 
 # ---------------------------------------------------------------------------- principal
 
+# ---------------------------------------------------------------------------- marcas
+
+def marcas(mapa, fijas=None):
+    """Dónde van las marcas "Piso" y "Pared" sobre la foto, en fracciones (x, y) de su ancho y
+    alto. Van en un rincón de cada superficie y no en el medio, para no tapar el resultado: el
+    piso lo más abajo posible y la pared lo más arriba, las dos hacia la izquierda (abajo a la
+    derecha están los botones). La marca tiene que entrar entera en la superficie.
+    `mapa` es el mapa web (RGB uint8); `fijas` pisa el cálculo de una superficie."""
+    H, W = mapa.shape[:2]
+    n = 480                                   # se calcula en chico
+    h = int(round(H * n / W))
+    chico = cv2.resize(mapa, (n, h), interpolation=cv2.INTER_AREA)
+    yy, xx = np.mgrid[0:h, 0:n].astype(np.float32)
+    fx, fy = xx / n, yy / h
+    # dentro del lienzo con margen, y lejos de los botones de abajo a la derecha
+    libre = (fx > 0.09) & (fx < 0.91) & (fy > 0.07) & (fy < 0.93) & ~((fx > 0.5) & (fy > 0.78))
+    salida = {}
+    for sup, canales, arriba in (('piso', (0,), False), ('pared', (1, 2), True)):
+        if fijas and sup in fijas:
+            salida[sup] = [round(float(v), 3) for v in fijas[sup]]
+            continue
+        sup_m = (chico[..., list(canales)].max(-1) > 230).astype(np.uint8)
+        if sup_m.sum() < 200:
+            continue
+        # La marca (mitad del ancho y del alto, en px del mapa chico) con aire alrededor. En una
+        # superficie angosta (la franja entre mesada y alacenas) se achica el aire de arriba y
+        # abajo hasta que entre; si ni así, el punto más adentro.
+        entra = None
+        for alto in (0.035, 0.026, 0.019, 0.013):
+            kern = cv2.getStructuringElement(cv2.MORPH_RECT, (2 * int(0.075 * n) + 1, 2 * int(alto * n) + 1))
+            e = cv2.erode(sup_m, kern).astype(bool) & libre
+            if e.any():
+                entra = e
+                break
+        if entra is None:
+            d = cv2.distanceTransform(sup_m, cv2.DIST_L2, 5) * libre
+            iy, ix = np.unravel_index(int(np.argmax(d)), d.shape)
+        else:
+            puntaje = (fy if not arriba else 1 - fy) + 0.35 * (1 - fx)
+            puntaje = np.where(entra, puntaje, -1)
+            iy, ix = np.unravel_index(int(np.argmax(puntaje)), puntaje.shape)
+        salida[sup] = [round(float(ix + 0.5) / n, 3), round(float(iy + 0.5) / h, 3)]
+    return salida
+
+
 def procesar(red, amb, control):
     ruta = os.path.join(AQUI, 'fuentes', amb['archivo'])
     img = np.asarray(Image.open(ruta).convert('RGB'))
@@ -470,6 +515,7 @@ def procesar(red, amb, control):
         'xCentro': x_centro * escala,
         'planos': planos_json,
         'productoInicial': amb.get('productoInicial', {}),
+        'marcas': marcas((mapa * 255 + 0.5).astype(np.uint8), amb.get('marcas')),
     }
 
     if control:
@@ -509,11 +555,25 @@ def procesar(red, amb, control):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--modelo', required=True)
+    ap.add_argument('--modelo')
     ap.add_argument('--solo')
     ap.add_argument('--control')
+    ap.add_argument('--marcas', action='store_true',
+                    help='solo recalcula las marcas Piso/Pared con los mapas ya generados')
     a = ap.parse_args()
     fuente = json.load(open(FUENTE, encoding='utf-8'))
+    if a.marcas:
+        datos = json.load(open(SALIDA_JSON, encoding='utf-8'))
+        por_id = {x['id']: x for x in fuente['ambientes']}
+        for amb in datos['ambientes']:
+            mapa = np.asarray(Image.open(os.path.join(RAIZ, amb['mapa'])).convert('RGB'))
+            amb['marcas'] = marcas(mapa, por_id.get(amb['id'], {}).get('marcas'))
+            print('-', amb['id'], amb['marcas'])
+        with open(SALIDA_JSON, 'w', encoding='utf-8') as fh:
+            json.dump(datos, fh, ensure_ascii=False, indent=1)
+        return
+    if not a.modelo:
+        ap.error('falta --modelo')
     red = cv2.dnn.readNetFromONNX(a.modelo)
     previos = {}
     if os.path.exists(SALIDA_JSON):

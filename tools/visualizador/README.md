@@ -33,6 +33,38 @@ resuelven en `seleccion.json`; la clave `_ayuda` explica cada opción:
 - `ajustes`: lo que no se deduce del nombre, como medida, superficies (piso/pared), junta, pastina,
   patrón, variación entre placas, `completar` y `corregirLuz`.
 
+### Datos de la lista de materiales
+
+`texturas.py` también guarda, por producto, lo que usa la lista de materiales del visualizador:
+
+- `m2Caja`: los m² por caja, sacados de la descripción con los mismos patrones que la calculadora de
+  `producto.html` ("caja de 1,65 m²", "rinde 2,27 m²"), o de "2 piezas por caja" con la medida.
+  Sin ese dato, la lista da los m² y aclara que las cajas las confirma el vendedor.
+- `unidadVenta` (`m2`, `caja` o `unidad`), `espesorMm` (para la pastina) y `m2Unidad` (la medida real de
+  lo que se vende por unidad, como las placas UV de 1,22 × 2,44 m).
+- `complementos`: los pegamentos Weber (estándar, flex y piso sobre piso) y la Pastina Prestige, buscados
+  por nombre en el catálogo para linkearlos con su SKU. Si alguno cambia de nombre, el script avisa y la
+  lista lo nombra sin link.
+
+Para refrescar solo esos datos (por ejemplo, después de corregir descripciones en el panel), sin rehacer
+las texturas:
+
+```bash
+python -I tools/visualizador/texturas.py --solo-datos
+```
+
+### Pastina: la misma fórmula en tres páginas
+
+La pastina se calcula igual en `visualizador.html`, `calculadora.html` y la calculadora de `producto.html`:
+kg por m² = (A + B) / (A × B) × espesor × junta × 1,6, con los lados A y B, el espesor y la junta en mm, más un
+15% por pérdidas, sobre la superficie real (sin el 10% de cortes). Si cambia, hay que cambiarla en las tres.
+
+`producto.html` además repite las reglas de este script para la junta y el espesor por defecto (`FORMATOS_PARED`,
+`PALABRAS_PARED`, rectificado 1,5 mm, porcelanato o pared 2 mm, el resto 3 mm; espesor de la descripción, o 9 mm
+en porcelanatos y 8 mm en el resto). Si cambian acá, actualizalas allá. Las placas UV y los paneles WPC no llevan
+pastina ni pegamento de 25 kg: la ficha muestra "Adhesivo de montaje". Como se venden por unidad, la ficha
+calcula placas con la medida de cada una (de la descripción o del nombre), igual que `m2Unidad` acá. `calculadora.html` no conoce el producto: pide la medida de la placa y la junta, y supone 8 mm de espesor.
+
 ## Ambientes: `ambientes.py`
 
 ```bash
@@ -97,6 +129,10 @@ las juntas de la foto, la cámara está mal medida.
      entero hasta el polígono. También sirven para una pieza que se confunde con el piso por color
      (el travesaño del banco de la galería).
    - `forzar` / `forzarPiso`: zonas que son pared o piso aunque la segmentación diga otra cosa.
+   - `marcas`: dónde van las marcas "Piso" y "Pared" que se tocan sobre la foto, en fracciones `[x, y]`
+     (ej. `{"pared": [0.4, 0.415]}` en la cocina). Si no se indica, se calcula sola: un rincón de cada
+     superficie, lejos del centro y de los botones de abajo a la derecha. Para recalcularlas sin volver
+     a segmentar: `python -I tools/visualizador/ambientes.py --marcas`.
    - `soloPared`: limita la pared del fondo a una franja, como la de entre mesada y alacenas.
    - `zocaloCm`: la altura del zócalo, para que no oscurezca la placa.
 4. Correr con `--solo <id> --control DIR` y revisar la grilla y las máscaras.
@@ -119,4 +155,5 @@ El navegador guarda los archivos del visualizador. Para que nadie mezcle version
 
 - Si cambia `js/visualizador/motor.js`, hay que subir el `?v=` del `import` en `visualizador.html`.
 - Si se regeneran los datos (`texturas.py` o `ambientes.py`), hay que subir `DATOS_V` en
-  `visualizador.html` y el `?v=` de los dos `preload` del `<head>`.
+  `visualizador.html` y el `?v=` de los dos `preload` del `<head>`. El botón "Verlo en un ambiente" de
+  `producto.html` lee la misma `productos.json`: subí también su `?v=` para que tome los productos nuevos.

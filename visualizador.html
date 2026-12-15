@@ -30,8 +30,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link href="style.css" rel="stylesheet" />
-  <link rel="preload" href="assets/visualizador/ambientes.json?v=3" as="fetch" crossorigin>
-  <link rel="preload" href="assets/visualizador/productos.json?v=3" as="fetch" crossorigin>
+  <link rel="preload" href="assets/visualizador/ambientes.json?v=5" as="fetch" crossorigin>
+  <link rel="preload" href="assets/visualizador/productos.json?v=5" as="fetch" crossorigin>
   <style>
     .viz { padding-top: var(--header-h); background: var(--surface); min-height: 100vh; }
     .viz .container { max-width: 1320px; margin: 0 auto; padding-inline: 16px; }
@@ -54,6 +54,29 @@
     .viz-lienzo { position: relative; aspect-ratio: 1600 / 1067; border-radius: 14px; overflow: hidden;
                   background: #e5e7eb center / cover no-repeat; box-shadow: 0 10px 30px -12px rgba(31, 36, 79, 0.35); touch-action: pan-y; }
     .viz-lienzo canvas { display: block; width: 100%; height: 100%; }
+    /* El zoom amplía este contenedor (foto + marcas); los botones quedan fijos encima. */
+    .viz-visor { position: absolute; inset: 0; transform-origin: 0 0; }
+    .viz-visor.animando, .viz-visor.animando .viz-marca { transition: transform .25s ease; }
+    .viz-lienzo.con-zoom { touch-action: none; cursor: grab; }
+    .viz-lienzo.arrastrando { cursor: grabbing; }
+    .viz-zoom { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .viz-zoom button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.45); padding: 0;
+                       background: rgba(31, 36, 79, 0.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+                       color: #fff; font-size: 0.8rem; cursor: pointer; display: grid; place-items: center; opacity: 0.85;
+                       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16); transition: opacity .2s, background .15s; }
+    .viz-zoom button:hover:not(:disabled) { opacity: 1; background: rgba(31, 36, 79, 0.78); }
+    .viz-zoom button:disabled { opacity: 0.35; cursor: default; }
+    .comparando .viz-zoom { display: none; }
+    /* En el celular se usa el pellizco y el doble toque; los botones aparecen ya con zoom o en pantalla completa. */
+    @media (hover: none) { .viz-zoom { display: none; } .pantalla .viz-zoom, .con-zoom .viz-zoom { display: flex; } }
+
+    /* Pantalla completa (con la API del navegador donde existe; en iPhone, solo con CSS). */
+    .viz-escena.pantalla { position: fixed; inset: 0; z-index: 3000; background: #0f1220; padding: 0;
+                           display: flex; align-items: center; justify-content: center; }
+    .viz-escena.pantalla .viz-lienzo { width: min(100vw, calc(100vh * 1600 / 1067)); width: min(100vw, calc(100dvh * 1600 / 1067));
+                                       border-radius: 0; box-shadow: none; }
+    .pantalla .viz-marca.visible { display: none; }
+    body.viz-sin-scroll { overflow: hidden; }
     .viz-cargando { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(249, 250, 251, 0.55);
                     color: var(--brand); font-weight: 700; font-size: 0.95rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
     .viz-cargando.visible { opacity: 1; }
@@ -68,8 +91,24 @@
                     cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); transition: background .15s, transform .15s; }
     .viz-flotante:hover { background: #fff; transform: translateY(-1px); }
     .viz-flotante[aria-pressed="true"] { background: var(--brand); color: #fff; }
-    .viz-flotante:focus-visible, .viz-panel button:focus-visible, .viz-ambiente:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .viz-flotante.icono { width: 38px; padding: 0; justify-content: center; }
+    .pantalla .viz-flotante#btn-pantalla { background: var(--brand); color: #fff; }
+    .viz-flotante:focus-visible, .viz-marca:focus-visible, .viz-zoom button:focus-visible, .viz-panel button:focus-visible, .viz-ambiente:focus-visible, .viz-dialogo :is(button, a, input):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     @media (max-width: 600px) { .viz-flotante span { display: none; } .viz-flotante { width: 38px; padding: 0; justify-content: center; } }
+
+    /* Marcas sobre la foto para elegir qué se cambia: chicas, translúcidas y en un rincón de cada
+       superficie (la posición sale de ambientes.json), para no tapar el resultado. */
+    .viz-marca { position: absolute; transform: translate(-50%, -50%) scale(var(--iz, 1)); display: none; align-items: center; gap: 6px;
+                 height: 26px; padding: 0 11px 0 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45);
+                 background: rgba(31, 36, 79, 0.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+                 color: #fff; font: 600 0.74rem Inter, sans-serif; cursor: pointer; opacity: 0.8;
+                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16); transition: opacity .2s, background .15s; }
+    .viz-marca.visible { display: inline-flex; }
+    .viz-marca:hover, .viz-marca[aria-pressed="true"] { opacity: 1; background: rgba(31, 36, 79, 0.78); }
+    .viz-marca .punto { width: 7px; height: 7px; border-radius: 50%; background: #fff; flex: 0 0 auto; transition: background .15s, box-shadow .15s; }
+    .viz-marca[aria-pressed="true"] .punto { background: var(--accent); box-shadow: 0 0 0 3px rgba(236, 100, 52, 0.35); }
+    .comparando .viz-marca { display: none; }
+    @media (max-width: 600px) { .viz-marca { height: 24px; padding: 0 9px 0 8px; font-size: 0.7rem; gap: 5px; } }
 
     .viz-etiqueta { position: absolute; top: 10px; pointer-events: none; font: 700 0.72rem Inter, sans-serif; letter-spacing: .04em; text-transform: uppercase;
                     background: rgba(31, 36, 79, 0.78); color: #fff; padding: 4px 9px; border-radius: 999px; display: none; }
@@ -103,6 +142,9 @@
     .viz-elegido-cab .vacio { width: 58px; height: 58px; border-radius: 8px; display: grid; place-items: center; background: #f1f3f7; color: #94a3b8; flex: 0 0 auto; }
     .viz-elegido h2 { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--ink); line-height: 1.2; }
     .viz-elegido .det { margin: 3px 0 0; font-size: 0.84rem; color: var(--muted); }
+    .viz-ficha { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 0.82rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .viz-ficha:hover { text-decoration: underline; }
+    .viz-ficha i { font-size: 0.7rem; }
     .viz-ajuste { margin-top: 12px; }
     .viz-ajuste > span { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
     .viz-pastinas { display: flex; gap: 7px; flex-wrap: wrap; }
@@ -112,13 +154,15 @@
     .viz-segmento button { border: 1px solid #d5d9e2; background: #fff; border-radius: 999px; height: 34px; padding: 0 12px;
                            font: 600 0.85rem Inter, sans-serif; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .viz-segmento button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
-    .viz-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .viz-ctas { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
     .viz-cta { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 42px; border-radius: 10px;
                font: 700 0.88rem Inter, sans-serif; text-decoration: none; padding: 0 10px; text-align: center; }
     .viz-cta.wp { background: #25d366; color: #fff; grid-column: 1 / -1; }
     .viz-cta.wp:hover { background: #1ebe5b; }
     .viz-cta.sec { background: #eef0f5; color: var(--brand); }
     .viz-cta.sec:hover { background: #e2e6ef; }
+    .viz-cta.mat { background: #fff4ef; color: var(--accent); border: 0; cursor: pointer; }
+    .viz-cta.mat:hover { background: #ffe8dd; }
     .viz-pista { margin: 10px 0 0; font-size: 0.82rem; color: var(--muted); }
     .viz-pista a { color: var(--accent); font-weight: 700; text-decoration: none; }
 
@@ -165,7 +209,58 @@
     .viz-nota { color: var(--muted); font-size: 0.8rem; padding-bottom: 34px; margin: 0 auto; }
 
     .viz-aviso { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); background: var(--ink); color: #fff;
-                 padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: all .25s; z-index: 80; }
+                 padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: all .25s; z-index: 3100; }
+
+    /* ---------- lista de materiales ---------- */
+    .viz-dialogo { border: 0; padding: 0; margin: auto; border-radius: 16px; width: min(560px, calc(100vw - 24px)); max-width: none;
+                   max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); color: var(--ink);
+                   box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.45); overflow: hidden; }
+    .viz-dialogo[open] { display: flex; flex-direction: column; }
+    .viz-dialogo::backdrop { background: rgba(15, 18, 32, 0.55); }
+    .mat-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 0; }
+    .mat-cab h2 { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--brand); }
+    .mat-cerrar { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #eef0f5; color: var(--brand); cursor: pointer; font-size: 1rem; flex: 0 0 auto; }
+    .mat-cerrar:hover { background: #e2e6ef; }
+    .mat-cuerpo { padding: 6px 18px 14px; overflow-y: auto; }
+    .mat-intro { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+    .mat-sup { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
+               border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+    .mat-sup img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; border: 1px solid #e5e7eb; }
+    .mat-sup-txt { min-width: 0; line-height: 1.25; }
+    .mat-sup-txt strong { display: block; font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mat-sup-txt span { font-size: 0.8rem; color: var(--muted); }
+    .rot { display: block; font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .mat-m2 { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--brand); }
+    .mat-sup input[type="text"] { width: 74px; height: 40px; box-sizing: border-box; border: 1px solid #d5d9e2; border-radius: 10px;
+                                  padding: 0 10px; font: 600 1rem Inter, sans-serif; text-align: right; color: var(--ink); background: #fff; }
+    .mat-sup input[type="text"]:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(39, 46, 104, .12); }
+    .mat-sup input:disabled { background: #f6f7f9; color: var(--brand); }
+    .mat-medir { grid-column: 2 / -1; display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+    .mat-medir input[type="text"] { width: 64px; height: 36px; font-size: 0.92rem; }
+    .mat-link { border: 0; background: none; padding: 4px 0; color: var(--accent); font: 700 0.82rem Inter, sans-serif; cursor: pointer; }
+    .mat-check { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--ink); margin-top: 4px; cursor: pointer; }
+    .mat-check input { width: 18px; height: 18px; accent-color: var(--brand); }
+    .mat-pista { font-size: 0.82rem; color: var(--muted); margin: 0 0 10px; }
+    .mat-vacio { margin: 6px 0 0; padding: 14px; border-radius: 12px; background: #f6f7f9; color: var(--muted); font-size: 0.9rem; text-align: center; }
+    .mat-lista { list-style: none; margin: 4px 0 0; padding: 0; border-top: 1px solid #eef0f5; }
+    .mat-lista li { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 10px 0; border-bottom: 1px solid #eef0f5; }
+    .mat-lista li > div { min-width: 0; }
+    .mat-lista strong { display: block; font-size: 0.92rem; line-height: 1.25; }
+    .mat-lista strong a { color: var(--ink); text-decoration: none; }
+    .mat-lista strong a:hover { color: var(--accent); text-decoration: underline; }
+    .mat-lista .det { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .mat-lista .cant { flex: 0 0 auto; font-weight: 800; color: var(--brand); white-space: nowrap; text-align: right; }
+    .mat-notas { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.8rem; }
+    .mat-notas li { margin-top: 3px; }
+    .mat-pie { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid #eef0f5; background: #fff; }
+    .mat-pie .viz-cta { border: 0; cursor: pointer; }
+    .mat-pie .viz-cta.wp { grid-column: auto; }
+    .mat-pie .viz-cta[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+    @media (max-width: 600px) {
+      .viz-dialogo { width: 100vw; margin: auto 0 0; border-radius: 16px 16px 0 0; max-height: 92vh; max-height: 92dvh; }
+      .mat-sup { grid-template-columns: 40px minmax(0, 1fr) auto; padding: 10px; }
+      .mat-sup img { width: 40px; height: 40px; }
+    }
     .viz-aviso.visible { opacity: 1; transform: translate(-50%, 0); }
   </style>
 </head>
@@ -184,7 +279,6 @@
           <a href="#" class="dropdown-toggle"><i class="fa-solid fa-wrench"></i> Utilidades</a>
           <div class="dropdown-menu">
             <a href="visualizador.html">Visualizador de pisos</a>
-            <a href="visualizador-ia.html">Visualizador IA</a>
             <a href="calculadora.html">Calculá los m²</a>
             <a href="calculadora-placasdeyeso.html">Placas de Yeso</a>
             <a href="calculadora-viguetas.html">Calculadora Viguetas</a>
@@ -209,7 +303,6 @@
           <a href="#" class="dropdown-toggle"><i class="fa-solid fa-wrench"></i> Utilidades</a>
           <div class="dropdown-menu">
             <a href="visualizador.html">Visualizador de pisos</a>
-            <a href="visualizador-ia.html">Visualizador IA</a>
             <a href="calculadora.html">Calculá los m²</a>
             <a href="calculadora-placasdeyeso.html">Placas de Yeso</a>
             <a href="calculadora-viguetas.html">Calculadora Viguetas</a>
@@ -232,7 +325,17 @@
     <div class="viz-app container">
       <section class="viz-escena" aria-label="Vista del ambiente">
         <div class="viz-lienzo" id="lienzo">
-          <canvas id="canvas" role="img" aria-label="Ambiente con el producto elegido"></canvas>
+          <div class="viz-visor" id="visor">
+            <canvas id="canvas" role="img" aria-label="Ambiente con el producto elegido"></canvas>
+            <div id="marcas">
+              <button type="button" class="viz-marca" data-sup="piso" aria-pressed="true" aria-label="Elegir el piso"><span class="punto"></span>Piso</button>
+              <button type="button" class="viz-marca" data-sup="pared" aria-pressed="false" aria-label="Elegir la pared"><span class="punto"></span>Pared</button>
+            </div>
+          </div>
+          <div class="viz-zoom" id="zoom">
+            <button type="button" id="zoom-mas" aria-label="Acercar" title="Acercar"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+            <button type="button" id="zoom-menos" aria-label="Alejar" title="Alejar" disabled><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+          </div>
           <span class="viz-etiqueta izq">Con el producto</span>
           <span class="viz-etiqueta der">Original</span>
           <div class="viz-barra" id="barra"><button type="button" id="barra-boton" aria-label="Mover la comparación"><i class="fa-solid fa-left-right"></i></button></div>
@@ -247,6 +350,7 @@
             <button type="button" class="viz-flotante" id="btn-comparar" aria-pressed="false" title="Comparar con el original"><i class="fa-solid fa-table-columns"></i><span>Antes / después</span></button>
             <button type="button" class="viz-flotante" id="btn-descargar" title="Descargar la imagen"><i class="fa-solid fa-download"></i><span>Descargar</span></button>
             <button type="button" class="viz-flotante" id="btn-compartir" title="Compartir"><i class="fa-solid fa-share-nodes"></i><span>Compartir</span></button>
+            <button type="button" class="viz-flotante icono" id="btn-pantalla" aria-pressed="false" title="Pantalla completa" aria-label="Pantalla completa"><i class="fa-solid fa-expand"></i></button>
           </div>
         </div>
       </section>
@@ -285,6 +389,22 @@
     <p class="viz-nota container">Las imágenes son orientativas: el color y el brillo dependen de la foto del producto y de tu pantalla. Antes de decidir, mirá las muestras en cualquiera de nuestras sucursales.</p>
   </main>
 
+  <dialog class="viz-dialogo" id="materiales" aria-labelledby="mat-titulo">
+    <div class="mat-cab">
+      <h2 id="mat-titulo">Lista de materiales</h2>
+      <button type="button" class="mat-cerrar" id="mat-cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="mat-cuerpo">
+      <p class="mat-intro">Poné los metros cuadrados y te armamos la lista para tu obra. Ya suma un 10% para cortes.</p>
+      <div id="mat-superficies"></div>
+      <div id="mat-resultado" aria-live="polite"></div>
+    </div>
+    <div class="mat-pie">
+      <a class="viz-cta wp" id="mat-wp" href="#" target="_blank" rel="noopener" aria-disabled="true"><i class="fa-brands fa-whatsapp"></i> Enviar la lista por WhatsApp</a>
+      <button type="button" class="viz-cta sec" id="mat-copiar" aria-disabled="true"><i class="fa-regular fa-copy"></i> Copiar</button>
+    </div>
+  </dialog>
+
   <div class="viz-aviso" id="aviso" role="status"></div>
 
   <footer class="main-footer">
@@ -292,19 +412,29 @@
   </footer>
 
   <script type="module">
-    import { Motor, PASTINAS, opcionesIniciales } from './js/visualizador/motor.js?v=2';
+    import { Motor, PASTINAS, opcionesIniciales } from './js/visualizador/motor.js?v=3';
 
     const WA_NUMBER = '5493814146917';
     const URL_PRODUCTO = 'https://www.rossomateriales.site/producto.html?sku=';
     const JUNTAS = [1.5, 2, 3, 5];
+    const GRANDE_CM = 55;          // desde este lado: niveladores y pegamento con doble encolado
+    const DESPERDICIO = 0.10;      // el mismo 10% para cortes que la calculadora de m²
+    const EXTERIORES = new Set(['patio', 'galeria']);
+    // Color de la Pastina Prestige del catálogo para cada pastina del visualizador (true: es el mismo color).
+    const PRESTIGE = {
+      blanca: ['Nieve', true], marfil: ['Hueso', true], beige: ['Beige', true], 'gris-claro': ['Plata', true],
+      gris: ['Plata', false], 'gris-oscuro': ['Negro', false], marron: ['Cedro', true], negra: ['Negro', true],
+    };
+    const ZOOM_MAX = 4;
     // Subir cuando se regeneran los datos (ambientes.py / texturas.py): así nadie mezcla los JSON
     // nuevos con mapas viejos que tenga guardados el navegador.
-    const DATOS_V = '3';
+    const DATOS_V = '5';
     const conVersion = (url) => `${url}?v=${DATOS_V}`;
     const $ = (id) => document.getElementById(id);
     const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const medida = (p) => `${p.formato} cm`;
     const evento = (nombre, datos) => { try { gtag('event', nombre, datos); } catch (e) {} };
+    const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     const estado = {
       ambiente: null,
@@ -315,8 +445,14 @@
       filtro: 'Todos',
       texto: '',
       comparando: false,
+      pantalla: false,
+      materiales: {
+        piso: { m2: '', largo: '', ancho: '', medir: false },
+        pared: { m2: '', largo: '', ancho: '', medir: false },
+        sobrePiso: false,
+      },
     };
-    let motor, ambientes = [], productos = [], porSku = new Map();
+    let motor, ambientes = [], productos = [], porSku = new Map(), complementos = {};
 
     function avisar(texto) {
       const a = $('aviso');
@@ -343,7 +479,9 @@
     async function elegirAmbiente(id) {
       const amb = ambientes.find((a) => a.id === id) || ambientes[0];
       estado.ambiente = amb;
+      reiniciarZoom();
       $('lienzo').style.backgroundImage = `url(${amb.mini})`;
+      pintarMarcas();
       document.querySelectorAll('.viz-ambiente').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.id === amb.id)));
       cargando(true);
       try {
@@ -461,7 +599,7 @@
       const o = estado.opciones[sup];
       const [w, h] = p.tamanoCm;
       const cuadrada = Math.abs(w - h) / Math.max(w, h) < 0.05;
-      const grande = Math.max(w, h) >= 58;
+      const grande = Math.max(w, h) >= GRANDE_CM;
       const pastinas = Object.entries(PASTINAS).map(([k, v]) =>
         `<button type="button" data-pastina="${k}" aria-pressed="${o.pastina === k}" title="Pastina ${v.nombre.toLowerCase()}" aria-label="Pastina ${v.nombre.toLowerCase()}" style="background:${v.hex}"></button>`).join('');
       const juntas = JUNTAS.map((j) =>
@@ -470,7 +608,8 @@
       caja.innerHTML = `
         <div class="viz-elegido-cab">
           <img src="${p.mini}" alt="">
-          <div><h2>${p.titulo}</h2><p class="det">${medida(p)} · ${p.marca} · SKU ${p.sku}</p></div>
+          <div><h2>${p.titulo}</h2><p class="det">${medida(p)} · ${p.marca} · SKU ${p.sku}</p>
+            <a class="viz-ficha" href="${URL_PRODUCTO}${encodeURIComponent(p.sku)}" target="_blank" rel="noopener">Ver en el catálogo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
         </div>
         <div class="viz-ajuste"><span>Pastina: ${PASTINAS[o.pastina].nombre.toLowerCase()}</span><div class="viz-pastinas">${pastinas}</div></div>
         <div class="viz-ajuste"><span>Junta</span><div class="viz-segmento">${juntas}</div></div>
@@ -481,8 +620,7 @@
         </div></div>
         <div class="viz-ctas">
           <a class="viz-cta wp" id="cta-wp" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(textoWhatsApp())}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp</a>
-          <a class="viz-cta sec" href="${URL_PRODUCTO}${encodeURIComponent(p.sku)}" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> Ver en el catálogo</a>
-          <a class="viz-cta sec" href="calculadora.html"><i class="fa-solid fa-calculator"></i> Calculá las cajas</a>
+          <button type="button" class="viz-cta mat" data-materiales><i class="fa-solid fa-list-check"></i> Lista de materiales</button>
         </div>
         ${grande ? '<p class="viz-pista">En placas grandes conviene usar niveladores: <a href="calculadora-niveladores.html">calculá cuántos necesitás</a>.</p>' : ''}`;
     }
@@ -491,9 +629,31 @@
       estado.sup = sup;
       document.querySelectorAll('.viz-tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sup === sup)));
       $('panel-productos').setAttribute('aria-labelledby', `tab-${sup}`);
+      pintarMarcas();
       pintarElegido();
       pintarChips();
       pintarGrilla();
+    }
+
+    // Marcas "Piso" / "Pared" sobre la foto: van donde dice ambientes.json (fracción de la foto,
+    // que tiene la misma proporción que el lienzo).
+    function pintarMarcas() {
+      const pos = (estado.ambiente && estado.ambiente.marcas) || {};
+      document.querySelectorAll('.viz-marca').forEach((b) => {
+        const p = pos[b.dataset.sup];
+        b.classList.toggle('visible', Boolean(p));
+        if (p) { b.style.left = `${p[0] * 100}%`; b.style.top = `${p[1] * 100}%`; }
+        b.setAttribute('aria-pressed', String(b.dataset.sup === estado.sup));
+      });
+    }
+
+    // En el celular la lista queda abajo de la foto: si no se ve, se la acerca para que se note el cambio.
+    function acercarLista() {
+      if (matchMedia('(min-width: 980px)').matches) return;
+      const tabs = document.querySelector('.viz-tabs').getBoundingClientRect();
+      if (tabs.top < innerHeight - 120) return;
+      const escena = document.querySelector('.viz-escena').getBoundingClientRect();
+      window.scrollBy({ top: tabs.top - escena.bottom - 10, behavior: 'smooth' });
     }
 
     // ------------------------------------------------------------------ url
@@ -537,6 +697,7 @@
       estado.comparando = !estado.comparando;
       $('btn-comparar').setAttribute('aria-pressed', String(estado.comparando));
       $('lienzo').classList.toggle('comparando', estado.comparando);
+      if (estado.comparando) reiniciarZoom();
       ponerCorte(estado.comparando ? 0.5 : 1);
       if (estado.comparando) evento('visualizador_comparar', { ambiente: estado.ambiente.id });
     }
@@ -643,6 +804,341 @@
       }
     }
 
+    // ------------------------------------------------------------------ lista de materiales
+    const numero = (t) => { const v = parseFloat(String(t || '').replace(',', '.')); return Number.isFinite(v) && v > 0 ? v : 0; };
+    const fmt = (v, dec = 1) => v.toLocaleString('es-AR', { maximumFractionDigits: dec });
+    const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+    const PEGAMENTOS = {
+      pegamentoEstandar: ['Pegamento para cerámicos x25kg', 'Para cerámicos de hasta 40×40 cm en interiores'],
+      pegamentoFlex: ['Pegamento para porcelanatos x25kg', 'Para porcelanatos, placas grandes y exteriores'],
+      pegamentoSobrePiso: ['Pegamento piso sobre piso x25kg', 'Para colocar sin picar el piso que ya tenés'],
+    };
+
+    function m2De(sup) {
+      const m = estado.materiales[sup];
+      return m.medir ? Math.round(numero(m.largo) * numero(m.ancho) * 100) / 100 : numero(m.m2);
+    }
+
+    // Misma base que las calculadoras del sitio (10% para cortes, 5 kg de pegamento por m²), pero con
+    // lo que se sabe acá: la medida de la placa, la junta y la pastina elegidas.
+    function calcularMateriales() {
+      const lineas = [], notas = [], pegamento = new Map(), pastina = new Map(), grupos = new Map();
+      let clips = 0, hayGrande = false;
+      for (const sup of ['piso', 'pared']) {
+        const p = estado.elegido[sup], m2 = m2De(sup);
+        if (!p || !m2) continue;
+        const g = grupos.get(p.sku) || { p, sups: [], m2: 0 };
+        g.sups.push(sup);
+        g.m2 += m2;
+        grupos.set(p.sku, g);
+
+        const [w, h] = p.tamanoCm, lado = Math.max(w, h);
+        const sub = norm(p.subcategoria);
+        if (!/ceramic|porcelanat/.test(sub)) {
+          notas.push('Las placas UV se pegan con adhesivo de montaje: consultá cuál conviene.');
+          continue;
+        }
+        const porcelanato = sub.includes('porcelanat');
+        const sobrePiso = sup === 'piso' && estado.materiales.sobrePiso;
+        const tipo = sobrePiso ? 'pegamentoSobrePiso'
+          : (porcelanato || w * h > 1650 || EXTERIORES.has(estado.ambiente.id)) ? 'pegamentoFlex' : 'pegamentoEstandar';
+        if (sobrePiso && lado > 61) notas.push('Para placas de más de 60 cm sobre un piso existente, confirmá el pegamento con el vendedor.');
+        if (lado >= GRANDE_CM) hayGrande = true;
+        pegamento.set(tipo, (pegamento.get(tipo) || 0) + m2 * (1 + DESPERDICIO) * (lado >= GRANDE_CM ? 7 : 5));
+
+        // Pastina: volumen de las juntas según los lados de la placa, su espesor y el ancho de junta, más un 15%.
+        const o = estado.opciones[sup];
+        const a = w * 10, b = h * 10, e = p.espesorMm || (porcelanato ? 9 : 8);
+        const kg = (a + b) / (a * b) * e * o.juntaMm * 1.6 * 1.15 * m2;
+        const [color, exacto] = PRESTIGE[o.pastina] || ['Plata', false];
+        const pas = pastina.get(color) || { kg: 0, aprox: new Set() };
+        pas.kg += kg;
+        if (!exacto) pas.aprox.add(PASTINAS[o.pastina].nombre.toLowerCase());
+        pastina.set(color, pas);
+
+        if (lado >= GRANDE_CM) {
+          const puntos = (cm) => (cm <= 60 ? 2 : cm <= 90 ? 3 : Math.ceil(cm / 30) + 1);   // como calculadora-niveladores
+          clips += Math.ceil(m2 * puntos(w) * puntos(h) / (w * h / 10000));
+        }
+      }
+
+      for (const { p, sups, m2 } of grupos.values()) {
+        const total = m2 * (1 + DESPERDICIO);
+        const rotulo = sups.length === 2 ? 'Piso y pared' : sups[0] === 'piso' ? 'Piso' : 'Pared';
+        let cantidad, detalle, wa;
+        if (p.m2Caja) {
+          const n = Math.ceil(total / p.m2Caja - 1e-9);
+          cantidad = plural(n, 'caja', 'cajas');
+          detalle = `${fmt(n * p.m2Caja, 2)} m²: tus ${fmt(m2, 2)} m² más 10% para cortes`;
+          wa = `${cantidad} para ${fmt(m2, 2)} m²`;
+        } else if (p.unidadVenta === 'unidad') {
+          const n = Math.ceil(total / (p.m2Unidad || p.tamanoCm[0] * p.tamanoCm[1] / 10000) - 1e-9);
+          cantidad = plural(n, 'placa', 'placas');
+          detalle = `Tus ${fmt(m2, 2)} m² más 10% para cortes`;
+          wa = `${cantidad} para ${fmt(m2, 2)} m²`;
+        } else {
+          cantidad = `${fmt(Math.ceil(total * 10) / 10)} m²`;
+          detalle = `Tus ${fmt(m2, 2)} m² más 10% para cortes. Las cajas te las confirma el vendedor.`;
+          wa = `${fmt(m2, 2)} m² (${cantidad} con los cortes)`;
+        }
+        lineas.push({ producto: true, rotulo, nombre: p.nombre, sku: p.sku, cantidad, detalle, wa });
+      }
+      for (const [tipo, kg] of pegamento) {
+        const c = complementos[tipo] || {};
+        const cantidad = plural(Math.max(1, Math.ceil(kg / (c.kg || 25) - 1e-9)), 'bolsa', 'bolsas');
+        lineas.push({ rotulo: 'Pegamento', nombre: c.nombre || PEGAMENTOS[tipo][0], sku: c.sku, cantidad, detalle: PEGAMENTOS[tipo][1], wa: cantidad });
+      }
+      for (const [color, { kg, aprox }] of pastina) {
+        const c = complementos.pastina || {};
+        const cantidad = plural(Math.max(1, Math.ceil(kg / (c.kg || 2) - 1e-9)), 'bolsa', 'bolsas');
+        const parecido = aprox.size ? `, el más parecido al ${[...aprox].join(' y al ')} que elegiste` : '';
+        lineas.push({ rotulo: 'Pastina', nombre: c.nombre || 'Pastina x2kg', sku: c.sku, cantidad,
+                      detalle: `Color ${color}${parecido}`, wa: `${cantidad} color ${color}` });
+      }
+      if (clips) {
+        const cantidad = `${clips} clips y ${Math.ceil(clips / 2)} cuñas`;
+        lineas.push({ rotulo: 'Niveladores', nombre: 'Clips y cuñas niveladoras', url: 'calculadora-niveladores.html',
+                      cantidad, detalle: 'Para que las placas grandes queden parejas', wa: cantidad });
+      }
+      if (hayGrande) notas.push('En placas de 55 cm o más, el pegamento se calcula con doble encolado.');
+      return { lineas, notas: [...new Set(notas)] };
+    }
+
+    function textoMateriales(encabezado, lineas) {
+      const filas = lineas.map((l) => (l.producto
+        ? `• ${l.rotulo}: ${l.nombre} (SKU: ${l.sku}): ${l.wa}`
+        : `• ${l.nombre}${l.sku ? ` (SKU: ${l.sku})` : ''}: ${l.wa}`));
+      return `${encabezado}\n${filas.join('\n')}`;
+    }
+
+    function pintarSuperficiesMat() {
+      const filas = ['piso', 'pared'].filter((sup) => estado.elegido[sup]).map((sup) => {
+        const p = estado.elegido[sup], m = estado.materiales[sup];
+        const nombre = sup === 'piso' ? 'Piso' : 'Pared';
+        const primero = sup === 'piso' ? 'Largo' : 'Alto';
+        const m2 = m.medir ? (m2De(sup) ? fmt(m2De(sup), 2) : '') : m.m2;
+        const campo = (c, valor, ph, etiqueta) =>
+          `<input type="text" inputmode="decimal" autocomplete="off" data-campo="${c}" value="${esc(valor)}" placeholder="${ph}" aria-label="${etiqueta}">`;
+        return `
+          <div class="mat-sup" data-sup="${sup}">
+            <img src="${p.mini}" alt="">
+            <div class="mat-sup-txt"><span class="rot">${nombre}</span><strong>${esc(p.titulo)}</strong><span>${medida(p)}</span></div>
+            <label class="mat-m2"><input type="text" inputmode="decimal" autocomplete="off" data-campo="m2" value="${esc(m2)}" placeholder="0"
+              aria-label="Metros cuadrados de ${nombre.toLowerCase()}"${m.medir ? ' disabled' : ''}>m²</label>
+            <div class="mat-medir">
+              ${m.medir ? `${campo('largo', m.largo, primero, `${primero} en metros`)}<span>×</span>${campo('ancho', m.ancho, 'Ancho', 'Ancho en metros')}<span>m</span>` : ''}
+              <button type="button" class="mat-link" data-medir>${m.medir ? 'Escribir los m²' : `Calcular con ${primero.toLowerCase()} × ancho`}</button>
+            </div>
+            ${sup === 'piso' ? `<label class="mat-check"><input type="checkbox" data-campo="sobrePiso"${estado.materiales.sobrePiso ? ' checked' : ''}> Lo coloco sobre un piso existente</label>` : ''}
+          </div>`;
+      });
+      const marcas = (estado.ambiente && estado.ambiente.marcas) || {};
+      const falta = ['piso', 'pared'].find((sup) => !estado.elegido[sup] && marcas[sup]);
+      const pista = falta ? `<p class="mat-pista">¿También ${falta === 'piso' ? 'el piso' : 'la pared'}? Elegí un producto en la pestaña ${falta === 'piso' ? 'Piso' : 'Pared'} y se suma a la lista.</p>` : '';
+      $('mat-superficies').innerHTML = filas.join('') + pista;
+    }
+
+    function pintarResultadoMat() {
+      const { lineas, notas } = calcularMateriales();
+      const listo = lineas.length > 0;
+      $('mat-resultado').innerHTML = !listo ? '<p class="mat-vacio">Poné los m² para ver qué necesitás.</p>' : `
+        <ul class="mat-lista">${lineas.map((l) => {
+          const url = l.url || (l.sku ? URL_PRODUCTO + encodeURIComponent(l.sku) : '');
+          const nombre = url ? `<a href="${url}" target="_blank" rel="noopener">${esc(l.nombre)}</a>` : esc(l.nombre);
+          return `<li><div><span class="rot">${l.rotulo}</span><strong>${nombre}</strong><span class="det">${esc(l.detalle)}</span></div><span class="cant">${esc(l.cantidad)}</span></li>`;
+        }).join('')}</ul>
+        <ul class="mat-notas">${[...notas, 'Son cantidades estimadas: el vendedor te las confirma antes de comprar.'].map((n) => `<li>${n}</li>`).join('')}</ul>`;
+      $('mat-wp').setAttribute('aria-disabled', String(!listo));
+      $('mat-copiar').setAttribute('aria-disabled', String(!listo));
+      $('mat-wp').href = listo
+        ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(textoMateriales('Hola 👋, armé esta lista de materiales en el visualizador:', lineas))}`
+        : '#';
+    }
+
+    function abrirMateriales() {
+      pintarSuperficiesMat();
+      pintarResultadoMat();
+      const d = $('materiales');
+      if (!d.open) d.showModal();
+      // En la compu se puede escribir directo; en el celular el teclado taparía la lista.
+      if (matchMedia('(hover: hover)').matches) d.querySelector('.mat-sup input:not(:disabled)')?.focus();
+      evento('visualizador_materiales', { piso: estado.elegido.piso?.sku, pared: estado.elegido.pared?.sku });
+    }
+
+    // ------------------------------------------------------------------ zoom
+    // El zoom es CSS sobre #visor (foto + marcas); al soltar, el motor dibuja con más píxeles.
+    const zoom = { s: 1, x: 0, y: 0 };
+
+    function aplicarZoom({ animar = false } = {}) {
+      const l = $('lienzo'), w = l.clientWidth, h = l.clientHeight;
+      zoom.s = Math.min(ZOOM_MAX, Math.max(1, zoom.s));
+      if (zoom.s < 1.02) { zoom.s = 1; zoom.x = 0; zoom.y = 0; }
+      zoom.x = Math.min(0, Math.max(w - w * zoom.s, zoom.x));
+      zoom.y = Math.min(0, Math.max(h - h * zoom.s, zoom.y));
+      const v = $('visor');
+      v.classList.toggle('animando', animar);
+      v.style.transform = zoom.s === 1 ? '' : `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.s})`;
+      v.style.setProperty('--iz', String(1 / zoom.s));
+      l.classList.toggle('con-zoom', zoom.s > 1);
+      $('zoom-menos').disabled = zoom.s === 1;
+      $('zoom-mas').disabled = zoom.s >= ZOOM_MAX;
+      clearTimeout(aplicarZoom.t);
+      aplicarZoom.t = setTimeout(() => motor && motor.zoom(zoom.s), 180);
+    }
+
+    // Acerca o aleja dejando quieto el punto (px, py) del lienzo.
+    function zoomEn(px, py, s, animar = false) {
+      const cx = (px - zoom.x) / zoom.s, cy = (py - zoom.y) / zoom.s;
+      zoom.s = Math.min(ZOOM_MAX, Math.max(1, s));
+      zoom.x = px - cx * zoom.s;
+      zoom.y = py - cy * zoom.s;
+      aplicarZoom({ animar });
+    }
+
+    function zoomAlCentro(factor) {
+      const l = $('lienzo');
+      zoomEn(l.clientWidth / 2, l.clientHeight / 2, zoom.s * factor, true);
+    }
+
+    function reiniciarZoom(animar = false) {
+      if (zoom.s === 1 && !animar) return;
+      zoom.s = 1;
+      aplicarZoom({ animar });
+    }
+
+    function enLienzo(x, y) {
+      const r = $('lienzo').getBoundingClientRect();
+      return [x - r.left, y - r.top];
+    }
+
+    function alternarZoomEn(x, y) {
+      if (zoom.s > 1) { reiniciarZoom(true); return; }
+      const [px, py] = enLienzo(x, y);
+      zoomEn(px, py, 2.5, true);
+    }
+
+    function iniciarZoom() {
+      const l = $('lienzo');
+      const ajeno = (t) => estado.comparando || Boolean(t && t.closest && t.closest('button, a'));
+      let ultimoToque = 0;
+
+      // Ruedita: en pantalla completa, o el pellizco del trackpad (llega como ctrl + ruedita).
+      l.addEventListener('wheel', (e) => {
+        if (estado.comparando || !(estado.pantalla || e.ctrlKey)) return;
+        e.preventDefault();
+        const [px, py] = enLienzo(e.clientX, e.clientY);
+        // Una muesca de la ruedita (~100) acerca ~1,4x; el trackpad manda pasos chicos y queda suave.
+        const dy = Math.max(-80, Math.min(80, e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1)));
+        zoomEn(px, py, zoom.s * Math.exp(-dy * (e.ctrlKey ? 0.006 : 0.004)));
+      }, { passive: false });
+
+      l.addEventListener('dblclick', (e) => {
+        if (ajeno(e.target) || performance.now() - ultimoToque < 800) return;
+        alternarZoomEn(e.clientX, e.clientY);
+      });
+
+      // Arrastre con el mouse cuando hay zoom.
+      let arrastre = null;
+      l.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0 || zoom.s === 1 || ajeno(e.target)) return;
+        arrastre = { x: e.clientX, y: e.clientY, zx: zoom.x, zy: zoom.y };
+        l.setPointerCapture(e.pointerId);
+        l.classList.add('arrastrando');
+      });
+      l.addEventListener('pointermove', (e) => {
+        if (!arrastre) return;
+        zoom.x = arrastre.zx + e.clientX - arrastre.x;
+        zoom.y = arrastre.zy + e.clientY - arrastre.y;
+        aplicarZoom();
+      });
+      const soltar = () => { arrastre = null; l.classList.remove('arrastrando'); };
+      l.addEventListener('pointerup', soltar);
+      l.addEventListener('pointercancel', soltar);
+
+      // Táctil: pellizco para acercar, un dedo para moverse con zoom, doble toque para alternar.
+      // Sin zoom, un dedo deja scrollear la página como siempre.
+      let toque = null, tap = { t: 0, x: 0, y: 0 };
+      const medio = (a, b) => enLienzo((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+      const distancia = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      l.addEventListener('touchstart', (e) => {
+        ultimoToque = performance.now();
+        if (ajeno(e.target)) { toque = null; return; }
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          const [a, b] = e.touches, [mx, my] = medio(a, b);
+          toque = { tipo: 'pellizco', d0: distancia(a, b) || 1, s0: zoom.s, cx: (mx - zoom.x) / zoom.s, cy: (my - zoom.y) / zoom.s };
+        } else if (e.touches.length === 1) {
+          const t = e.touches[0];
+          toque = { tipo: zoom.s > 1 ? 'mover' : 'tap', x: t.clientX, y: t.clientY, zx: zoom.x, zy: zoom.y, movio: false };
+        }
+      }, { passive: false });
+      l.addEventListener('touchmove', (e) => {
+        if (!toque) return;
+        if (toque.tipo === 'pellizco' && e.touches.length === 2) {
+          e.preventDefault();
+          const [a, b] = e.touches, [mx, my] = medio(a, b);
+          zoom.s = Math.min(ZOOM_MAX, Math.max(1, toque.s0 * distancia(a, b) / toque.d0));
+          zoom.x = mx - toque.cx * zoom.s;
+          zoom.y = my - toque.cy * zoom.s;
+          aplicarZoom();
+        } else if (e.touches.length === 1 && toque.tipo !== 'pellizco') {
+          const t = e.touches[0];
+          if (Math.hypot(t.clientX - toque.x, t.clientY - toque.y) > 10) toque.movio = true;
+          if (toque.tipo !== 'mover') return;
+          e.preventDefault();
+          zoom.x = toque.zx + t.clientX - toque.x;
+          zoom.y = toque.zy + t.clientY - toque.y;
+          aplicarZoom();
+        }
+      }, { passive: false });
+      l.addEventListener('touchend', (e) => {
+        if (!toque) return;
+        if (toque.tipo === 'pellizco') {
+          // Si queda un dedo apoyado, sigue moviendo la imagen.
+          const t = e.touches[0];
+          toque = t && zoom.s > 1 ? { tipo: 'mover', x: t.clientX, y: t.clientY, zx: zoom.x, zy: zoom.y, movio: true } : null;
+          return;
+        }
+        if (e.touches.length || toque.movio) { toque = null; return; }
+        const ahora = performance.now();
+        if (ahora - tap.t < 320 && Math.hypot(toque.x - tap.x, toque.y - tap.y) < 40) {
+          e.preventDefault();
+          alternarZoomEn(toque.x, toque.y);
+          tap.t = 0;
+        } else {
+          tap = { t: ahora, x: toque.x, y: toque.y };
+        }
+        toque = null;
+      });
+      l.addEventListener('touchcancel', () => { toque = null; });
+    }
+
+    // ------------------------------------------------------------------ pantalla completa
+    function alternarPantalla(activar = !estado.pantalla) {
+      if (activar === estado.pantalla) return;
+      estado.pantalla = activar;
+      const escena = document.querySelector('.viz-escena');
+      escena.classList.toggle('pantalla', activar);
+      document.body.classList.toggle('viz-sin-scroll', activar);
+      const b = $('btn-pantalla');
+      const texto = activar ? 'Salir de pantalla completa' : 'Pantalla completa';
+      b.setAttribute('aria-pressed', String(activar));
+      b.setAttribute('aria-label', texto);
+      b.title = texto;
+      b.querySelector('i').className = `fa-solid ${activar ? 'fa-compress' : 'fa-expand'}`;
+      reiniciarZoom();
+      const nativa = document.fullscreenElement || document.webkitFullscreenElement;
+      if (activar) {
+        // Donde el navegador lo permite, además se ocupa la pantalla entera (en iPhone queda solo el CSS).
+        const pedir = escena.requestFullscreen || escena.webkitRequestFullscreen;
+        try { Promise.resolve(pedir && pedir.call(escena)).catch(() => {}); } catch (e) {}
+        evento('visualizador_pantalla_completa', { ambiente: estado.ambiente.id });
+      } else if (nativa) {
+        const salir = document.exitFullscreen || document.webkitExitFullscreen;
+        try { Promise.resolve(salir.call(document)).catch(() => {}); } catch (e) {}
+      }
+    }
+
     // ------------------------------------------------------------------ eventos
     function conectar() {
       $('ambientes').addEventListener('click', (e) => {
@@ -655,6 +1151,13 @@
       document.querySelector('.viz-tabs').addEventListener('click', (e) => {
         const b = e.target.closest('button[data-sup]');
         if (b) cambiarSuperficie(b.dataset.sup);
+      });
+      $('marcas').addEventListener('click', (e) => {
+        const b = e.target.closest('.viz-marca');
+        if (!b) return;
+        cambiarSuperficie(b.dataset.sup);
+        acercarLista();
+        evento('visualizador_marca', { superficie: b.dataset.sup, ambiente: estado.ambiente.id });
       });
       $('grilla').addEventListener('click', (e) => {
         const b = e.target.closest('.viz-prod');
@@ -682,6 +1185,7 @@
           else if (b.dataset.junta) ajustar({ juntaMm: parseFloat(b.dataset.junta) });
           else if (b.dataset.trabado !== undefined) ajustar({ trabado: parseFloat(b.dataset.trabado) });
           else if (b.hasAttribute('data-girar')) ajustar({ girar: !estado.opciones[estado.sup].girar });
+          else if (b.hasAttribute('data-materiales')) abrirMateriales();
           return;
         }
         if (e.target.closest('#cta-wp')) {
@@ -692,8 +1196,71 @@
       $('btn-comparar').addEventListener('click', alternarComparar);
       $('btn-descargar').addEventListener('click', () => descargar().catch((e) => { console.error(e); avisar('No pudimos armar la imagen.'); }));
       $('btn-compartir').addEventListener('click', compartir);
-      new ResizeObserver(() => motor.redimensionar()).observe($('canvas'));
+      new ResizeObserver(() => { motor.redimensionar(); if (zoom.s > 1) aplicarZoom(); }).observe($('canvas'));
       iniciarArrastre();
+      iniciarZoom();
+      $('zoom-mas').addEventListener('click', () => zoomAlCentro(1.6));
+      $('zoom-menos').addEventListener('click', () => zoomAlCentro(1 / 1.6));
+      $('btn-pantalla').addEventListener('click', () => alternarPantalla());
+      for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) {
+        document.addEventListener(ev, () => {
+          if (!(document.fullscreenElement || document.webkitFullscreenElement) && estado.pantalla) alternarPantalla(false);
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && estado.pantalla && !$('materiales').open) alternarPantalla(false);
+      });
+
+      const dialogo = $('materiales');
+      $('mat-cerrar').addEventListener('click', () => dialogo.close());
+      dialogo.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
+      $('mat-superficies').addEventListener('input', (e) => {
+        const campo = e.target.dataset.campo;
+        if (!campo) return;
+        if (campo === 'sobrePiso') {
+          estado.materiales.sobrePiso = e.target.checked;
+        } else {
+          const fila = e.target.closest('.mat-sup');
+          estado.materiales[fila.dataset.sup][campo] = e.target.value;
+          if (campo !== 'm2') {
+            const v = m2De(fila.dataset.sup);
+            fila.querySelector('[data-campo="m2"]').value = v ? fmt(v, 2) : '';
+          }
+        }
+        pintarResultadoMat();
+      });
+      $('mat-superficies').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-medir]');
+        if (!b) return;
+        const sup = b.closest('.mat-sup').dataset.sup, m = estado.materiales[sup];
+        if (m.medir) {
+          const v = m2De(sup);
+          if (v) m.m2 = fmt(v, 2);
+        }
+        m.medir = !m.medir;
+        pintarSuperficiesMat();
+        pintarResultadoMat();
+        const fila = $('mat-superficies').querySelector(`.mat-sup[data-sup="${sup}"]`);
+        fila.querySelector(m.medir ? '[data-campo="largo"]' : '[data-campo="m2"]').focus();
+      });
+      $('mat-wp').addEventListener('click', (e) => {
+        if (e.currentTarget.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+        evento('visualizador_materiales_whatsapp', {
+          piso: estado.elegido.piso?.sku, pared: estado.elegido.pared?.sku, m2_piso: m2De('piso'), m2_pared: m2De('pared'),
+        });
+      });
+      $('mat-copiar').addEventListener('click', async (e) => {
+        const b = e.currentTarget;
+        if (b.getAttribute('aria-disabled') === 'true') return;
+        const original = b.innerHTML;
+        try {
+          await navigator.clipboard.writeText(textoMateriales('Lista de materiales (visualizador de Rosso Materiales):', calcularMateriales().lineas));
+          b.innerHTML = '<i class="fa-solid fa-check"></i> Copiada';
+        } catch (err) {
+          b.textContent = 'No se pudo copiar';
+        }
+        setTimeout(() => { b.innerHTML = original; }, 2000);
+      });
     }
 
     // ------------------------------------------------------------------ inicio
@@ -713,6 +1280,7 @@
       ]).finally(() => cargando(false));
       ambientes = a.ambientes.map((x) => ({ ...x, foto: conVersion(x.foto), mapa: conVersion(x.mapa), luz: conVersion(x.luz) }));
       productos = p.productos.slice().sort((x, y) => x.titulo.localeCompare(y.titulo, 'es'));
+      complementos = p.complementos || {};
       porSku = new Map(productos.map((x) => [String(x.sku), x]));
 
       // Estado inicial desde el link (?ambiente=cocina&piso=38061&pared=37241, o ?producto=SKU).
